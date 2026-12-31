@@ -51,7 +51,7 @@ scatter(s,BS,H,sc(420,-85,80,14,160,.8,14,14),rg,(1.0,3.6));scatter(s,FR,H,sc(26
 def arch(X,Y,Z):
     f=lambda v,g:(v*g).astype(np.float32);d=np.minimum(np.abs(np.sqrt((X/1.35)**2+(Y+2)**2)-13)-2.7,np.abs(np.sqrt(((X-17)/1.1)**2+(Y+3)**2)-8)-2.1);return np.maximum(d,np.abs(Z)-3.2-.8*np.sin(X*.3))+(fbA(f(X,.22),f(Y,.4),f(Z,.22),4)-.5)*3.4
 o=s.sub();o.sdf(arch,(-24,-6,-7),(32,18,7),.5,'cliff');s.add(o,(-30,at(H,-30,128)-.5,128),-18,1.5);s.add(o,(26,at(H,26,170)-1,170),24,1.2)
-sx,sz=8.6,24.5;sy=max(at(H,sx+a,sz+b) for a in(-3,0,3) for b in(-4,0,4));hauler(s,(sx,sy+2.80,sz),rot('y',-122),1.0,gear=True,ramp=True)
+sx,sz=11.6,24.5;sy=max(at(H,sx+a,sz+b) for a in(-3,0,3) for b in(-4,0,4));hauler(s,(sx,sy+2.80,sz),rot('y',-122),1.0,gear=True,ramp=True)
 W=lambda x,z,yaw,**k:human(s,'top',(x,at(H,x,z)-.02,z),yaw,outfit=C,pack=True,res=.012,**k);W(4.4,13.6,-24,look=(0,.25,1),lf=(.12,0,.1));W(5.6,14.3,-34,lh=(.40,1.60,.30),le=(1,-.2,0),look=(0,.2,1))
 sn=(-.52,.50,.60);E,D=sky((1.0,.90,.70),(.16,.42,.62),sn,(1.3,1.05,.7),.30,fall=3.0,cloud=.85,cloud_col=(1.1,1.0,.92),cover=.47,seed=6,stretch=1.4);E=disc(E,D,(-.16,.36,1),.052,(.75,.76,.78),light=(-.8,.3,-.3),haze=.80,seed=3);E=disc(E,D,(-.05,.44,1),.024,(.80,.74,.70),light=(-.8,.3,-.3),haze=.80,seed=9)
 shoot(s,opt,N,ex=.60,bl=.13,vig=.20,con=1.14,sat=1.14,paintv=.52,cam=(1.4,5.2,-2.2),tgt=(-1.6,5.4,30),fov=52,env=E,sun=sn,sunc=(12,10,7),sunr=.01,fog=.0014,fogh=40,fogc=(.96,.97,.97),fogg=.45,fogbox=[-400,-5,-10,400,120,800],clamp=5,depth=7)

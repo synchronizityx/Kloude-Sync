@@ -27,4 +27,4 @@ sx,sz=5.6,33.;sy=max(at(H,sx+a,sz+b) for a in(-3,0,3) for b in(-4,0,4));hauler(s
 W=lambda x,z,yaw,**k:human(s,'top',(x,at(H,x,z)-.02,z),yaw,outfit=C,suit=True,pack=True,res=.014,**k)
 W(-3.3,21.5,-12,lf=(.12,0,.2),rf=(-.12,0,-.2),look=(0,.35,1));W(-4.6,22.6,-24,rh=(-.5,1.6,.4),re=(-1,-.3,0),look=(0,.3,1))
 sn=(.62,.27,.74);E,D=sky((.74,.62,.44),(.05,.17,.24),sn,(1.3,.9,.5),.26,tight=8,fall=3.6,cloud=1.0,cloud_col=(.17,.19,.21),cover=.40,seed=4,stretch=2.2)
-shoot(s,opt,N,ex=.98,bl=.15,vig=.30,con=1.2,sat=1.3,paintv=.5,cam=(-2.4,11.5,-9),tgt=(1.6,10.0,34),fov=50,env=E,sun=sn,sunc=(16,11.6,7),sunr=.015,fog=.016,fogh=8,fogy=-22,fogc=(.95,.96,.97),fogg=.45,fogbox=[-400,-50,-14,400,90,600],clamp=5)
+shoot(s,opt,N,ex=1.35,bl=.15,vig=.30,con=1.12,sat=1.2,paintv=.5,cam=(-2.4,11.5,-9),tgt=(1.6,10.0,34),fov=50,env=E,sun=sn,sunc=(16,11.6,7),sunr=.015,fog=.016,fogh=8,fogy=-22,fogc=(.95,.96,.97),fogg=.45,fogbox=[-400,-50,-14,400,90,600],clamp=5)

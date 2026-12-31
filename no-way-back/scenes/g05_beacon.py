@@ -4,7 +4,7 @@ N="g05_beacon";opt=options(N,36);s=Scene();rg=np.random.default_rng(105)
 metals(s,hull=(.26,.27,.27),hull2=(.42,.42,.40));lights(s,amber=(150,70,20),cyan=(4,18,20),engine=(1.2,1.6,2));s.mat('lampw',(0,0,0),e=(30,22,12))
 s.mat('rk',(.050,.050,.054),(.16,.150,.140),rough=.55,f0=.05,scale=.7,bump=.15,contrast=2.4,strat=.5);s.mat('mos',(.055,.060,.035),(.16,.15,.07),rough=.95,scale=1.6,bump=.12);s.mat('hill',(.045,.052,.058),(.11,.12,.125),rough=.9,scale=.03,bump=.10,strat=.4)
 def H(X,Z):
-    o=np.zeros_like(X);t=np.floor(fbA(X*.10,o,Z*.10+3,4)*9)/9*3.2;n=fbA(X*.22,o,Z*.22,5);near=np.clip(1-np.hypot(X+1.5,Z-9)/11,0,1);v=-np.clip(Z-15,0,70)*.30*np.exp(-((X-6)/40)**2);r=np.clip(np.abs(X-8)-34,0,200)*.42*np.clip((Z-10)/50,0,1)*(.4+1.2*fbA(X*.02,o,Z*.02,5));far=np.clip(Z-230,0,None)*.42*np.clip(fbA(X*.006+3,o,Z*.006,5)-.36,0,1)*2.6
+    o=np.zeros_like(X);q_=fbA(X*.10,o,Z*.10+3,4)*9;e_=np.clip((q_-np.floor(q_)-.45)/.55,0,1);t=(np.floor(q_)+e_*e_*(3-2*e_))/9*3.2;n=fbA(X*.22,o,Z*.22,5);near=np.clip(1-np.hypot(X+1.5,Z-9)/11,0,1);v=-np.clip(Z-15,0,70)*.30*np.exp(-((X-6)/40)**2);r=np.clip(np.abs(X-8)-34,0,200)*.42*np.clip((Z-10)/50,0,1)*(.4+1.2*fbA(X*.02,o,Z*.02,5));far=np.clip(Z-230,0,None)*.42*np.clip(fbA(X*.006+3,o,Z*.006,5)-.36,0,1)*2.6
     return (t*(1-.75*near)+n*1.1*(1-.5*near)+v+r+far-1.4+(fbA(X*1.6,o,Z*1.6,3)-.5)*.14).astype(np.float32)
 terrain(s,H,-60,60,-3,90,900,820,'rk',pick=lambda x,y,z,n:(((n>.90)&(fbA((x*.5).astype(np.float32),z*0,(z*.5).astype(np.float32),3)>.52)).astype(int),['rk','mos']));terrain(s,H,-500,500,89,900,500,440,'hill')
 for i in range(260):
