@@ -57,12 +57,13 @@ class Scene:
         o.m, o.names, o.tex = s.m, s.names, s.tex
         return o
 
-    def add(s, o, pos=(0, 0, 0), yaw=0, scale=1.0, R=None, remap=None):
+    def add(s, o, pos=(0, 0, 0), yaw=0, scale=1.0, R=None, remap=None, whole=False):
+        """whole=True: count everything in o as one part, so styles do not outline its pieces (smoke, clouds, bushes)."""
         R = rot("y", yaw) if R is None else R
         sc = np.broadcast_to(np.asarray(scale, float), (3,))
         base = s.count
         s.count += o.count
-        s.o += [q + base for q in o.o]
+        s.o += [np.full(len(q), base + 1, np.int32) if whole else q + base for q in o.o]
         s.l += [(q.reshape(-1, 3) * sc).reshape(-1, 9).astype(np.float32) for q in o.l]
         for t, n, i in zip(o.t, o.n, o.i):
             s.t.append((((t.reshape(-1, 3) * sc) @ R.T) + np.asarray(pos)).reshape(-1, 9).astype(np.float32))

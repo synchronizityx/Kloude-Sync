@@ -17,6 +17,7 @@ It makes still images on the CPU. It is not a game engine, a video generator or 
 | Core renderer, plugin loader, command line, saved looks | Working |
 | Filter slot | Working, **no filters built yet** (monochrome, sepia, film grain and so on come later) |
 | **Pixel Art** (`pixel`) | Working. Presets `8bit`, `16bit`, `hybrid`, `chunky` |
+| **Comic Book, Hand Drawn** (`comic`) | Working. Presets `color`, `noir`, `newsprint`, `sketch` |
 <!--STATUS-->
 
 ## Set up and run
