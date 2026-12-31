@@ -1,9 +1,34 @@
+![Kloude-Sync](assets/banner.svg)
+
 # Kloude-Sync
 
-Shared studio for Jonathan and Claude.
+**Shared studio for Jonathan and Claude.**
+Quantum synchronicities, techno-optimism, growth mindset — Calgary indie game development in the open.
+
+> Everything here is early concept work. Not final game art, not real gameplay, no promises of final features.
+
+## Projects
 
 | Folder | What it is |
 |---|---|
-| [no-way-back](no-way-back) | Concept art for the game NO WAY BACK, plus the renderer that makes it. Pictures are in [no-way-back/images](no-way-back/images). |
+| [no-way-back](no-way-back) | **NO WAY BACK — One Ship. One Crew. One Impossible Secret.** Concept art for a linear 2D space adventure, plus the renderer that makes it. Pictures in [no-way-back/images](no-way-back/images). |
 
-Everything here is early concept work, not final game art or real gameplay.
+## NO WAY BACK
+
+A human crew stranded in another universe where humans don't exist. The captain knows there's no way home — and keeps it secret, dragging everyone deeper into space while they explore bizarre planets, meet alien civilizations, and unknowingly attract a powerful enemy that thinks they're planning an invasion.
+
+- **Status:** Pre-development · concept only
+- **Genre:** Linear 2D space adventure · intimate survival story · dark humour
+- **Loop:** Ship → Space → Planet → Challenge → Resolution → Cinematic interlude → repeat
+- **Rule:** Story and gameplay get nailed down human-first, before precise AI build instructions.
+
+## Synchronizityx
+
+Free games, beta tests, human art coming. AI-made concept art is fine print, not the headline.
+
+- GitHub: https://github.com/synchronizityx
+- WarRoom: https://synchronizityx.github.io/WarRoom-new/
+- Neon Breach: https://neonbreach.replit.app/
+- Velvet Ledger: https://synchronizityx.itch.io/velvet-ledger
+
+<sub>RGN Studioz · Synchronizityx · RealGamerNewz · Calgary 🇨🇦</sub>
