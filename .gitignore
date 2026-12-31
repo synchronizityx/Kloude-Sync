@@ -1,0 +1,28 @@
+# Renders and media stay out of git. Pictures already in the repo are still tracked.
+# To add one on purpose: git add -f path/to/picture.png
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.tif
+*.tiff
+*.exr
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Files a playable game needs are allowed: put them in a folder named game-assets
+!**/game-assets/**
+
+# Render working files
+build/
+*.scn
+*.raw
+*.f32
+*.npz
+
+# Python
+__pycache__/
+*.pyc

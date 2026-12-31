@@ -31,6 +31,10 @@ python3 scuzzy-simulator/scenes/sz02_algorithm_nest.py --scale 0.4 --spp 20
 
 Working files and default output go to the `build/` folder of the project that owns the scene. Set `KLOUDRAY_WORK` to send them somewhere else.
 
+## Where renders go
+
+Renders and videos stay on your machine. The repo's `.gitignore` skips images, videos and working files, so a normal commit never picks them up. The pictures already in the repo stay. To add a new one on purpose, use `git add -f picture.png`. Files a playable game needs go in a folder named `game-assets`, which is not skipped.
+
 ## Start a new game
 
 Make `my-game/scenes/first.py`:
