@@ -540,7 +540,7 @@ static Sf surf(V o, V d, const Hit& h, bool guide = false) {
   }
   return s;
 }
-static V radiance(V o, V d, Rng& r, V* aA, V* aN, float* aD) {
+static V radiance(V o, V d, V back, Rng& r, V* aA, V* aN, float* aD) {  // back: where in the sky this pixel looks
   V c(0), th(1);
   bool spec = true;
   float murk = 0;  // > 0 while the path is under clear water
@@ -608,7 +608,7 @@ static V radiance(V o, V d, Rng& r, V* aA, V* aN, float* aD) {
     }
     if (!hit) {
       if (spec || !H.hasport) {
-        V k = th * env(d) * (b ? 1.f : H.envcam);
+        V k = th * env(b ? d : back) * (b ? 1.f : H.envcam);
         if (b) {
           float m = mx(k);
           if (m > H.clampv) k = k * (H.clampv / m);
@@ -754,7 +754,7 @@ int main(int ac, char** av) {
       for (int i = 0; i < H.spp; i++) {
         float px = (2 * (x + r.f()) / W - 1) * th * W / Ht + H.shx,
               py = (1 - 2 * (y + r.f()) / Ht) * th + H.shy;
-        V d = norm(w + u * px + v * py), oo = o;
+        V d = norm(w + u * px + v * py), oo = o, back = d;
         if (H.ortho > 0) {
           float k = H.ortho * .5f / th;
           oo = o + u * (px * k) + v * (py * k);
@@ -767,7 +767,7 @@ int main(int ac, char** av) {
         }
         V aa, an;
         float ad;
-        V c = radiance(oo, d, r, &aa, &an, &ad);
+        V c = radiance(oo, d, H.ortho > 0 ? back : d, r, &aa, &an, &ad);
         if (!(c.x >= 0 && c.y >= 0 && c.z >= 0 && mx(c) < 1e8f)) c = V(0);
         float m = mx(c);
         if (m > H.clampv * 6) c = c * (H.clampv * 6 / m);
