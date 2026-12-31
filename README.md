@@ -2,7 +2,7 @@
 
 # Kloude-Sync
 
-**Shared studio for Jonathan and Claude.**
+**Synchronizityx working with Claude — shared concept studio.**
 Quantum synchronicities, techno-optimism, growth mindset — Calgary indie game development in the open.
 
 > Everything here is early concept work. Not final game art, not real gameplay, no promises of final features.
