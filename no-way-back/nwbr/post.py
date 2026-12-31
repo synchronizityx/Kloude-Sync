@@ -122,3 +122,16 @@ def finish(im, path, vig=0.25, grain=0.012, seed=0, sat=1.05, con=1.05, lift=(0,
 
 def usm(im, s=1.2, a=0.4):
     return im + (im - cv2.GaussianBlur(im, (0, 0), s)) * a
+
+
+def stars(c, d, k, n=900, seed=1, gain=1.0):
+    """Faint star points behind everything (only where nothing was hit)."""
+    rg = np.random.default_rng(seed)
+    H, W = d.shape
+    L = np.zeros_like(c)
+    for x, y, b, t in zip(rg.uniform(0, W, n), rg.uniform(0, H, n), rg.power(0.35, n) * 0 + rg.exponential(0.22, n), rg.uniform(0, 1, n)):
+        xi, yi = int(x), int(y)
+        if d[yi, xi] == 0:
+            L[yi, xi] = b * np.array([0.8 + 0.3 * t, 0.9, 1.1 - 0.3 * t]) * 7
+    L = cv2.GaussianBlur(L, (0, 0), 0.55 * k + 0.25) + 0.12 * cv2.GaussianBlur(L, (0, 0), 2.6 * k)
+    return c + L * gain * (d == 0)[..., None]
