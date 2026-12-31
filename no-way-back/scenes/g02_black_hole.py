@@ -1,8 +1,8 @@
 """GAME SET / 2. A bent-light black hole and one small ship. Light paths are integrated around the mass; the disc is procedural."""
 from _start import *
 from numba import njit, prange
-from nwbr.noise import fb
-from nwbr.engine import grade
+from kloudray.noise import fb
+from kloudray.engine import grade
 N="g02_black_hole";opt=options(N,24);W,Hh=int(2560*opt.scale),int(1440*opt.scale)
 @njit(parallel=True,fastmath=True)
 def hole(W,H,cam,w,u,v,th,sx,sy,nd,e1,e2):

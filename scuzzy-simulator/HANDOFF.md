@@ -74,7 +74,7 @@ The game can stand alone. Optional collectible government records may reference 
 - `IMG_3804.jpg`: screenshot of a reverse image search reporting no exact online matches for the server-room render. This is **not** proof of authorship or legal originality.
 - A gameplay mockup and a title card, generated with Canva from prompts Claude wrote. They are in Jonathan's Canva account.
 
-**Provenance:** On 2026-12-31 Claude wrote the two scene scripts in [`scenes/`](scenes) and rendered them with the NO WAY BACK engine in this repo ([`no-way-back/`](../no-way-back)). That engine is an offline path tracer for **still images**; it does not generate video and is not an AI image model. All shapes, characters and lighting come from code, with no third-party models or textures. The lettering uses the Archivo Black font. The renders are exploratory, not final production assets.
+**Provenance:** On 2026-12-31 Claude wrote the two scene scripts in [`scenes/`](scenes) and rendered them with [Kloudray](../kloudray), the engine first built for NO WAY BACK and now shared by the projects in this repo. It is an offline path tracer for **still images**; it does not generate video and is not an AI image model. All shapes, characters and lighting come from code, with no third-party models or textures. The lettering uses the Archivo Black font. The renders are exploratory, not final production assets.
 
 ## 9. Prototype proposal (suggested, not approved)
 **Small vertical slice:** One street, one player, one blaster, three enemy variants, one rescue transformation, one screen-disabling mechanic, one boss encounter, and a results screen. Aim to prove satisfying spray controls and rescue feedback before expanding lore, content, or 3D production.

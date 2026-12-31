@@ -1,20 +1,34 @@
-"""Locates and runs the two compiled programs, reads their output."""
+"""Locates and runs the two compiled programs, reads their output.
 
-import os, struct, subprocess
+The programs live in kloudray/build. Renders go to the build/ folder of the project whose scene is running
+(<project>/scenes/x.py -> <project>/build), or to KLOUDRAY_WORK if that is set."""
+
+import os, struct, subprocess, sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORK = os.path.join(ROOT, "build")
+BIN = os.path.join(ROOT, "build")
+
+
+def _work():
+    if os.environ.get("KLOUDRAY_WORK"):
+        return os.path.abspath(os.environ["KLOUDRAY_WORK"])
+    d = os.path.dirname(os.path.abspath(sys.argv[0] or "."))
+    return os.path.join(os.path.dirname(d) if os.path.basename(d) == "scenes" else os.getcwd(), "build")
+
+
+WORK = _work()
 
 
 def _exe(name):
-    p = os.path.join(WORK, name + (".exe" if os.name == "nt" else ""))
+    p = os.path.join(BIN, name + (".exe" if os.name == "nt" else ""))
     if not os.path.exists(p):
-        raise SystemExit(f"{p} not found - build first (see README)")
+        raise SystemExit(f"{p} not found - run kloudray/build.sh first")
     return p
 
 
 def work(name):
+    os.makedirs(WORK, exist_ok=True)
     return os.path.join(WORK, name)
 
 

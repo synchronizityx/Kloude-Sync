@@ -1,6 +1,6 @@
 """GAME SET / 8. CONCEPTUAL GAMEPLAY MOCKUP, NOT ACTUAL GAMEPLAY. A contained side-on level: ship at one end, beacon site at the other."""
 from _start import *
-from nwbr.hud import *
+from kloudray.hud import *
 N="g08_planet_gameplay";opt=options(N,30);s=Scene();rg=np.random.default_rng(108)
 metals(s);lights(s,engine=(1,1.4,1.8),amber=(40,19,5.5));C=crew(s,suit=(.88,.46,.12),legs=(.16,.18,.22),pack=(.70,.68,.62));C2=crew(s,prefix='b_',suit=(.20,.56,.56),legs=(.16,.18,.22),pack=(.70,.68,.62))
 s.mat('rock',(.085,.070,.105),(.24,.19,.25),rough=.85,scale=.55,bump=.13,contrast=2.2,strat=.7);s.mat('turf',(.12,.30,.26),(.32,.52,.38),rough=.95,scale=1.4,bump=.12);s.mat('far1',(.085,.10,.17),(.17,.17,.27),rough=.95,scale=.12,strat=.6);s.mat('far2',(.13,.15,.24),(.24,.23,.33),rough=.95,scale=.08,strat=.6)

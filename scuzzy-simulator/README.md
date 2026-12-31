@@ -18,10 +18,10 @@ Both are 2560x1440.
 
 ## Render them again
 
-The scenes use the shared engine in [`no-way-back`](../no-way-back). Its README lists the requirements.
+The scenes use [Kloudray](../kloudray), the shared engine. Its README lists the requirements.
 
 ```bash
-cd no-way-back && ./build.sh && cd ..
+kloudray/build.sh      # compile the engine once
 python3 scuzzy-simulator/scenes/sz02_algorithm_nest.py --scale 0.4 --spp 20 --out preview.png   # quick preview
 python3 scuzzy-simulator/scenes/sz01_clay_street.py --spp 56 --out sz01.png                     # as published
 python3 scuzzy-simulator/scenes/sz02_algorithm_nest.py --spp 64 --out sz02.png                  # as published
@@ -36,7 +36,6 @@ The lettering needs the Archivo Black font. If it is somewhere else on your mach
 - **Look:** chunky clay toys, glossy slime, small depth of field. The painterly filter used for NO WAY BACK is off.
 - **Colour rule:** warm daylight and cyan water mean clean; purple and pink mean infected.
 - **Strengths:** screens, cables, slime, props and environments. Characters work best as simple toys.
-- **Fog gotcha:** uniform fog with no `fogbox` goes on forever and absorbs all the sunlight. Always give it a box when using a sun.
-- **Water gotcha:** any glow (`e`) on a material turns it into a flat light source, so keep water at zero glow.
+- **Fog and water:** see "Things that will bite you" in the [Kloudray README](../kloudray/README.md).
 
 No license has been chosen, so normal copyright rules apply.

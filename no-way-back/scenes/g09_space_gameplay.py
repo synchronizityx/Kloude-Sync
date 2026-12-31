@@ -1,6 +1,6 @@
 """GAME SET / 9. CONCEPTUAL GAMEPLAY MOCKUP, NOT ACTUAL GAMEPLAY. Top-down flying: steer through the gap, grab the salvage."""
 from _start import *
-from nwbr.hud import *
+from kloudray.hud import *
 N="g09_space_gameplay";opt=options(N,28);s=Scene();rg=np.random.default_rng(109)
 metals(s);lights(s,engine=(34,62,92))
 s.mat('rk',(.15,.12,.10),(.38,.31,.25),rough=.9,scale=.30,bump=.16,contrast=2);s.mat('rk2',(.10,.11,.13),(.27,.28,.30),rough=.85,scale=.42,bump=.16,contrast=2);s.mat('ice',(.30,.58,.66),(.66,.86,.88),rough=.2,f0=.06,scale=.4,trans=.4,bump=.05);s.mat('spark',(0,0,0),e=(80,38,12))

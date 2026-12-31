@@ -1,6 +1,6 @@
 """GAME SET / 10. Manual diagram: the six-stage chapter loop. Needs the other images rendered first. Concept, features may change."""
 from _start import *
-from nwbr.hud import *
+from kloudray.hud import *
 import html
 N="g10_chapter_loop";opt=options(N,1);I=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"images")
 C=[('Aboard the ship','Manage the crew, the supplies and','the captain\'s cover story.','g07_ship_cutaway',BONE),('Through space','Dodge hazards and asteroids.','Sometimes, fight.','g09_space_gameplay',BONE),('Arrive on a planet','Explore one self-contained world','and meet whoever lives there.','g06_valley',BONE),
