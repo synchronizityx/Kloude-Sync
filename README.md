@@ -12,6 +12,7 @@ Quantum synchronicities, techno-optimism, growth mindset — Calgary indie game 
 | Folder | What it is |
 |---|---|
 | [no-way-back](no-way-back) | **NO WAY BACK — One Ship. One Crew. One Impossible Secret.** Concept art for a linear 2D space adventure, plus the renderer that makes it. Pictures in [no-way-back/images](no-way-back/images). |
+| [scuzzy-simulator](scuzzy-simulator) | **SCUZZY SIMULATOR — Run. Jump. Spray. Heal.** Raw idea: a silly 2D water-blaster game about curing screen-addicted zombies. Concept art, scene scripts and a [handoff doc](scuzzy-simulator/HANDOFF.md). |
 
 ## NO WAY BACK
 
