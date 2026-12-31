@@ -1,10 +1,12 @@
 # Rendering pipeline
 
+Scene numbers below (01, 02, g05, s2_09...) are NO WAY BACK scenes in [`no-way-back/scenes`](../../no-way-back/scenes), where this engine started. `build/NN.*` files go to the build folder of the project being rendered.
+
 ```
-scenes/NN.py -> geometry + materials + lights -> build/NN.scn (binary)
-             -> build/pathtracer -> build/NN.raw (HDR colour, depth, normals)
-             -> nwbr/post.py -> PNG
-build/volume -> HDR gas environments (all of scene 01; the window view in 02)
+<project>/scenes/NN.py -> geometry + materials + lights -> build/NN.scn (binary)
+             -> kloudray/build/pathtracer -> build/NN.raw (HDR colour, depth, normals)
+             -> kloudray/post.py -> PNG
+kloudray/build/volume -> HDR gas environments (NO WAY BACK: all of scene 01; the window view in 02)
 ```
 
 ## Raymarcher: `src/volume.cpp`
@@ -35,18 +37,18 @@ Two blended colours, roughness, reflectance at normal incidence, metal on/off, g
 
 No image textures, solid glass or true subsurface scattering.
 
-## Geometry: `nwbr/scene.py`, `nwbr/figures.py`
+## Geometry: `kloudray/scene.py`, `kloudray/figures.py`
 
 - Boxes with bevels, tubes, cylinders, lathed shapes, convex hulls, quads and raw meshes.
 - `Scene.sdf()` turns any distance function into a mesh with marching cubes. The towers in scene 04, the blanket in 03 and all people use it.
 - `human()` takes positions for pelvis, chest, head, hands and feet and solves the elbows and knees. Optional rounded suit and backpack. Figures are featureless on purpose. `outfit=` colours clothing, hair, skin and pack separately.
-- `nwbr/props.py` holds plants, rocks, terrain, skies, jars, hats, awnings, four placeholder alien body types and one placeholder ship. `Scene.sub()` and `Scene.add()` build a prop once and place many copies.
+- `kloudray/props.py` holds plants, rocks, terrain, skies, jars, hats, awnings, four placeholder alien body types and one placeholder ship. `Scene.sub()` and `Scene.add()` build a prop once and place many copies.
 
 ## Denoising
 
 A non-local means filter in the path tracer, guided by measured noise plus surface colour, normal and depth. It runs automatically and has no command-line switch. At low sample counts it leaves a visible swirl texture once the painterly filter is applied.
 
-## Postprocessing: `nwbr/post.py`
+## Postprocessing: `kloudray/post.py`
 
 Bloom, filmic tone curve, anisotropic Kuwahara filter (the brush-like look), sharpening, vignette, saturation, contrast, grain. Scene 01's ship and trail, scene 05's blowing dust, and the motion streaks in 07 and s2_09, are 2D additions at this stage.
 
@@ -56,7 +58,7 @@ Bloom, filmic tone curve, anisotropic Kuwahara filter (the brush-like look), sha
 
 | Component | Reusable for | Status |
 |---|---|---|
-| Path tracer + `Scene` | Promo art, key art, 2D game backgrounds | Working, used for nineteen images |
+| Path tracer + `Scene` | Promo art, key art, 2D game backgrounds | Working, used for both games |
 | `props.py` plants, rocks, skies, terrain | New landscapes, painted game backgrounds | Working, used across the second set |
 | `alien()` and `ship()` | Staging and scale only | Placeholder designs, meant to be replaced by Jonathan's own |
 | `human()` figures | Crowd and silhouette staging, pose reference | Working; too plain for close-ups |

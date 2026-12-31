@@ -1,7 +1,7 @@
 """GAME SET / 7. CONCEPTUAL GAMEPLAY MOCKUP, NOT ACTUAL GAMEPLAY. Side cutaway of the ship with an icon-only management overlay.
 Also writes the clean plate used by the labelled diagram (g11)."""
 from _start import *
-from nwbr.hud import *
+from kloudray.hud import *
 N="g07_ship_cutaway";opt=options(N,44);s=Scene();rg=np.random.default_rng(107)
 metals(s,hull=(.36,.36,.34),hull2=(.55,.54,.49));lights(s,amber=(14,6.6,2),cyan=(2,8.5,9),engine=(26,44,62));C=crew(s,suit=(.52,.34,.16),legs=(.13,.16,.20),pack=(.2,.3,.34))
 s.mat('strip',(0,0,0),e=(112,74,40));s.mat('cool',(0,0,0),e=(60,88,96));s.mat('hot',(0,0,0),e=(50,84,106));s.mat('cut',(.030,.036,.042),(.055,.062,.068),rough=.6,scale=2);s.mat('wood',(.30,.18,.10),(.44,.28,.16),rough=.6,scale=4,strat=.6);s.mat('cloth',(.22,.36,.38),(.32,.48,.48),rough=.9,scale=8);s.mat('cloth2',(.60,.30,.12),(.74,.42,.20),rough=.9,scale=8);s.mat('pale',(.62,.60,.54),(.78,.76,.68),rough=.6,scale=3)

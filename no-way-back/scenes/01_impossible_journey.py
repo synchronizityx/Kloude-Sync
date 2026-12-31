@@ -1,11 +1,11 @@
-"""IMAGE 01: THE IMPOSSIBLE JOURNEY. Volumetric gas canyon (src/volume.cpp, mode 1) plus a small 2D-drawn provisional ship.
+"""IMAGE 01: THE IMPOSSIBLE JOURNEY. Volumetric gas canyon (kloudray/src/volume.cpp, mode 1) plus a small 2D-drawn provisional ship.
 Concept only: every design here is provisional, not final game art."""
 
 import os, sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from nwbr import *
-from nwbr.cli import options
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "kloudray"))  # shared engine
+from kloudray import *
+from kloudray.cli import options
 
 opt = options("01_impossible_journey", 1)
 sc, spp = opt.scale, opt.spp

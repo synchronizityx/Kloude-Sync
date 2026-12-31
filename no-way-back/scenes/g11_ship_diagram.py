@@ -1,6 +1,6 @@
 """GAME SET / 11. Manual diagram: labelled ship cutaway. Run g07_ship_cutaway first; this reuses its clean plate. Layout is provisional."""
 from _start import *
-from nwbr.hud import *
+from kloudray.hud import *
 import html
 N="g11_ship_diagram";opt=options(N,1);F="font-family='Inter Display'"
 pr=projector((.25,1.25,-104.),(.25,1.25,0),(0,1,0),12.0,2560,1440);DY=-20;px=lambda X,y:(lambda q:(q[0],q[1]))(pr(np.array([-X,y,-.9])))

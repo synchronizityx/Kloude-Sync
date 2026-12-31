@@ -1,9 +1,9 @@
 """SCUZZY SIMULATOR: the Algorithm's nest, no people. Rendered with the Kloude-Sync path tracer. Look: claymation toy diorama."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "no-way-back"))  # shared engine
-from nwbr import *
-from nwbr.cli import options
-from nwbr.engine import work, render, load
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "kloudray"))  # shared engine
+from kloudray import *
+from kloudray.cli import options
+from kloudray.engine import work, render, load
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import distance_transform_edt as edt
 N = "sz02_algorithm_nest"; opt = options(N, 96); s = Scene(); rg = np.random.default_rng(7)

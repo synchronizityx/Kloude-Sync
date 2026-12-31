@@ -4,7 +4,7 @@ Every value lives in the scene script; this is the short version. Units are metr
 
 | Scene | Camera | Samples | Random seed |
 |---|---|---|---|
-| 01 Impossible Journey | (-0.55, -0.35, -5.2) -> (0.05, 0.75, 6), 50 deg, set in `volume.cpp` | raymarched | none |
+| 01 Impossible Journey | (-0.55, -0.35, -5.2) -> (0.05, 0.75, 6), 50 deg, set in `kloudray/src/volume.cpp` | raymarched | none |
 | 02 Captain's Secret | (0.75, 1.38, -4.35) -> (0.12, 1.45, 4), 47 deg | 56 | 4 |
 | 03 Life Aboard | (-0.42, 1.36, -0.95) -> (0.12, 1.02, 4.2), 52 deg, slight depth of field | 64 | 11 |
 | 04 Unknown Planet | (2.6, 13.1, -6.8) -> (-4, 26.5, 100), 44 deg | 36 | 5 |

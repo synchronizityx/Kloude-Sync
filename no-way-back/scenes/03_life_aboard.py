@@ -3,9 +3,9 @@ Concept only: every design here is provisional, not final game art."""
 
 import os, sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from nwbr import *
-from nwbr.cli import options
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "kloudray"))  # shared engine
+from kloudray import *
+from kloudray.cli import options
 
 opt = options("03_life_aboard", 64)
 sc, spp = opt.scale, opt.spp
