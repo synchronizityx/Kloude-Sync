@@ -28,6 +28,15 @@ Output goes to `build/<scene>.png` unless you pass `--out`. The first Python run
 
 See the [Kloudray README](../kloudray/README.md) for supported systems and what was tested.
 
+### Animation
+
+`scenes/a08_emerging_threat.py` turns image 08 into a seamless 5-second loop, one render per frame. It also needs `ffmpeg`. The video is not kept in the repo.
+
+```bash
+python3 scenes/a08_emerging_threat.py            # 120 frames, about 45 minutes on 2 cores; safe to stop and resume
+python3 scenes/a08_emerging_threat.py --grade    # clean up, colour and encode to build/a08_emerging_threat.mp4
+```
+
 ## Layout
 
 | Path | What it is |
