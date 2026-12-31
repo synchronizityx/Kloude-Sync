@@ -11,7 +11,8 @@ Quantum synchronicities, techno-optimism, growth mindset — Calgary indie game 
 
 | Folder | What it is |
 |---|---|
-| [kloudray](kloudray) | **KLOUDRAY** — the shared engine. An offline 3D renderer that makes the concept art for every game here. |
+| [kloudray](kloudray) | **KLOUDRAY V1 (OG Version)** — the original engine, frozen. An offline 3D renderer with the claymation and painted look, used by every game here. Backup branch: `kloudray-v1-og`. |
+| [kloudray-v2](kloudray-v2) | **KLOUDRAY V2** — a separate engine for all other art styles. One scene, many styles through plugins, with filters on top. |
 | [no-way-back](no-way-back) | **NO WAY BACK — One Ship. One Crew. One Impossible Secret.** Concept art and scene scripts for a linear 2D space adventure. Pictures in [no-way-back/images](no-way-back/images). |
 | [scuzzy-simulator](scuzzy-simulator) | **SCUZZY SIMULATOR — Run. Jump. Spray. Heal.** Raw idea: a silly 2D water-blaster game about curing screen-addicted zombies. Concept art, scene scripts and a [handoff doc](scuzzy-simulator/HANDOFF.md). |
 
