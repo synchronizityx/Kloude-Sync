@@ -1,0 +1,21 @@
+macOS 15.8.3, Apple M1 (Virtual), checks on downloads: assessments enabled
+ok    the Mac's own Archive Utility unpacks it
+ok    the app is whole after unpacking (seal checked)
+ok    macOS stops it the first time, as the instructions say
+_LSOpenURLsWithCompletionHandler() failed with error -10673.
+FAIL  first start, from a double-click, in 208 seconds
+FAIL  Milo's game is in Documents/Kloudray
+curl: option : blank argument where content is expected
+curl: try 'curl --help' or 'curl --manual' for more information
+FAIL  Play it answers
+ok    running it changed nothing inside the app
+No matching processes belonging to you were found
+_LSOpenURLsWithCompletionHandler() failed with error -10673.
+FAIL  clicking the app again brings a closed window back
+tools/check_mac_app.sh: line 7:  7688 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "$@"
+FAIL  Quit leaves nothing running
+ok    and tidies up
+FAIL  starts from a place it cannot write to, without Chrome, in 143 seconds
+FAIL  and then opens in Safari
+FAIL  Force Quit leaves nothing running either
+8 PROBLEMS
