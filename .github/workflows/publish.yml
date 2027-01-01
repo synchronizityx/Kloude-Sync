@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           exec > >(tee /tmp/l) 2>&1; trap 'c=$?; sleep 1; echo "::notice::exit $c $(tail -8 /tmp/l | tr "\n" " ")"' EXIT; set -x
-          gh run download 53185306314 -n windows -D /tmp/w
-          mv /tmp/w/Kloudray-Studio-Windows.zip /tmp/w/Kloudray-Studio-for-Windows.zip; gh release upload studio-v1 /tmp/w/Kloudray-Studio-for-Windows.zip --clobber
-          gh release delete-asset studio-v1 kloudray-studio-windows.zip -y || true
+          gh run download 53191869603 -n mac -D /tmp/m; sha256sum /tmp/m/*.zip | grep b2a7e1f48c117d09
+          mv /tmp/m/Kloudray-Studio-Mac.zip /tmp/m/Kloudray-Studio-for-Mac.zip; gh release upload studio-v1 /tmp/m/Kloudray-Studio-for-Mac.zip --clobber
           gh release edit studio-v1 --notes-file kloudray-studio/packaging/release-notes.md
+          gh release delete-asset studio-v1 kloudray-studio-mac.zip -y || true

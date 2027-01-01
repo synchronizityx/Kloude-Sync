@@ -2,7 +2,7 @@ Type what you want in your game, like "a girl named Pip in a mustard coat who ca
 
 ## Download
 - **Windows 10 or 11:** [Kloudray-Studio-for-Windows.zip](https://github.com/synchronizityx/Kloude-Sync/releases/download/studio-v1/Kloudray-Studio-for-Windows.zip). Everything is inside, nothing else to install.
-- **Mac with an Apple chip (M1 or newer), macOS 13 or newer:** [kloudray-studio-mac.zip](https://github.com/synchronizityx/Kloude-Sync/releases/download/studio-v1/kloudray-studio-mac.zip). The first start downloads about 150 MB, once.
+- **Mac with an Apple chip (M1 or newer), macOS 13 or newer:** [Kloudray-Studio-for-Mac.zip](https://github.com/synchronizityx/Kloude-Sync/releases/download/studio-v1/Kloudray-Studio-for-Mac.zip). Everything is inside, nothing else to install.
 
 The "Source code" files below are added by GitHub. You do not need them.
 
@@ -11,13 +11,17 @@ The "Source code" files below are added by GitHub. You do not need them.
 2. Double-click **Kloudray Studio**. If Windows says it protected your PC, choose **More info**, then **Run anyway**. The app is new and not signed yet.
 3. Press **Play it** to try Milo's game.
 
+Keep the small text window open while you use it. Close it to stop.
+
 ## Mac
-1. Double-click the ZIP, then double-click **start-studio.command**.
-2. macOS blocks it the first time. Press **Done**, not Move to Trash.
+1. Double-click the ZIP, then double-click **Kloudray Studio**.
+2. macOS blocks it the first time, because we are not a registered Apple developer yet. Press **Done**, not Move to Trash.
 3. Open **System Settings > Privacy & Security**, scroll down, press **Open Anyway** and confirm with your password. Once only.
-4. If it asks to use Documents or Downloads, press **Allow**.
+4. If it asks to use your Documents folder, press **Allow**.
 5. Press **Play it** to try Milo's game.
 
-Keep the small text window open while you use it. Your games are saved in Documents, in a folder called Kloudray.
+To stop it, right-click its icon in the Dock and choose **Quit**.
+
+Your games are saved in Documents, in a folder called Kloudray.
 
 It works without an account. Connecting your own Claude API key lets it understand much more; that is paid separately, to Anthropic.
