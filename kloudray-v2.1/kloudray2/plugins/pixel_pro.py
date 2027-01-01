@@ -4,7 +4,7 @@ texture, while shadows, reflections, light shafts, glow and a tabletop depth blu
 import numpy as np, cv2
 from .pixel import BAYER
 from .pixel_enhanced import PixelEnhanced
-from ..fx import focus_blur, screen_pos, shafts
+from ..fx import autofocus, focus_blur, screen_pos, shafts
 from ..kit import textures
 from ..look import tone, to_lab, to_rgb
 from ..plugin import Lever
@@ -86,9 +86,7 @@ class PixelPro(PixelEnhanced):
         if big.shape[1] < 2560:
             big, D = (cv2.copyMakeBorder(q, 0, 0, 0, 2560 - q.shape[1], cv2.BORDER_REPLICATE) for q in (big, D))
         if v["tilt"] > 0:
-            y, x = np.mgrid[0:h, 0:w]
-            c = np.exp(-(((x / w - 0.5) / 0.22) ** 2 + ((y / h - 0.55) / 0.22) ** 2)) * (obj >= 0)
-            fo = f.shot.get("focus_on") or float((depth * c).sum() / max(c.sum(), 1e-6))
+            fo = autofocus(f)
             glowy = 1 + 2.2 * up(lamp)[..., None] if big.shape[1] == w * k else 1 + 2.2 * cv2.copyMakeBorder(up(lamp).astype(np.uint8), 0, 0, 0, 2560 - w * k, cv2.BORDER_REPLICATE)[..., None]
             big = focus_blur((big**2.2 * glowy).astype(np.float32), D, fo, 30 * v["tilt"], 2560, keep=0.10)
             big = np.clip(big, 0, 1) ** (1 / 2.2)

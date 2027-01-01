@@ -9,3 +9,6 @@ from .tech import *
 from . import textures
 from .village import *
 from .critters import *
+from .yuletide import *
+from . import heroine
+from .skies import *

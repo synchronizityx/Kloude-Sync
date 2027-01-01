@@ -679,10 +679,10 @@ static V radiance(V o, V d, V back, Rng& r, V* aA, V* aN, float* aD) {  // back:
     if (hit && M[T[h.i].m].ior <= 0 && mx(s.e) <= 0 && s.trans == 0) {
       const Mat& m = M[T[h.i].m];
       float bend = 0;
-      if (m.round > 0 && b < 2) bend = roundoff(s, h, d, m.round, r);
+      if (m.round > 0 && b == 0) bend = roundoff(s, h, d, m.round, r);
       if (H.wear > 0 || H.grime > 0) aging(s, bend, r);
     }
-    if (hit && H.snow > 0 && mx(s.e) <= 0 && M[T[h.i].m].ior <= 0 && s.trans >= 0) snowfall(s, r);
+    if (hit && H.snow > 0 && mx(s.e) <= 0 && M[T[h.i].m].ior <= 0 && s.trans >= 0 && s.sss >= 0) snowfall(s, r);
     if (b == 0) {
       *aA = hit ? s.alb : V(0);
       *aN = hit ? s.n : V(0);
@@ -777,7 +777,7 @@ static V radiance(V o, V d, V back, Rng& r, V* aA, V* aN, float* aD) {  // back:
       V l;
       Sf s2 = s;
       V leak(1);
-      bool soft = s.sss > 0 && b < 2;
+      bool soft = s.sss > 0 && b == 0;
       if (soft) {  // light goes in here and comes out nearby; red travels furthest
         const float D[3] = {s.sss, s.sss * .55f, s.sss * .34f};
         int c0 = min(2, int(r.f() * 3));

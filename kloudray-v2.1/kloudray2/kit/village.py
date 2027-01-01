@@ -151,14 +151,14 @@ def tower(s, r=0.6, h=3.4, wall="wall", roof="roof", trim="trim", glass="win", r
         for k in range(seg):
             if (k + f) % 2 == 0:
                 R = rot("y", 360 / seg * (k + 0.5) + 90)
-                window(o, R @ A([0, 0, ap + 0.01]) + [0, 0.7 + f * (h - 1.2) / max(1, floors - 1) * 0.72, 0], 0.11, 0.2, glass, trim, R=R, cross=(0, 1), arch=True, sill=False)
+                window(o, R @ A([0, 0, ap + 0.01]) + [0, h * 0.28 + f * (h - 1.2) / max(1, floors - 1) * 0.72, 0], r * 0.17, r * 0.34, glass, trim, R=R, cross=(0, 1), arch=True, sill=False, depth=min(0.05, r * 0.07))
     if clock:
         for k in range(seg):
             R = rot("y", 360 / seg * (k + 0.5) + 90)
-            c = R @ A([0, 0, ap + 0.02]) + [0, h - 0.48, 0]
-            o.lathe([(0, 0.02), (r * 0.30, 0.02), (r * 0.30, 0)], c, clock, 20, axis=R @ A([0, 0, 1.0]))
+            c = R @ A([0, 0, ap + 0.005]) + [0, h - r * 0.75, 0]
+            o.lathe([(0, 0.02), (r * 0.34, 0.02), (r * 0.34, 0)], c, clock, 20, axis=R @ A([0, 0, 1.0]))
             for a, l in ((40, 0.16), (160, 0.22)):
-                o.tube([c + R @ A([0, 0, 0.035]), c + R @ A([np.sin(np.radians(a)) * r * l * 1.6, np.cos(np.radians(a)) * r * l * 1.6, 0.035])], 0.014, hands or trim, 5)
+                o.tube([c + R @ A([0, 0, 0.028]), c + R @ A([np.sin(np.radians(a)) * r * l * 1.3, np.cos(np.radians(a)) * r * l * 1.3, 0.028])], r * 0.022, hands or trim, 5)
     if ball_top:
         ball(o, (0, h + rise + 0.05, 0), 0.09, ball_top, 12)
     return o.merge()

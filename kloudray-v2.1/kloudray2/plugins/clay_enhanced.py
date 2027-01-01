@@ -2,7 +2,7 @@
 soft studio light."""
 
 import numpy as np, cv2
-from ..fx import focus_blur
+from ..fx import focus_blur, autofocus
 from ..kit import textures
 from ..look import tone, glow, to_lab, to_rgb
 from ..plugin import Plugin, Lever
@@ -68,10 +68,7 @@ class ClayEnhanced(Plugin):
     def lens(self, f, v, c):
         if v["focus"] <= 0:
             return c
-        y, x = np.mgrid[0 : f.h, 0 : f.w]
-        w = np.exp(-(((x / f.w - 0.5) / 0.2) ** 2 + ((y / f.h - 0.55) / 0.2) ** 2)) * (f.obj >= 0)
-        at = f.shot.get("focus_on") or float((f.depth * w).sum() / max(w.sum(), 1e-6))
-        return focus_blur(np.minimum(c, 30).astype(np.float32), f.depth, at, 34 * v["focus"], f.w, keep=0.06)
+        return focus_blur(np.minimum(c, 30).astype(np.float32), f.depth, autofocus(f), 34 * v["focus"], f.w, keep=0.06)
 
     def develop(self, f, v):
         c = self.lens(f, v, f.color)

@@ -77,3 +77,17 @@ def motes(w, h, n, rg, size=1.0, depth=None):
     for x, y, r, a in zip(rg.uniform(0, w, n), rg.uniform(0, h, n), rg.gamma(2.0, 0.8, n) * size, rg.uniform(0.15, 1, n)):
         cv2.circle(o, (int(x * 8), int(y * 8)), max(4, int(r * 8)), float(a / (1 + r * r * 0.10)), -1, cv2.LINE_AA, 3)
     return o
+
+
+def autofocus(f):
+    """Distance to the subject: whatever stands out nearest the middle, ignoring sky and far background."""
+    if f.shot.get("focus_on"):
+        return float(f.shot["focus_on"])
+    y, x = np.mgrid[0 : f.h, 0 : f.w]
+    w = (np.exp(-(((x / f.w - 0.5) / 0.2) ** 2 + ((y / f.h - 0.5) / 0.22) ** 2)) * (f.obj >= 0))[::4, ::4].ravel()
+    d = f.depth[::4, ::4].ravel()
+    if w.sum() < 1e-6:
+        return 10.0
+    i = np.argsort(d)
+    c = np.cumsum(w[i]) / w.sum()
+    return float(d[i][np.searchsorted(c, 0.3)])
