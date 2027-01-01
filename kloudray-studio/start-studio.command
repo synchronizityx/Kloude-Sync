@@ -21,13 +21,13 @@ xattr -d com.apple.quarantine bin/mac/render2 2>/dev/null
 [ -x bin/mac/render2 ] || chmod +x bin/mac/render2
 
 if [ ! -f python.nosync/ready.txt ]; then
-  printf '\n  First start: setting Kloudray Studio up in this folder. This downloads about 200 MB\n  once and takes a minute or two. Nothing else on this Mac changes.\n\n'
+  printf '\n  First start: setting Kloudray Studio up in this folder. This downloads about 150 MB\n  once and takes a minute or two. Nothing else on this Mac changes.\n\n'
   rm -rf python.nosync python.part && mkdir python.part || stop "This folder cannot be written to. Move it somewhere else, like your home folder, and try again."
   # shellcheck disable=SC1091
   . tools/mac-python.txt
   curl -fL --retry 3 --progress-bar -o python.part/python.tar.gz "$URL" || stop "Python could not be downloaded. Check the internet connection and start again."
   echo "$SHA256  python.part/python.tar.gz" | shasum -a 256 -c - >/dev/null 2>&1 || stop "The Python download was damaged. Start again to download it again."
-  tar -xzf python.part/python.tar.gz -C python.part && mv python.part/python python.nosync && rm -rf python.part || stop "There may not be enough free space. About 1 GB is needed."
+  tar -xzf python.part/python.tar.gz -C python.part && mv python.part/python python.nosync && rm -rf python.part || stop "There may not be enough free space. About 700 MB is needed."
   "$PY" -m pip install --disable-pip-version-check --no-warn-script-location --only-binary :all: -r requirements-mac.txt || stop "The drawing tools could not be downloaded. Check the internet connection and start again."
   echo ok > python.nosync/ready.txt
 fi

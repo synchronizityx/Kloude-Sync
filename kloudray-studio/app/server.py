@@ -328,6 +328,10 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = os.name != "nt"
 
+    def handle_error(s, request, client_address):
+        if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):  # a browser that hangs up early is normal
+            super().handle_error(request, client_address)
+
 
 def window(url):
     """Opens its own window when Edge or Chrome is there, otherwise a browser tab."""

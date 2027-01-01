@@ -51,11 +51,17 @@ jobs:
     defaults: { run: { working-directory: kloudray-studio, shell: bash } }
     steps:
       - uses: actions/checkout@v5
-      - name: Safari and Chrome
+      - name: The ZIP as a fresh download
         run: |
-          sudo safaridriver --enable || true
-          D=qa/${{ matrix.on }}; rm -rf $D; mkdir -p $D
-          for W in safari chrome; do python3 tools/check_mac.py $D/$W $W > $D/$W.txt 2>&1 || true; cat $D/$W.txt; done
+          D=$PWD/qa/${{ matrix.on }}; rm -rf "$D"; mkdir -p "$D"; sudo safaridriver --enable || true
+          python3 tools/make_zip.py mac /tmp | tee "$D/zip.txt"
+          bash tools/check_mac_download.sh /tmp/kloudray-studio-mac.zip "$D/fresh" > "$D/fresh.txt" 2>&1 || true
+          cat "$D/fresh.txt"; cd "$(cat "$D/fresh/where.txt")"
+          python3 tools/check_studio.py ./start-studio.command > "$D/deep.txt" 2>&1 || true
+          grep -v "^      |" "$D/deep.txt"
+          ./python.nosync/bin/python3 tools/check.py > "$D/engine.txt" 2>&1 || true
+          tail -1 "$D/engine.txt"
+          for W in safari chrome; do python3 tools/check_mac.py "$D/$W" $W > "$D/$W.txt" 2>&1 || true; cat "$D/$W.txt"; done
       - name: Send the results back to the branch
         if: always()
         run: |

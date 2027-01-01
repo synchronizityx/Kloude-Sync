@@ -86,6 +86,9 @@ url = next(m[0] for m in (re.search(r"http://127\S+", l) for l in app.stdout) if
 b = Browser()
 try:
     b.size(1400, 900)
+    b.go(url.split("?")[0])  # a page with one plain sentence, to see what this browser can paint at all
+    time.sleep(1)
+    b.shot("0-plain-text")
     b.go(url)
     say(b.until("typeof S !== 'undefined' && S && S.project && document.querySelectorAll('#shelf .card').length", 30), f"{WHO.capitalize()} opens the app with Milo's game in it")
     b.js("window.oops = []; addEventListener('error', e => oops.push(e.message)); addEventListener('unhandledrejection', e => oops.push(String(e.reason)))")
