@@ -1,5 +1,13 @@
 ![Kloude-Sync](assets/banner.svg)
 
+## ⭐ Kloudray for Claude
+
+**Say it. See it move. Play it.** Attach one ZIP to a Claude chat, describe your hero, and watch them come to life: designed, animated and running through a level you can play. Nothing to install, no API key.
+
+**[Get it here](https://github.com/synchronizityx/Kloude-Sync/releases/tag/kloudray-for-claude-v1)**
+
+[![A robot chef and his pizza-oven dog in a snowy level, made by chatting](https://github.com/synchronizityx/Kloude-Sync/releases/download/kloudray-for-claude-v1/kloudray-for-claude.png)](https://github.com/synchronizityx/Kloude-Sync/releases/tag/kloudray-for-claude-v1)
+
 # Kloude-Sync
 
 **Synchronizityx working with Claude — shared concept studio.**

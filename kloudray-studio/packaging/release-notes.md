@@ -1,4 +1,6 @@
-Type what you want in your game, like "a girl named Pip in a mustard coat who can run", and Kloudray Studio draws it, animates it and saves it on your computer. Milo's Adventure, a small playable game made with it, is inside.
+> **New, and our main version now: [Kloudray for Claude](https://github.com/synchronizityx/Kloude-Sync/releases/tag/kloudray-for-claude-v1).** Nothing to install and no API key, it runs inside a Claude chat.
+
+Type what you want in your game, like "a robot named Tock with a red scarf who can run and jump", and Kloudray Studio draws it, animates it and saves it on your computer. Milo's Adventure, a small playable game made with it, is inside.
 
 ## Download
 - **Windows 10 or 11:** [Kloudray-Studio-for-Windows.zip](https://github.com/synchronizityx/Kloude-Sync/releases/download/studio-v1/Kloudray-Studio-for-Windows.zip). Everything is inside, nothing else to install.
@@ -24,4 +26,4 @@ To stop it, right-click its icon in the Dock and choose **Quit**.
 
 Your games are saved in Documents, in a folder called Kloudray.
 
-It works without an account. Connecting your own Claude API key lets it understand much more; that is paid separately, to Anthropic.
+Kloudray Studio is made to run on your own Claude API key, which needs a paid Claude Credits account. Set a spending limit: bigger models and bigger requests cost more.
