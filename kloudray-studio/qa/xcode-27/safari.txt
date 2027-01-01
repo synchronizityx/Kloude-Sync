@@ -1,0 +1,80 @@
+#=#=#                                                                          #                                                                          2.7%#############################                                             41.0%####################################################                      73.3%######################################################################## 100.0%
+Safari 27.0.1 on macOS 27.0.1
+ok    Safari opens the app with Milo's game in it
+      visible: ['visible', True, 57, 8, 13] frames in a second: 60 one drawing step by hand: fine errors: []
+      drawing with the graphics chip: False {'small plain': 255, 'big plain': 255, 'chip': 'Apple GPU', 'big': 'InvalidStateError: The object is in an invalid state.', 'small': 'InvalidStateError: The object is in an invalid state.'}
+      letters drawn in: Bahnschrift
+ok    all 63 cards show their picture 
+ok    every card opens
+ok    tap a style: it is tried on
+ok    tap a filter: it is added
+ok    save: a new version, in use
+ok    and back to the first version
+ok    another time of day on a place
+ok    New game
+ok    type a sentence, press Make it, get a robot, a place, a chest and coins
+ok    the real Claude address is reached and turns down a made-up key
+ok    fits a narrow window
+ok    back to Milo
+ok    no errors on the page 
+ok    Play it opens the slice
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49187)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49185)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/http/server.py", line 442, in handle
+    self.handle_one_request()
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/http/server.py", line 442, in handle
+    self.handle_one_request()
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/http/server.py", line 408, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/http/server.py", line 408, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49186)
+Traceback (most recent call last):
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/http/server.py", line 442, in handle
+    self.handle_one_request()
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/http/server.py", line 408, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/Kloude-Sync/Kloude-Sync/kloudray-studio/python.nosync/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+ok    the slice plays from the title to the ending in 42 s, 47 coins, 17 frames a second, moves used: attack, backflip, celebrate, climb, fall, hurt, idle, jump, run, skate
+
+ALL GOOD
