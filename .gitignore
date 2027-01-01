@@ -27,3 +27,6 @@ build/
 __pycache__/
 *.pyc
 .venv/
+python.nosync/
+python.part/
+.DS_Store

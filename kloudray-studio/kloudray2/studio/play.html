@@ -18,7 +18,9 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 "use strict";
 const D = /*GAME*/null;
 document.title = D.name;
-const c = document.getElementById("c"), g = c.getContext("2d"), you = D.you.moves, VIEW = 7;
+/* Some computers cannot draw with the graphics chip (remote or virtual Macs, a sleeping driver). Find out once, then draw the plain way. */
+const SOFT = (() => { try { const c = document.createElement("canvas"); c.width = c.height = 300; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 300, 300); return g.getImageData(9, 9, 1, 1).data[3] === 255 ? undefined : { willReadFrequently: true }; } catch { return { willReadFrequently: true }; } })();
+const c = document.getElementById("c"), g = c.getContext("2d", SOFT), you = D.you.moves, VIEW = 7;
 let FLOOR = .86;
 /* ---- pictures */
 const load = s => { const i = new Image(); i.src = s.src; s.img = i; return i.decode().catch(() => {}); }, all = [];
@@ -26,8 +28,8 @@ for (const q of [D.you, ...D.friends, ...D.beasts]) for (const m of Object.value
 for (const k of ["objects", "items", "effects", "menus", "tiles"]) for (const m of Object.values(D[k])) all.push(load(m));
 for (const s of D.stages) for (const l of s.layers) all.push(load(l));
 
-if (D.font) all.push(load(D.font).then(() => { const i = D.font.img, q = D.font.dark = document.createElement("canvas"); q.width = i.naturalWidth; q.height = i.naturalHeight; const x = q.getContext("2d"); x.drawImage(i, 0, 0); x.globalCompositeOperation = "multiply"; x.fillStyle = "#a5522c"; x.fillRect(0, 0, q.width, q.height); x.globalCompositeOperation = "destination-in"; x.drawImage(i, 0, 0); }));  // brown letters for light panels
-const cut = T => { T.cut = {}; for (const k in T.at) { const q = document.createElement("canvas"); q.width = q.height = T.size; q.getContext("2d").drawImage(T.img, -T.at[k][0] * T.size, -T.at[k][1] * T.size); T.cut[k] = q; } };
+if (D.font) all.push(load(D.font).then(() => { const i = D.font.img, q = D.font.dark = document.createElement("canvas"); q.width = i.naturalWidth; q.height = i.naturalHeight; const x = q.getContext("2d", SOFT); x.drawImage(i, 0, 0); x.globalCompositeOperation = "multiply"; x.fillStyle = "#a5522c"; x.fillRect(0, 0, q.width, q.height); x.globalCompositeOperation = "destination-in"; x.drawImage(i, 0, 0); }));  // brown letters for light panels
+const cut = T => { T.cut = {}; for (const k in T.at) { const q = document.createElement("canvas"); q.width = q.height = T.size; q.getContext("2d", SOFT).drawImage(T.img, -T.at[k][0] * T.size, -T.at[k][1] * T.size); T.cut[k] = q; } };
 const O = D.objects, I = D.items, E = D.effects, N = D.menus, first = (o, ...k) => k.map(x => o[x]).find(Boolean) || Object.values(o)[0];
 /* ---- keys */
 const key = {}, hit = {}, MAP = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", Space: "jump", KeyX: "hit", KeyJ: "hit", ShiftLeft: "skate", ShiftRight: "skate", Enter: "go" };

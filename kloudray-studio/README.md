@@ -8,7 +8,13 @@ It opens with a finished example, **Milo's Adventure**: a small playable game ma
 
 **Windows 10 or 11:** double-click `start-studio.bat`. The first start downloads a few hundred MB and takes some minutes. After that it opens in seconds.
 
-**Linux or Mac:** `./studio.sh`
+**Mac with an Apple chip (M1 or newer), macOS 13 or newer:** double-click `start-studio.command`.
+
+- The first time, macOS says "start-studio.command" Not Opened, because it does not come from a registered Apple developer. Press **Done**, not the blue Move to Trash. Open System Settings, Privacy & Security, scroll down and press **Open Anyway**. macOS asks for your Mac password to confirm. This is once only. Do it only if you got the file from somebody you trust.
+- If it asks whether Terminal may use your Documents (or Downloads) folder, press Allow. That is where your games are saved.
+- The first start downloads about 150 MB into this folder, including its own Python. It installs nothing on your Mac. To remove it all, delete this folder.
+
+**Linux:** `./studio.sh`
 
 Everything you make is saved in `Documents/Kloudray`, one folder per game. Updating or deleting this program never touches it.
 
@@ -27,7 +33,7 @@ Without Claude it knows a fixed list of words: people, clothes, 13 moves, gear, 
 
 Press **Connect Claude** and it understands anything you type, and can sculpt new things that are in no list: monsters, vehicles, food, houses. It needs your own API key from [platform.claude.com](https://platform.claude.com/settings/keys), which is paid separately from a Claude subscription. Set a monthly limit there. The app shows roughly what you have used.
 
-Your key is kept outside the game folders (`.kloudray` in your user folder), encrypted for your Windows user, and sent to Anthropic only. Claude sends back a plan, never pictures or program code. Every step of the plan is checked before anything is made. The pictures are always made here, by the engine.
+Your key is kept outside the game folders (`.kloudray` in your user folder), encrypted for your Windows user, or in a file only your own user can read on a Mac, and sent to Anthropic only. Claude sends back a plan, never pictures or program code. Every step of the plan is checked before anything is made. The pictures are always made here, by the engine.
 
 ## What is tested, and what is not
 

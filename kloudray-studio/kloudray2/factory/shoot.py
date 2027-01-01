@@ -1,6 +1,6 @@
 """Photographs a small scene straight on, without random light, and hands it to a style. One unit = one metre."""
 
-import os, subprocess, tempfile
+import os, subprocess, sys, tempfile
 import numpy as np
 from .. import engine
 from ..plugin import Frame
@@ -9,7 +9,7 @@ SUN = (-0.45, 0.72, 0.62)
 
 
 def renderer():
-    """The one built on this computer, otherwise the ready-made Windows version."""
+    """The one built on this computer, otherwise the ready-made one for Windows or for Macs with an Apple chip."""
     nt = os.name == "nt"
     exe = os.path.join(engine.ROOT, "build", "render2" + (".exe" if nt else ""))
     if os.path.exists(exe):
@@ -22,6 +22,9 @@ def renderer():
         for name in ("render2-avx2.exe",) * bool(cpu.get("AVX2") and cpu.get("FMA3")) + ("render2.exe",):
             if os.path.exists(os.path.join(engine.ROOT, "bin", "windows", name)):
                 return os.path.join(engine.ROOT, "bin", "windows", name)
+    mac = os.path.join(engine.ROOT, "bin", "mac", "render2")
+    if sys.platform == "darwin" and os.path.exists(mac):
+        return mac
     raise SystemExit("The renderer is missing. Run build.sh in the kloudray-studio folder first.")
 
 
