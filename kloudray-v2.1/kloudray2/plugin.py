@@ -87,7 +87,7 @@ class Frame:
     def __init__(s, raw, scene, shot, seed=0):
         h = np.frombuffer(raw, np.int32, 4)
         if h[0] != 0x3252444B:
-            raise SystemExit("not a Kloudray V2 render")
+            raise SystemExit("not a Kloudray V2.1 render")
         s.w, s.h = int(h[1]), int(h[2])
         n = s.w * s.h
         a = np.frombuffer(raw, np.float32, offset=16)

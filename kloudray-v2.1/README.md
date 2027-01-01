@@ -1,12 +1,12 @@
-# KLOUDRAY V2
+# KLOUDRAY V2.1
 
-One 3D scene, many art styles. You describe a scene in Python, a C++ path tracer lights it, and a **style plugin** turns the result into pixel art, comic ink and so on. **Filters** can then sit on top of any style.
+One 3D scene, many art styles. You describe a scene in Python, a C++ path tracer lights it, and a **style plugin** turns the result into pixel art, claymation, comic ink, a film still and so on. **Filters** can then sit on top of any style.
 
 ```
-scene file  ->  V2 core (light, shapes, shadows)  ->  style plugin  ->  filter, filter...  ->  picture
+scene file  ->  core (light, shapes, shadows)  ->  style plugin  ->  filter, filter...  ->  picture
 ```
 
-**The original engine is [Kloudray V1, the "OG Version"](../kloudray).** It makes the claymation and painted look and it is frozen: V2 is a separate copy that never imports it or changes it. Use V1 for claymation.
+**V1 and V2 are locked.** [Kloudray V1, the "OG Version"](../kloudray), and [Kloudray V2](../kloudray-v2) stay exactly as they were. V2.1 is its own copy and never imports or changes them; the self-test compares every one of their files with a recorded fingerprint. Backup branches: `kloudray-v1-og` and `kloudray-v2-og`.
 
 It makes still images on the CPU. It is not a game engine, a video generator or an AI image model, and no picture is ever fed in as a reference: shapes, textures, palettes and brush strokes all come from the code here.
 
@@ -18,16 +18,26 @@ It makes still images on the CPU. It is not a game engine, a video generator or 
 | Filter slot | Working, **no filters built yet** (monochrome, sepia, film grain and so on come later) |
 | **Pixel Art** (`pixel`) | Working. Presets `8bit`, `16bit`, `hybrid`, `chunky` |
 | **Comic Book, Hand Drawn** (`comic`) | Working. Presets `color`, `noir`, `newsprint`, `sketch` |
-| **Photorealistic, Basic** (`photoreal`) | Working. Presets `indie`, `ps3`, `ps2`. Plus, Max and Ultra versions are not built |
+| **Photorealistic, Basic** (`photoreal`) | Working. Presets `indie`, `ps3`, `ps2` |
+| **Pixel Art Enhanced** (`pixel-enhanced`) | New. 16-bit style with no palette or tile limits. Presets `vivid`, `moody`, `clean` |
+| **Pixel Art Pro** (`pixel-pro`) | New. Pixel surfaces in a lit 3D scene. Presets `showcase`, `night`, `crisp`, `hd` |
+| **Claymation Basic** (`clay-basic`) | New. The V1 look. On the test scene 99.7% of pixels match V1 exactly. Presets `clay`, `painted` |
+| **Claymation Enhanced** (`clay-enhanced`) | New. Presets `studio`, `rough`, `smooth` |
+| **Claymation Pro** (`clay-pro`) | New. Presets `feature`, `midnight`, `daylight`, `deep_focus` |
+| **PhotoReal Pro** (`photoreal-pro`) | New. Presets `cinema`, `golden`, `overcast`, `spotless` |
+| **Abstract** (`abstract`) | New. Presets `surreal`, `quantum`, `spirit`, `fever` |
+| **Santa** (`santa`) | New. Presets `village`, `snowed_in`, `shop_window`, `old_photo` |
+| **Anime Basic** (`anime-basic`) | New. Presets `film`, `tv`, `sunset`, `night` |
+| Max and Ultra versions | **Not built.** Held back on purpose |
 
 ## Set up and run
 
 You need a C++17 compiler (g++ or clang++) and Python 3.
 
 ```bash
-pip install -r kloudray-v2/requirements.txt
-kloudray-v2/build.sh                      # once per machine
-cd kloudray-v2
+pip install -r kloudray-v2.1/requirements.txt
+kloudray-v2.1/build.sh                    # once per machine
+cd kloudray-v2.1
 python3 render.py --list                  # every style, preset and lever
 python3 render.py scenes/t00_test_shapes.py --quality draft
 ```
@@ -43,23 +53,25 @@ python3 render.py scenes/t00_test_shapes.py --quality draft
 | `--seed` | Another roll of the same picture |
 | `--out` | Output file. The picture is always 2560x1440 |
 
-Changing only the look is quick: V2 keeps the light of the last render and reuses it while the scene, camera and size stay the same.
+Changing only the look is quick: V2.1 keeps the light of the last render and reuses it while the scene, camera and size stay the same. The heavier styles change the surfaces too, so switching to one of those, or moving a surface lever, renders again. On two CPU cores a "good" picture takes about 2 to 15 minutes, and a draft usually under 2.
 
-**Plain-language list of things to ask for:** [docs/COMMANDS.md](docs/COMMANDS.md), for V1 and V2. **How it works and how to add a style or filter:** [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+**Plain-language list of things to ask for:** [docs/COMMANDS.md](docs/COMMANDS.md), for V1, V2 and V2.1. **How it works and how to add a style or filter:** [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `render.py` | The command line |
-| `src/render.cpp` | Path tracer: light, texture maps, straight-on (orthographic) camera, guide layers |
+| `src/render.cpp` | Path tracer: light, texture maps, straight-on (orthographic) camera, guide layers, and new in V2.1: rounded edges, clear coat, light soaking into clay and wax, glass, settled snow, dirt and wear |
 | `kloudray2/plugins/` | One file per art style |
 | `kloudray2/filters/` | One file per filter |
 | `kloudray2/plugin.py` | What a plugin, filter and lever are, and how they are found |
 | `kloudray2/engine.py`, `look.py` | Runs everything; shared colour tools |
 | `kloudray2/kit/` | Building blocks for scenes, started as copies of the V1 modules |
 | `scenes/` | Scene files |
-| `tools/check.py` | Self-test: V1 unchanged, everything loads and renders |
+| `kloudray2/fx.py`, `sculpt.py`, `v1post.py` | New: lens blur and light beams, hand-modelled lumps, V1's finishing steps |
+| `tools/check.py` | Self-test: V1 and V2 unchanged, commands list complete, everything loads and renders |
+| `tools/compare_with_v1.py` | Compares Claymation Basic with the real V1 |
 
 Renders go to `build/` and stay out of git, like the rest of this repo.
 

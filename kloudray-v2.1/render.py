@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KLOUDRAY V2: render a scene in any style.
+"""KLOUDRAY V2.1: render a scene in any style.
 
   python3 render.py --list                                      styles, presets and levers
   python3 render.py scenes/p02_cliff_mill.py                    the look the scene asks for

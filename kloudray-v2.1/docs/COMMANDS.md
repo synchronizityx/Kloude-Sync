@@ -1,10 +1,27 @@
-# What to say: Kloudray V1 and V2
+# What to say: Kloudray V1, V2 and V2.1
 
 Say it in your own words to Claude. The left side is an example, the right side is the setting it moves. Say how far: "a little", "a lot", "half as much", "make it 0.8".
 
 **Start with the engine name**, so the right one is used:
-- "Use **Kloudray V1**" for claymation and the painted NO WAY BACK look.
-- "Use **Kloudray V2, pixel / comic / photoreal**" for everything else.
+- "Use **Kloudray V2.1**" plus a style name for anything new. It has every V2 style too.
+- "Use **Kloudray V1**" or "**V2**" only to re-make or match a picture made with them. Both are locked and never change.
+
+**The short version.** Name a style, describe the scene, say "draft first":
+
+| Say | Style |
+|---|---|
+| "Pixel" | Retro 8-bit and 16-bit, with real limits |
+| "Pixel Enhanced" | A 16-bit game without the limits |
+| "Pixel Pro" | Modern indie pixel art with 3D light |
+| "Clay Basic" | The OG V1 look |
+| "Clay Enhanced" | Fingerprints, lumps, soft studio light |
+| "Clay Pro" | Feature-film stop motion |
+| "Comic" | Ink, hatching, noir |
+| "PhotoReal Basic" | PS2 to modern indie |
+| "PhotoReal Pro" | Film still |
+| "Abstract" | Surreal, quantum, spirit realm |
+| "Santa" | Collectible Christmas village |
+| "Anime Basic" | Cel shading on painted backgrounds |
 
 ---
 
@@ -72,7 +89,169 @@ Posed people (simple, best as silhouettes), four placeholder aliens, robes, ship
 
 ---
 
-# KLOUDRAY V2
+# KLOUDRAY V2.1
+
+In every style: "brighter" is `bright`, "more contrast" is `contrast`, "richer colour" is `color`, "more glow" is `glow`.
+
+## Pixel Art Enhanced (`--style pixel-enhanced`)
+
+Presets: "bright and colourful" `--preset vivid`, "dark and atmospheric" `--preset moody`, "crisp, no atmosphere" `--preset clean`.
+
+| Say | Lever |
+|---|---|
+| "Chunkier / finer pixels" | `grid` |
+| "More hand-drawn shading" / "smoother shading" | `ramp` lower / higher |
+| "Stronger outlines" / "no outlines" | `outline` |
+| "Light the edges" | `rim` |
+| "Cooler shadows, warmer lights" | `hue_shift` |
+| "Fade the far layers" | `haze` |
+| "Blur the far layers" | `far_blur` |
+| "Floating specks of light" | `motes` |
+
+## Pixel Art Pro (`--style pixel-pro`)
+
+Presets: "the full look" `--preset showcase`, "night, lamps glowing" `--preset night`, "no blur, every pixel sharp" `--preset crisp`, "finer, closer to 3D" `--preset hd`.
+
+| Say | Lever |
+|---|---|
+| "Chunkier / finer pixels" | `grid` |
+| "Bigger / smaller texture pixels" | `texels` lower / higher |
+| "Simpler textures" | `tex_steps` lower |
+| "More like real pixel art" / "smoother" | `steps` lower / higher |
+| "Light catches the texture more" | `bumps` |
+| "Wet streets, more reflection" | `shine` |
+| "Stronger outlines" | `outline` |
+| "Light the edges" | `rim` |
+| "Cooler shadows, warmer lights" | `hue_shift` |
+| "Light beams" | `shafts` |
+| "Miniature-set blur" / "everything sharp" | `tilt` |
+| "Fade the far layers" | `haze` |
+| "Floating specks of light" | `motes` |
+
+## Claymation Basic (`--style clay-basic`)
+
+The V1 look. Presets: `--preset clay`, and "painted, like NO WAY BACK" `--preset painted`.
+
+| Say | Lever |
+|---|---|
+| "Deeper / no thumb marks" | `thumbs` |
+| "More painted" | `painted` |
+| "Darken the edges of the frame" | `edges` |
+| "More grain" | `grain` |
+| "Leave non-clay surfaces alone" | `turn_to_clay=off` |
+
+## Claymation Enhanced (`--style clay-enhanced`)
+
+Presets: "studio" `--preset studio`, "rough, kid-made" `--preset rough`, "smooth, careful" `--preset smooth`.
+
+| Say | Lever |
+|---|---|
+| "Deeper fingerprints" | `prints` |
+| "Bigger fingerprints, so the set feels tiny" | `print_size` |
+| "More wonky" / "neater shapes" | `lumpy` |
+| "Softer edges" | `round` |
+| "Waxier" | `wax` |
+| "Oilier, fresher clay" / "dry clay" | `shine` |
+| "Softer shadows" | `soft_light` |
+| "Miniature blur" | `focus` |
+| "Keep metal as real metal" | `clay_metal=off` |
+
+## Claymation Pro (`--style clay-pro`)
+
+Takes every Enhanced lever, plus the ones below. Presets: "feature film" `--preset feature`, "night scene" `--preset midnight`, "sunny" `--preset daylight`, "everything in focus" `--preset deep_focus`.
+
+| Say | Lever |
+|---|---|
+| "Oily sheen" | `grease` |
+| "Light them from behind" | `rim` |
+| "Blue / orange / pink / green back light" | `rim_hue` = cool, warm, pink, green |
+| "More film look" | `film` |
+
+## PhotoReal Pro (`--style photoreal-pro`)
+
+Presets: "film still" `--preset cinema`, "golden hour" `--preset golden`, "grey day" `--preset overcast`, "brand new, no dirt" `--preset spotless`.
+
+| Say | Lever |
+|---|---|
+| "Sharper textures" | `texture` |
+| "Deeper bumps and dents" | `bumps` |
+| "More detail up close" | `detail` |
+| "Edges should catch the light" | `edges` |
+| "More worn" / "like new" | `wear` |
+| "Dirtier" / "cleaner" | `dirt` |
+| "Make each part a bit different" | `variety` |
+| "Wetter, glossier" | `shine` |
+| "Razor-sharp / soft shadows" | `sun_soft` |
+| "Blur the background like a real lens" | `lens` |
+| "Hazier, more light beams" | `air` |
+| "Don't auto-adjust the exposure" | `auto` |
+| "Bring out the texture" | `clarity` |
+| "Change the colour mood" | `grade` = film, neutral, golden, cold, green |
+| "More like a real camera" / "perfect lens" | `lens_flaws` |
+
+Scenes can also use real glass and rounded, light-catching edges (`ior`, `round` on a material).
+
+## Abstract (`--style abstract`)
+
+Presets: "surreal painting" `--preset surreal`, "quantum" `--preset quantum`, "spirit realm" `--preset spirit`, "fever dream" `--preset fever`.
+
+| Say | Lever |
+|---|---|
+| "More versions of it at once" | `states` |
+| "Spread the versions apart" | `apart` |
+| "Melt it more" | `dissolve` |
+| "I still want to recognise it" / "let it go" | `anchor` higher / lower |
+| "Vast and slow" / "restless" | `currents` lower / higher |
+| "Ripples in the empty space" | `waves` |
+| "Threads of light" | `threads` |
+| "Pieces breaking off" | `particles` |
+| "Different colour journey" | `trip` = aurora, ember, deep, bloom, ghost, none |
+| "Keep the original colours" | `recolor` lower |
+| "Thicker paint" | `paint` |
+| "More mist" | `veil` |
+
+## Santa (`--style santa`)
+
+Presets: "village on the mantel" `--preset village`, "buried in snow" `--preset snowed_in`, "shop window" `--preset shop_window`, "old family photo" `--preset old_photo`.
+
+| Say | Lever |
+|---|---|
+| "More snow on the roofs" | `snow` |
+| "Shinier porcelain" | `glaze` |
+| "More hand-painted" | `hand_paint` |
+| "Chunkier, more moulded" | `chunky` |
+| "Cosier, warmer light" | `warm` |
+| "Brighter windows" | `windows` |
+| "More twinkle" | `sparkle` |
+| "Let it snow" | `flakes` |
+| "Turn the far lights into glowing discs" | `focus` |
+| "More nostalgic" | `memory` |
+
+Ask for: houses, a clock-tower town hall, bandstand, trees, lamp posts, carollers, skaters, snowmen, sleighs, toy train, carousel, garlands, mugs of cocoa.
+
+## Anime Basic (`--style anime-basic`)
+
+Presets: "anime film" `--preset film`, "TV episode" `--preset tv`, "sunset" `--preset sunset`, "night" `--preset night`.
+
+| Say | Lever |
+|---|---|
+| "More / fewer shadow steps" | `tones` |
+| "Darker shadows" | `shade` |
+| "Purple / blue / rosy shadows" | `shade_hue` = violet, blue, rose, none |
+| "Thicker / thinner lines" | `line` |
+| "Black lines" / "coloured lines" | `line_color` |
+| "More inner lines" | `detail` |
+| "More painted background" | `backdrop` |
+| "Shinier hair" | `shine` |
+| "Bright edge on the sunny side" | `rim` |
+| "Light beams" | `beams` |
+| "Dreamier" | `glow` |
+| "Floating petals of light" | `motes` |
+| "Tint everything with the sky" | `sky_wash` |
+
+---
+
+# KLOUDRAY V2 (also in V2.1, unchanged)
 
 ## Pick a style
 
@@ -153,13 +332,13 @@ Posed people (simple, best as silhouettes), four placeholder aliens, robes, ship
 
 **Surfaces you can ask for by name:** concrete, peeling plaster, brick, painted metal with rust, rust, bare metal, wood boards, asphalt, flagstone, dirt, grass, rock, tiles, cloth, bark, light wear. "Rustier pipes", "swap the floor for brick" and "bigger tiles" all work.
 
-## Every V2 style also takes the V1 camera, light, air and material requests
+## Every V2 and V2.1 style also takes the V1 camera, light, air and material requests
 
-They belong to the scene, so they work the same way. V2 adds a straight-on camera: "make it a side-scroller view" or "make it isometric" (`ortho`).
+They belong to the scene, so they work the same way. V2 and V2.1 add a straight-on camera: "make it a side-scroller view" or "make it isometric" (`ortho`).
 
 ## Filters
 
-The slot works and any number can be stacked, but **no filters are built yet**. Once they exist: "add film grain", "sepia on top of the comic look", "stack monochrome and scanlines". To ask for one now: "build a sepia filter for V2".
+The slot works and any number can be stacked, but **no filters are built yet**. Once they exist: "add film grain", "sepia on top of the comic look", "stack monochrome and scanlines". To ask for one now: "build a sepia filter for V2.1".
 
 ## Output
 
@@ -172,8 +351,8 @@ The slot works and any number can be stacked, but **no filters are built yet**. 
 
 ## Full request, as an example
 
-> Kloudray V2, comic, noir. A lighthouse on a cliff in a storm, low camera looking up. Heavy blacks, keep only the gold, thicker ink, no border. Draft first.
+> Kloudray V2.1, comic, noir. A lighthouse on a cliff in a storm, low camera looking up. Heavy blacks, keep only the gold, thicker ink, no border. Draft first.
 
 ## Not possible yet
 
-Video in V2, real-time or in-game rendering, importing 3D models, transparent PNGs or sprite sheets, close-up realistic people. Say "add it" and it can be planned.
+Video in V2 or V2.1, real-time or in-game rendering, importing 3D models, transparent PNGs or sprite sheets, close-up realistic people. Say "add it" and it can be planned.
