@@ -1,0 +1,4 @@
+Scan starting...
+Scan finished.
+Scanning C:\Zoë games found no threats.
+exit 0

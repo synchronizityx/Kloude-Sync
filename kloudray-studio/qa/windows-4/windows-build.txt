@@ -1,0 +1,21 @@
+397M	/c/dist/Kloudray Studio
+Kloudray Studio.exe
+START HERE.txt
+files
+source files inside: 11
+/c/dist/Kloudray Studio/files/cv2/config-3.py
+/c/dist/Kloudray Studio/files/cv2/config.py
+/c/dist/Kloudray Studio/files/cv2/data/__init__.py
+/c/dist/Kloudray Studio/files/cv2/load_config_py3.py
+/c/dist/Kloudray Studio/files/cv2/mat_wrapper/__init__.py
+/c/dist/Kloudray Studio/files/cv2/misc/version.py
+/c/dist/Kloudray Studio/files/cv2/misc/__init__.py
+/c/dist/Kloudray Studio/files/cv2/typing/__init__.py
+/c/dist/Kloudray Studio/files/cv2/utils/__init__.py
+/c/dist/Kloudray Studio/files/cv2/version.py
+/c/dist/Kloudray Studio/files/cv2/__init__.py
+/c/dist/Kloudray Studio/files/llvmlite.libs/msvcp140-8f141b4454fa78db34bc1f28c571b4da.dll
+/c/dist/Kloudray Studio/files/MSVCP140.dll
+/c/dist/Kloudray Studio/files/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll
+/c/dist/Kloudray Studio/files/VCRUNTIME140.dll
+/c/dist/Kloudray Studio/files/VCRUNTIME140_1.dll
