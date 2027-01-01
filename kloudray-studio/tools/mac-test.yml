@@ -1,4 +1,4 @@
-# Builds and tests the Mac version on real Apple-chip Macs. Lives only on the studio-mac branch.
+# Parked, does not run from here. Copy it to .github/workflows on a branch named studio-mac and put [look] in the commit message to test on real Macs.
 name: Studio on Mac
 on:
   push:
