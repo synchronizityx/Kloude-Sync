@@ -1,7 +1,7 @@
 """PHOTOREAL PRO TEST. An escalator climbs through an old forest. It is still plugged in, and still running."""
 from kloudray2 import *
 
-LOOK = {"style": "photoreal-pro", "levers": {"grade": "green"}}
+LOOK = {"style": "photoreal-pro", "levers": {"grade": "green", "contrast": 1.38, "bright": 0.82, "color": 1.12}}
 
 
 def build(s):

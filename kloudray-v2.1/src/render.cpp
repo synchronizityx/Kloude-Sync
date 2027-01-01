@@ -736,7 +736,7 @@ static V radiance(V o, V d, V back, Rng& r, V* aA, V* aN, float* aD) {  // back:
         wtint = m.a;
       }
       o = s.p + d * (1e-4f + 1e-6f * len(s.p));
-      spec = true;
+      // spec stays as it was: shadow rays already pass through glass, so a bounced ray must not count the lamp again
       if (++clear < 9) b--;
       continue;
     }

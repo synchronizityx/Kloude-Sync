@@ -28,7 +28,7 @@ class PhotorealPro(Photoreal):
         "glow": Lever(0.10, 0, 0.6, "Bloom around bright light"),
         "bright": Lever(1.0, 0.2, 4, "Exposure, on top of the automatic exposure"),
         "auto": Lever(0.55, 0, 1, "How much the exposure adapts to the scene"),
-        "contrast": Lever(1.12, 0.5, 2, "Difference between light and dark"),
+        "contrast": Lever(1.25, 0.5, 2, "Difference between light and dark"),
         "color": Lever(1.0, 0, 2, "Colour strength"),
         "clarity": Lever(0.35, 0, 1, "Local contrast: brings out texture without harsh edges"),
         "grade": Lever("film", help="Overall colour mood", choices=["film", "neutral", "golden", "cold", "green"]),

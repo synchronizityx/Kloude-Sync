@@ -1,7 +1,7 @@
 """PHOTOREAL PRO TEST. A glassblower who has only ever made one thing: lamps shaped like jellyfish."""
 from kloudray2 import *
 
-LOOK = {"style": "photoreal-pro", "levers": {"grade": "film"}}
+LOOK = {"style": "photoreal-pro", "levers": {"grade": "film", "contrast": 1.18}}
 
 
 def build(s):
