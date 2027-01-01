@@ -1,0 +1,215 @@
+  2616 triangles, 960x540
+  2616 triangles, 1280x720
+  2616 triangles, 960x540
+  44520 triangles, 960x540
+  44520 triangles, 960x540
+  2616 triangles, 1280x720
+  2616 triangles, 960x540
+  2616 triangles, 960x540
+  2616 triangles, 1280x720
+  2616 triangles, 1920x1080
+skip  V1 folder not here (this is a Studio-only copy)
+skip  V2 folder not here (this is a Studio-only copy)
+skip  V2.1 folder not here (this is a Studio-only copy)
+skip  V2.2 folder not here (this is a Studio-only copy)
+ok    none: every lever and preset is in docs/COMMANDS.md
+ok    abstract: every lever and preset is in docs/COMMANDS.md
+ok    anime-basic: every lever and preset is in docs/COMMANDS.md
+ok    clay-basic: every lever and preset is in docs/COMMANDS.md
+ok    clay-enhanced: every lever and preset is in docs/COMMANDS.md
+ok    clay-pro: every lever and preset is in docs/COMMANDS.md
+ok    comic: every lever and preset is in docs/COMMANDS.md
+ok    photoreal: every lever and preset is in docs/COMMANDS.md
+ok    photoreal-pro: every lever and preset is in docs/COMMANDS.md
+ok    pixel: every lever and preset is in docs/COMMANDS.md
+ok    pixel-enhanced: every lever and preset is in docs/COMMANDS.md
+ok    pixel-pro: every lever and preset is in docs/COMMANDS.md
+ok    santa: every lever and preset is in docs/COMMANDS.md
+ok    scene: every lever and preset is in docs/COMMANDS.md
+ok    sprite: every lever and preset is in docs/COMMANDS.md
+ok    style none: 0 presets, 0 levers, all in range
+ok    style abstract: 4 presets, 15 levers, all in range
+ok    style anime-basic: 4 presets, 16 levers, all in range
+ok    style clay-basic: 2 presets, 9 levers, all in range
+ok    style clay-enhanced: 3 presets, 13 levers, all in range
+ok    style clay-pro: 4 presets, 17 levers, all in range
+ok    style comic: 4 presets, 18 levers, all in range
+ok    style photoreal: 3 presets, 16 levers, all in range
+ok    style photoreal-pro: 4 presets, 19 levers, all in range
+ok    style pixel: 4 presets, 14 levers, all in range
+ok    style pixel-enhanced: 3 presets, 12 levers, all in range
+ok    style pixel-pro: 4 presets, 17 levers, all in range
+ok    style santa: 4 presets, 14 levers, all in range
+ok    style scene: 3 presets, 11 levers, all in range
+ok    style sprite: 4 presets, 11 levers, all in range
+ok    filter blocks: 2 presets, 1 levers, all in range
+ok    filter crt: 2 presets, 1 levers, all in range
+ok    filter dots: 2 presets, 1 levers, all in range
+ok    filter dream: 2 presets, 1 levers, all in range
+ok    filter film: 2 presets, 1 levers, all in range
+ok    filter mono: 2 presets, 1 levers, all in range
+ok    filter night: 2 presets, 1 levers, all in range
+ok    filter popout: 2 presets, 1 levers, all in range
+ok    filter poster: 2 presets, 1 levers, all in range
+ok    filter sepia: 2 presets, 1 levers, all in range
+ok    filter sunset: 2 presets, 1 levers, all in range
+ok    scene loads: a01_door_that_is_also_a_tide.py
+ok    scene loads: a02_every_bird_it_could_be.py
+ok    scene loads: a03_the_ones_who_listen.py
+ok    scene loads: c01_walking_post_office.py
+ok    scene loads: c02_moon_salvage.py
+ok    scene loads: c03_brass_rocket.py
+ok    scene loads: k01_worm_bus_stop.py
+ok    scene loads: k02_vegetable_band.py
+ok    scene loads: k03_mole_astronomer.py
+ok    scene loads: n01_mantel_main_street.py
+ok    scene loads: n02_cocoa_and_the_little_railway.py
+ok    scene loads: n03_carousel_square.py
+ok    scene loads: p01_kettle_diver.py
+ok    scene loads: p02_kite_town.py
+ok    scene loads: p03_weather_repair.py
+ok    scene loads: p04_ribcage_railway.py
+ok    scene loads: p05_hollow_tree_books.py
+ok    scene loads: p06_umbrella_street.py
+ok    scene loads: p07_orrery_garden.py
+ok    scene loads: r01_tide_organ.py
+ok    scene loads: r02_boat_in_the_baths.py
+ok    scene loads: r03_lamp_farm.py
+ok    scene loads: r04_forest_escalator.py
+ok    scene loads: r05_jellyfish_glassworks.py
+ok    scene loads: t00_test_shapes.py
+ok    scene loads: y01_courier_over_the_clouds.py
+ok    scene loads: y02_pinwheel_hill.py
+ok    scene loads: y03_last_delivery_tonight.py
+t00_test_shapes: No style, draft, 960x540, 12 samples
+  light: 5s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (6s total)
+t00_test_shapes: No style, draft, 960x540, 12 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (1s total)
+ok    none: renders a real picture
+ok    none: same settings give the same picture
+t00_test_shapes: Abstract, draft, 1280x720, 12 samples
+  light: 6s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (9s total)
+t00_test_shapes: Abstract, draft, 1280x720, 12 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (3s total)
+ok    abstract: renders a real picture
+ok    abstract: same settings give the same picture
+t00_test_shapes: Anime Basic, draft, 1280x720, 12 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (4s total)
+t00_test_shapes: Anime Basic, draft, 1280x720, 12 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (3s total)
+ok    anime-basic: renders a real picture
+ok    anime-basic: same settings give the same picture
+t00_test_shapes: Claymation Basic, draft, 960x540, 16 samples
+  light: 5s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (6s total)
+t00_test_shapes: Claymation Basic, draft, 960x540, 16 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (1s total)
+ok    clay-basic: renders a real picture
+ok    clay-basic: same settings give the same picture
+t00_test_shapes: Claymation Enhanced, draft, 960x540, 20 samples
+  light: 19s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (23s total)
+t00_test_shapes: Claymation Enhanced, draft, 960x540, 20 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (4s total)
+ok    clay-enhanced: renders a real picture
+ok    clay-enhanced: same settings give the same picture
+t00_test_shapes: Claymation Pro, draft, 960x540, 24 samples
+  light: 23s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (28s total)
+t00_test_shapes: Claymation Pro, draft, 960x540, 24 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (4s total)
+ok    clay-pro: renders a real picture
+ok    clay-pro: same settings give the same picture
+t00_test_shapes: Comic Book, Hand Drawn, draft, 1280x720, 16 samples
+  light: 8s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (11s total)
+t00_test_shapes: Comic Book, Hand Drawn, draft, 1280x720, 16 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (3s total)
+ok    comic: renders a real picture
+ok    comic: same settings give the same picture
+t00_test_shapes: Photorealistic, Basic, draft, 960x540, 20 samples
+  light: 6s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (9s total)
+t00_test_shapes: Photorealistic, Basic, draft, 960x540, 20 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (3s total)
+ok    photoreal: renders a real picture
+ok    photoreal: same settings give the same picture
+t00_test_shapes: Photorealistic Pro, draft, 960x540, 24 samples
+  light: 15s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (23s total)
+t00_test_shapes: Photorealistic Pro, draft, 960x540, 24 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (10s total)
+ok    photoreal-pro: renders a real picture
+ok    photoreal-pro: same settings give the same picture
+t00_test_shapes: Pixel Art, draft, 1280x720, 8 samples
+  light: 6s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (7s total)
+t00_test_shapes: Pixel Art, draft, 1280x720, 8 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (1s total)
+ok    pixel: renders a real picture
+ok    pixel: same settings give the same picture
+t00_test_shapes: Pixel Art Enhanced, draft, 1920x1080, 8 samples
+  light: 14s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (21s total)
+t00_test_shapes: Pixel Art Enhanced, draft, 1920x1080, 8 samples
+  light: reused  2616 triangles, 1920x1080
+  2616 triangles, 960x540
+  2616 triangles, 960x540
+
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (7s total)
+ok    pixel-enhanced: renders a real picture
+ok    pixel-enhanced: same settings give the same picture
+t00_test_shapes: Pixel Art Pro, draft, 1920x1080, 10 samples
+  light: 15s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (27s total)
+t00_test_shapes: Pixel Art Pro, draft, 1920x1080, 10 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (10s total)
+ok    pixel-pro: renders a real picture
+ok    pixel-pro: same settings give the same picture
+t00_test_shapes: Santa, draft, 960x540, 24 samples
+  light: 13s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (14s total)
+t00_test_shapes: Santa, draft, 960x540, 24 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (1s total)
+ok    santa: renders a real picture
+ok    santa: same settings give the same picture
+t00_test_shapes: Scene, draft, 960x540, 1 samples
+  light: 2s
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (3s total)
+t00_test_shapes: Scene, draft, 960x540, 1 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (1s total)
+ok    scene: renders a real picture
+ok    scene: same settings give the same picture
+t00_test_shapes: Sprite, draft, 960x540, 1 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (1s total)
+t00_test_shapes: Sprite, draft, 960x540, 1 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (1s total)
+ok    sprite: renders a real picture
+ok    sprite: same settings give the same picture
+t00_test_shapes: No style, draft, 960x540, 12 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/b.png (1s total)
+t00_test_shapes: No style, draft, 960x540, 12 samples
+  light: reused
+  wrote /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmpv05i0cy3/a.png (1s total)
+ok    filter chain: runs in order on top of a style
+
+ALL GOOD
