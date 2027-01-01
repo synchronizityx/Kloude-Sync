@@ -1,0 +1,43 @@
+{
+ "asset": "gem",
+ "type": "item",
+ "frame_count": 8,
+ "frame_size": [
+  72,
+  72
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 10,
+ "loop": true,
+ "pivot": [
+  36,
+  36
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "gem-01.png",
+  "gem-02.png",
+  "gem-03.png",
+  "gem-04.png",
+  "gem-05.png",
+  "gem-06.png",
+  "gem-07.png",
+  "gem-08.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "sheet": "gem-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "icon": "gem-icon.png"
+}

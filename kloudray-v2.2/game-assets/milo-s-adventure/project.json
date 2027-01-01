@@ -1,0 +1,238 @@
+{
+ "kloudray": "2.2",
+ "name": "Milo's Adventure",
+ "about": "",
+ "made": "2027-01-01",
+ "seed": 13489192,
+ "look": {
+  "art_style": "storybook",
+  "theme": "storybook",
+  "palette": {
+   "wood": "#8a5a33",
+   "wood2": "#5f3b22",
+   "stone": "#8d8a86",
+   "stone2": "#6b6a70",
+   "metal": "#c9963f",
+   "iron": "#5b6270",
+   "accent": "#c23a30",
+   "accent2": "#2f63b5",
+   "leaf": "#5c9a45",
+   "leaf2": "#3c7a4a",
+   "cloth": "#2a938f",
+   "paper": "#f1e2c0",
+   "glow": "#ffd98a",
+   "gem": "#4fc0d0",
+   "earth": "#7a4e33",
+   "grass": "#74ab46",
+   "ink": "#3a2430"
+  },
+  "target_resolution": [
+   1920,
+   1080
+  ],
+  "pixels_per_metre": {
+   "draft": 64,
+   "standard": 128,
+   "high": 256
+  },
+  "lighting": "sun from the upper left, soft sky light",
+  "perspective": "side view, no perspective",
+  "outline": "coloured, one shade darker than each part",
+  "texture": "hand-kneaded clay",
+  "animation": "in place, feet on the pivot, facing right"
+ },
+ "characters": [
+  "milo"
+ ],
+ "assets": [
+  {
+   "id": "milo-run",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/run/v1",
+   "meta": "characters/milo/run/v1/milo-run.json",
+   "made": "2027-01-01 00:35"
+  },
+  {
+   "id": "milo-jump",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/jump/v1",
+   "meta": "characters/milo/jump/v1/milo-jump.json",
+   "made": "2027-01-01 00:35"
+  },
+  {
+   "id": "milo-backflip",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/backflip/v1",
+   "meta": "characters/milo/backflip/v1/milo-backflip.json",
+   "made": "2027-01-01 00:35"
+  },
+  {
+   "id": "milo-skate",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/skate/v1",
+   "meta": "characters/milo/skate/v1/milo-skate.json",
+   "made": "2027-01-01 00:36"
+  },
+  {
+   "id": "milo-idle",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/idle/v1",
+   "meta": "characters/milo/idle/v1/milo-idle.json",
+   "made": "2027-01-01 00:36"
+  },
+  {
+   "id": "milo-climb",
+   "kind": "animation",
+   "version": 1,
+   "current": false,
+   "folder": "characters/milo/climb/v1",
+   "meta": "characters/milo/climb/v1/milo-climb.json",
+   "made": "2027-01-01 00:36"
+  },
+  {
+   "id": "scene/forest-1",
+   "kind": "scene",
+   "version": 1,
+   "current": true,
+   "folder": "scenes/forest-1/v1",
+   "meta": "scenes/forest-1/v1/forest-1.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "object/chest",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/chest/v1",
+   "meta": "objects/chest/v1/chest.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "object/door",
+   "kind": "object",
+   "version": 1,
+   "current": false,
+   "folder": "objects/door/v1",
+   "meta": "objects/door/v1/door.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "item/coin",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/coin/v1",
+   "meta": "items/coin/v1/coin.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "object/crate",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/crate/v1",
+   "meta": "objects/crate/v1/crate.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "item/gem",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/gem/v1",
+   "meta": "items/gem/v1/gem.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "effect/smoke",
+   "kind": "effect",
+   "version": 1,
+   "current": true,
+   "folder": "effects/smoke/v1",
+   "meta": "effects/smoke/v1/smoke.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "menu/panel",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/panel/v1",
+   "meta": "menus/panel/v1/panel.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "menu/button",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/button/v1",
+   "meta": "menus/button/v1/button.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "menu/bar_frame",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/bar_frame/v1",
+   "meta": "menus/bar_frame/v1/bar_frame.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "menu/bar_health",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/bar_health/v1",
+   "meta": "menus/bar_health/v1/bar_health.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "tiles/forest",
+   "kind": "tiles",
+   "version": 1,
+   "current": true,
+   "folder": "tiles/forest/v1",
+   "meta": "tiles/forest/v1/forest-tiles.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "font/clay-letters",
+   "kind": "font",
+   "version": 1,
+   "current": true,
+   "folder": "fonts/clay-letters/v1",
+   "meta": "fonts/clay-letters/v1/clay-letters.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "milo-climb",
+   "kind": "animation",
+   "version": 2,
+   "current": true,
+   "folder": "characters/milo/climb/v2",
+   "meta": "characters/milo/climb/v2/milo-climb.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "object/door",
+   "kind": "object",
+   "version": 2,
+   "current": true,
+   "folder": "objects/door/v2",
+   "meta": "objects/door/v2/door.json",
+   "made": "2027-01-01 00:39"
+  }
+ ]
+}

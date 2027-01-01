@@ -1,0 +1,42 @@
+{
+ "asset": "smoke",
+ "type": "effect",
+ "frame_count": 8,
+ "frame_size": [
+  192,
+  192
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 14,
+ "loop": false,
+ "pivot": [
+  96,
+  96
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "smoke-01.png",
+  "smoke-02.png",
+  "smoke-03.png",
+  "smoke-04.png",
+  "smoke-05.png",
+  "smoke-06.png",
+  "smoke-07.png",
+  "smoke-08.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "sheet": "smoke-sheet.png",
+ "columns": 8,
+ "rows": 1
+}

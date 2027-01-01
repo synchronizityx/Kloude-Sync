@@ -1,0 +1,38 @@
+{
+ "asset": "button",
+ "type": "menu",
+ "frame_count": 3,
+ "frame_size": [
+  248,
+  96
+ ],
+ "order": [
+  0,
+  1,
+  2
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  124,
+  48
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "button-normal.png",
+  "button-hover.png",
+  "button-pressed.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "states": [
+  "normal",
+  "hover",
+  "pressed"
+ ],
+ "nine_patch_margin": 30,
+ "sheet": "button-sheet.png",
+ "columns": 3,
+ "rows": 1
+}

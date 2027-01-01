@@ -1,0 +1,81 @@
+{
+ "asset": "forest-tiles",
+ "type": "tiles",
+ "tile_size": 128,
+ "sheet": "forest-tiles.png",
+ "columns": 5,
+ "rows": 2,
+ "tiles": {
+  "ground_left": {
+   "file": "forest-ground_left.png",
+   "cell": [
+    0,
+    0
+   ]
+  },
+  "ground_mid": {
+   "file": "forest-ground_mid.png",
+   "cell": [
+    1,
+    0
+   ]
+  },
+  "ground_right": {
+   "file": "forest-ground_right.png",
+   "cell": [
+    2,
+    0
+   ]
+  },
+  "wall_left": {
+   "file": "forest-wall_left.png",
+   "cell": [
+    3,
+    0
+   ]
+  },
+  "fill": {
+   "file": "forest-fill.png",
+   "cell": [
+    4,
+    0
+   ]
+  },
+  "wall_right": {
+   "file": "forest-wall_right.png",
+   "cell": [
+    0,
+    1
+   ]
+  },
+  "platform_left": {
+   "file": "forest-platform_left.png",
+   "cell": [
+    1,
+    1
+   ]
+  },
+  "platform_mid": {
+   "file": "forest-platform_mid.png",
+   "cell": [
+    2,
+    1
+   ]
+  },
+  "platform_right": {
+   "file": "forest-platform_right.png",
+   "cell": [
+    3,
+    1
+   ]
+  },
+  "platform_single": {
+   "file": "forest-platform_single.png",
+   "cell": [
+    4,
+    1
+   ]
+  }
+ },
+ "note": "One tile is one metre. Tops go over fill. ground_mid, fill and platform_mid repeat."
+}

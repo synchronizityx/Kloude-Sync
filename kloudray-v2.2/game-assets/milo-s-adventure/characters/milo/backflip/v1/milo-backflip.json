@@ -1,0 +1,51 @@
+{
+ "asset": "milo-backflip",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "backflip",
+ "frame_count": 10,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "fps": 15,
+ "loop": false,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-backflip-sheet.png",
+ "columns": 8,
+ "rows": 2,
+ "frames": [
+  "frames/milo-backflip-01.png",
+  "frames/milo-backflip-02.png",
+  "frames/milo-backflip-03.png",
+  "frames/milo-backflip-04.png",
+  "frames/milo-backflip-05.png",
+  "frames/milo-backflip-06.png",
+  "frames/milo-backflip-07.png",
+  "frames/milo-backflip-08.png",
+  "frames/milo-backflip-09.png",
+  "frames/milo-backflip-10.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "The hop is drawn in, so the character lands where it started."
+}

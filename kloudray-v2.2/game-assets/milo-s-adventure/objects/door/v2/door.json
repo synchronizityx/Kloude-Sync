@@ -1,0 +1,36 @@
+{
+ "asset": "door",
+ "type": "object",
+ "frame_count": 5,
+ "frame_size": [
+  200,
+  256
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "fps": 10,
+ "loop": false,
+ "pivot": [
+  100,
+  249
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "door-01.png",
+  "door-02.png",
+  "door-03.png",
+  "door-04.png",
+  "door-05.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Frame 1 is closed, the last is open.",
+ "sheet": "door-sheet.png",
+ "columns": 5,
+ "rows": 1
+}
