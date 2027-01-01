@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          cp .github/notes.md /tmp/notes.md
-          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD
-          mkdir /tmp/out && python3 kloudray-studio/tools/make_zip.py windows /tmp/out && python3 kloudray-studio/tools/make_zip.py mac /tmp/out
-          gh release create studio-v1 /tmp/out/*.zip --target "$(git rev-parse HEAD)" --title "Kloudray Studio" --notes-file /tmp/notes.md
+          exec > >(tee /tmp/l) 2>&1; trap 'c=$?; sleep 1; echo "::notice::exit $c $(tail -8 /tmp/l | tr "\n" " ")"' EXIT
+          echo "dde054b097935bb6b88e362421d25b9c3a15f3fcdc9dab831e53f83a2181d33a  drop/Kloudray-for-Claude.zip" | sha256sum -c -
+          gh release create kloudray-for-claude-v1 drop/Kloudray-for-Claude.zip drop/kloudray-for-claude.png --target 99b36448f7b36957e9e8c78066b030741c4d1ba6 --title "Kloudray for Claude" --notes-file drop/notes.md --latest
+          gh release edit studio-v1 --notes-file drop/studio.md
