@@ -81,7 +81,7 @@ class Browser:
         return False
 
 
-app = subprocess.Popen(["./start-studio.command", "--no-window"], cwd=HERE, env=ENV, stdout=subprocess.PIPE, text=True, start_new_session=True)
+app = subprocess.Popen([os.environ.get("STUDIO_APP", "./start-studio.command"), "--no-window"], cwd=HERE, env=ENV, stdout=subprocess.PIPE, text=True, start_new_session=True)
 url = next(m[0] for m in (re.search(r"http://127\S+", l) for l in app.stdout) if m)
 b = Browser()
 try:

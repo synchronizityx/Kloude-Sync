@@ -1,0 +1,17 @@
+KLOUDRAY STUDIO FOR WINDOWS
+For Windows 10 or 11, 64-bit.
+
+1. Right-click the ZIP and choose Extract All. Do not start it from inside the ZIP.
+
+2. Open the new folder and double-click Kloudray Studio. Keep the folder called
+   "files" next to it.
+
+3. Windows may say it protected your PC, because the program is new and not signed.
+   Press More info, then Run anyway. Only do it if you got this from somebody you trust.
+
+4. Its window opens with Milo's game in it. Press Play it to try that first.
+   The first start takes the longest.
+
+Keep the small black window open while you use it. Close it to stop.
+Your games are saved in Documents, in a folder called Kloudray.
+To remove it: delete the folder. Your games stay in Documents.

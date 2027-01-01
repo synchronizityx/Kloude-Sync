@@ -1,0 +1,85 @@
+name: apps
+on: {push: {branches: [studio-apps]}}
+permissions: {contents: write}
+concurrency: {group: apps, cancel-in-progress: true}
+defaults: {run: {working-directory: kloudray-studio, shell: bash}}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 80
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Pack
+        run: |
+          python -m venv /c/v && P=/c/v/Scripts/python.exe
+          $P -m pip install -q -r requirements-mac.txt pyinstaller
+          $P -m PyInstaller --noconfirm --log-level WARN --distpath /c/dist --workpath /c/work packaging/studio.spec
+          cp packaging/START-windows.txt "/c/dist/Kloudray Studio/START HERE.txt"
+          $P packaging/licenses.py "/c/dist/Kloudray Studio/files/LICENCES.txt"
+          mkdir -p qa; (du -sh "/c/dist/Kloudray Studio"; ls "/c/dist/Kloudray Studio"; echo "source files inside: $(find "/c/dist/Kloudray Studio" -name '*.py' -o -name '*.cpp' | wc -l)"; find "/c/dist/Kloudray Studio" -iname 'msvcp140*' -o -iname 'vcruntime*') | tee qa/windows-build.txt
+          cd /c/dist && 7z a -tzip -mx=9 -bso0 Kloudray-Studio-Windows.zip "Kloudray Studio" && ls -l *.zip
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: 'C:\dist\Kloudray-Studio-Windows.zip', compression-level: 0}
+      - name: Unpack it like a person and test it with no Python in reach
+        run: |
+          powershell -Command "Expand-Archive 'C:\dist\Kloudray-Studio-Windows.zip' 'C:\Zoë games'"
+          P=/c/v/Scripts/python.exe; W=$(cygpath -w "/c/Zoë games/Kloudray Studio/Kloudray Studio.exe")
+          PATH="/c/Windows/System32:/c/Windows:/usr/bin" $P tools/check_studio.py "$W" > qa/windows-deep.txt 2>&1 || true
+          grep -v '^      |' qa/windows-deep.txt | tail -70
+      - name: Virus check
+        continue-on-error: true
+        run: |
+          "/c/Program Files/Windows Defender/MpCmdRun.exe" -Scan -ScanType 3 -File 'C:\Zoë games' -DisableRemediation > qa/windows-defender.txt 2>&1; echo "exit $?" >> qa/windows-defender.txt; cat qa/windows-defender.txt
+      - name: Keep results
+        if: always()
+        run: D=qa/windows-${{ github.run_number }}; mkdir -p $D; mv qa/*.txt $D/; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -f qa; git commit -qm "results"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack
+        run: |
+          . tools/mac-python.txt; curl -fsSL -o /tmp/p.tgz "$URL"; echo "$SHA256  /tmp/p.tgz" | shasum -a 256 -c -; tar -xzf /tmp/p.tgz -C /tmp; P=/tmp/python/bin/python3
+          S=$($P -c "import site; print(site.getsitepackages()[0])")
+          $P -m pip install -q --platform macosx_13_0_arm64 --platform macosx_13_0_universal2 --platform macosx_12_0_arm64 --platform macosx_11_0_arm64 --platform macosx_10_13_universal2 --platform macosx_10_9_universal2 --only-binary :all: --target "$S" -r requirements-mac.txt pyobjc-framework-Cocoa
+          $P -m pip install -q pyinstaller
+          chmod +x bin/mac/render2
+          $P -m PyInstaller --noconfirm --log-level WARN --distpath /tmp/dist --workpath /tmp/work packaging/studio.spec
+          mkdir -p "/tmp/out/Kloudray Studio" qa; mv "/tmp/dist/Kloudray Studio.app" "/tmp/out/Kloudray Studio/"; cp packaging/START-mac.txt "/tmp/out/Kloudray Studio/START HERE.txt"
+          A="/tmp/out/Kloudray Studio/Kloudray Studio.app"; $P packaging/licenses.py "$A/Contents/Resources/LICENCES.txt"; codesign --force --deep -s - "$A"; codesign --verify --deep --strict "$A"
+          (du -sh "$A"; echo "source files inside: $(find "$A" -name '*.py' -o -name '*.cpp' | wc -l)"; echo "oldest macOS each part needs:"; find "$A" -type f | while read -r f; do file -b "$f" | grep -q Mach-O && otool -l "$f" | awk '/minos|LC_VERSION_MIN_MACOSX/{m=1} /minos/{print $2} /^ *version [0-9]/{if(v)print $2} {v=/LC_VERSION_MIN_MACOSX/||v&&/cmdsize/}'; done | sort | uniq -c) | tee qa/mac-build.txt
+          cd /tmp/out && zip -qry9 /tmp/Kloudray-Studio-Mac.zip "Kloudray Studio"; ls -l /tmp/*.zip
+      - uses: actions/upload-artifact@v4
+        with: {name: mac, path: /tmp/Kloudray-Studio-Mac.zip, compression-level: 0}
+      - name: Keep results
+        run: D=qa/mac-build-${{ github.run_number }}; mkdir -p $D; mv qa/*.txt $D/; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -f qa; git commit -qm "results"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done
+  try:
+    needs: mac
+    strategy: {fail-fast: false, matrix: {on: [macos-15, macos-26, xcode-27]}}
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: mac, path: /tmp/got}
+      - name: As a fresh download
+        timeout-minutes: 15
+        continue-on-error: true
+        run: D=$PWD/qa/${{ matrix.on }}-${{ github.run_number }}; mkdir -p "$D"; sudo safaridriver --enable || true; bash tools/check_mac_app.sh /tmp/got/Kloudray-Studio-Mac.zip "$D" 2>&1 | tee "$D/fresh.txt"
+      - name: Browsers and deep test
+        timeout-minutes: 45
+        continue-on-error: true
+        run: |
+          D=$PWD/qa/${{ matrix.on }}-${{ github.run_number }}; python3 -m venv /tmp/v; /tmp/v/bin/pip install -q -r requirements-mac.txt; mkdir -p "/tmp/Käse"; ditto -x -k /tmp/got/Kloudray-Studio-Mac.zip "/tmp/Käse"
+          export STUDIO_APP="/tmp/Käse/Kloudray Studio/Kloudray Studio.app/Contents/MacOS/Kloudray Studio"
+          for B in safari chrome; do python3 tools/check_mac.py "$D/$B" $B > "$D/$B.txt" 2>&1 || true; tail -3 "$D/$B.txt"; done
+          /tmp/v/bin/python tools/check_studio.py "$STUDIO_APP" > "$D/deep.txt" 2>&1 || true; tail -3 "$D/deep.txt"
+      - name: Keep results
+        if: always()
+        run: git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A -f qa; git commit -qm "results"; for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 2)); done

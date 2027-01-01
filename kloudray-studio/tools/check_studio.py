@@ -17,6 +17,7 @@ ENV = {**os.environ, "KLOUDRAY_PROJECTS": os.path.join(BOX, "Kloudray"), "KLOUDR
 ENV.pop("ANTHROPIC_API_KEY", None)
 GAMES, KEY = ENV["KLOUDRAY_PROJECTS"], "sk-ant-good-" + "q" * 30
 cmd = sys.argv[1:] or [sys.executable, os.path.join("app", "server.py")]
+APP = bool(sys.argv[1:]) and not cmd[0].endswith((".bat", ".command", ".sh"))  # the packed app, without any Python of its own to borrow
 bad, seen = 0, 0
 sys.stdout.reconfigure(errors="replace")
 
@@ -128,7 +129,7 @@ try:
     d = json.loads(re.search(rb"const D = (\{.*?\});\n", page)[1])
     say(code == 200 and d["you"]["name"] == "Milo" and len(d["stages"]) >= 3 and len(d["beasts"]) >= 4, f"the example is playable: {len(d['stages'])} stages, {len(d['beasts'])} creatures, {len(d['friends'])} friend, {len(page) / 1e6:.1f} MB")
     mine = next((f for f in (os.path.join(HERE, ".venv", "Scripts", "python.exe"), os.path.join(HERE, "python.nosync", "bin", "python3")) if os.path.exists(f)), sys.executable)
-    two = subprocess.run([mine, os.path.join("app", "server.py"), "--no-window"], cwd=HERE, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+    two = subprocess.run([*(cmd if APP else [mine, os.path.join("app", "server.py")]), "--no-window"], cwd=HERE, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
     say("already open" in two.stdout and home in two.stdout, "starting it twice shows the one that is open")
 
     probe = "import sys; sys.path.insert(0, '.')\nfrom kloudray2.factory.project import Project\np = Project('milo-s-adventure')\nfor c in p.d['characters']:\n    r = p.check(p.who(c)); print(c, r['shape'], r['colour'], r['same'])"
@@ -300,7 +301,7 @@ try:
         os.killpg(p.pid, signal.SIGHUP)
         p.wait(20)
         time.sleep(1)
-        left = subprocess.run(["pgrep", "-f", os.path.join(HERE, "app", "worker.py")], capture_output=True, text=True).stdout.split()
+        left = subprocess.run(["pgrep", "-f", cmd[0] if APP else os.path.join(HERE, "app", "worker.py")], capture_output=True, text=True).stdout.split()
         say(not left and not os.path.exists(os.path.join(BOX, "mine", "open.json")), "closing its window while it draws leaves nothing running")
     else:
         end()
