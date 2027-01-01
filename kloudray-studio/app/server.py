@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """KLOUDRAY STUDIO. Say what your game needs; it makes it, names it and saves it on this computer.
-Start it with start-studio.bat on Windows or ./studio.sh elsewhere.
+Start it with start-studio.bat on Windows, start-studio.command on a Mac with an Apple chip, or ./studio.sh on Linux.
 
 It only answers this computer, and every request needs the key in the page's address. Your Claude key never reaches the page."""
 
-import base64, hmac, json, os, re, secrets, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request, webbrowser
+import base64, hmac, json, os, re, secrets, shutil, signal, socket, subprocess, sys, tempfile, threading, time, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -18,7 +18,11 @@ from kloudray2.studio import brain, creatures, play, restyle
 TMP = os.path.join(tempfile.gettempdir(), "kloudray-studio-tries")  # pictures of things you tried on, emptied every time
 MINE = os.path.dirname(brain.house())
 SET, OPEN = os.path.join(MINE, "settings.json"), os.path.join(MINE, "open.json")
-os.makedirs(project.HOME, exist_ok=True)
+try:
+    os.makedirs(project.HOME, exist_ok=True)
+    os.listdir(project.HOME)
+except PermissionError:
+    raise SystemExit(f"\n  This computer did not let Kloudray Studio use {project.HOME}.\n" + ("  Open System Settings, Privacy & Security, Files and Folders, and switch on Documents for Terminal.\n  Then start Kloudray Studio again." if sys.platform == "darwin" else "  Allow it, then start Kloudray Studio again."))
 
 
 def settings(**new):
@@ -327,6 +331,13 @@ class Server(ThreadingHTTPServer):
 
 def window(url):
     """Opens its own window when Edge or Chrome is there, otherwise a browser tab."""
+    if sys.platform == "darwin":
+        for name in ("Google Chrome", "Microsoft Edge"):
+            if any(os.path.isdir(os.path.join(d, name + ".app")) for d in ("/Applications", os.path.expanduser("~/Applications"))):
+                if subprocess.run(["open", "-na", name, "--args", "--app=" + url, "--window-size=1400,920"], capture_output=True).returncode == 0:
+                    return
+        if subprocess.run(["open", url], capture_output=True).returncode == 0:
+            return
     if os.name == "nt":
         for base in (os.environ.get("ProgramFiles(x86)", ""), os.environ.get("ProgramFiles", ""), os.environ.get("LocalAppData", "")):
             for exe in (r"Microsoft\Edge\Application\msedge.exe", r"Google\Chrome\Application\chrome.exe"):
@@ -371,6 +382,8 @@ def main():
     write(OPEN, dict(url=url))
     os.name == "nt" or os.chmod(OPEN, 0o600)
     print(f"\n  Kloudray Studio is open.\n  Your games are saved in {project.HOME}\n\n  {url}\n\n  Keep this small window open while you use it. Close it to stop.\n", flush=True)
+    for name in ("SIGTERM", "SIGHUP"):  # closing the small window ends it as tidily as Ctrl+C
+        hasattr(signal, name) and signal.signal(getattr(signal, name), signal.default_int_handler)
     "--no-window" in sys.argv or window(url)
     try:
         srv.serve_forever()

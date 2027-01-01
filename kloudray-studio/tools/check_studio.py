@@ -127,9 +127,13 @@ try:
     code, page = ask("/play")
     d = json.loads(re.search(rb"const D = (\{.*?\});\n", page)[1])
     say(code == 200 and d["you"]["name"] == "Milo" and len(d["stages"]) >= 3 and len(d["beasts"]) >= 4, f"the example is playable: {len(d['stages'])} stages, {len(d['beasts'])} creatures, {len(d['friends'])} friend, {len(page) / 1e6:.1f} MB")
-    mine = os.path.join(HERE, ".venv", "Scripts", "python.exe")
-    two = subprocess.run([mine if os.path.exists(mine) else sys.executable, os.path.join("app", "server.py"), "--no-window"], cwd=HERE, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+    mine = next((f for f in (os.path.join(HERE, ".venv", "Scripts", "python.exe"), os.path.join(HERE, "python.nosync", "bin", "python3")) if os.path.exists(f)), sys.executable)
+    two = subprocess.run([mine, os.path.join("app", "server.py"), "--no-window"], cwd=HERE, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
     say("already open" in two.stdout and home in two.stdout, "starting it twice shows the one that is open")
+
+    probe = "import sys; sys.path.insert(0, '.')\nfrom kloudray2.factory.project import Project\np = Project('milo-s-adventure')\nfor c in p.d['characters']:\n    r = p.check(p.who(c)); print(c, r['shape'], r['colour'], r['same'])"
+    r = [l.split() for l in subprocess.run([mine, "-c", probe], cwd=HERE, env=ENV, capture_output=True, text=True).stdout.splitlines()]
+    say(len(r) == len(game()["characters"]) and all(q[3] == "True" for q in r), "everybody in the example, drawn again on this computer, matches the saved picture: " + ", ".join(f"{a} {b}% ({c})" for a, b, c, _ in r))
 
     # ---- locked doors
     say(all(ask(q, key_="wrong")[0] == 403 for q in ("/", "/api/state", "/play", f"/game/{st['project']['id']}/{pics[0]}")) and ask("/api/say", dict(text="hi"), key_="")[0] == 403, "refuses anyone without the page key")
@@ -170,7 +174,7 @@ try:
     probe = "import sys; sys.path.insert(0, sys.argv[1])\nfrom kloudray2.factory.project import load, same\nprint(*['%s %s' % (100 * r[0], r[1]) for a, b in zip(sys.argv[2::2], sys.argv[3::2]) for r in [same(load(a), load(b))]], sep=',')"
     pairs = [os.path.join(d, *f.split("/")) for f in ("characters/milo/reference.png", "characters/milo/run/v1/milo-run-sheet.png", "characters/milo/jump/v1/milo-jump-sheet.png", "characters/milo/backflip/v1/milo-backflip-sheet.png", "items/coin/v1/coin-sheet.png") for d in (old, new)]
     lost = [f for f in pairs if not os.path.exists(f)]
-    r = [] if lost else [[float(v) for v in q.split()] for q in subprocess.run([mine if os.path.exists(mine) else sys.executable, "-c", probe, HERE, *pairs], capture_output=True, text=True).stdout.strip().split(",")]
+    r = [] if lost else [[float(v) for v in q.split()] for q in subprocess.run([mine, "-c", probe, HERE, *pairs], capture_output=True, text=True).stdout.strip().split(",")]
     say(not lost and len(r) == 5 and all(a >= 99.5 and b < 1.5 for a, b in r), f"Milo made again from his first sentence in {time.time() - t:.0f} s, against the saved Milo: shape match {min((a for a, b in r), default=0):.2f}%, colour difference {max((b for a, b in r), default=255):.2f} of 255, over {len(r)} pictures (standing, running, jumping, backflip, coin)" + str(lost or ""))
     act("set", quality="draft"), act("open", id=qa)
 
@@ -242,6 +246,14 @@ try:
     leaks = [f for f in glob.glob(BOX + "/**", recursive=True) if os.path.isfile(f) and not f.endswith("claude.key") and KEY.encode() in open(f, "rb").read()] + [n for n in zipfile.ZipFile(z).namelist() if KEY.encode() in zipfile.ZipFile(z).read(n)]
     say(not leaks and KEY not in json.dumps(state()) and KEY.encode() not in ask("/play")[1] and KEY not in json.dumps(ask("/api/now")[1]), "the Claude key is in no game file, pack, log or page" + str(leaks or ""))
 
+    for d in [d for d, _, _ in os.walk(GAMES)]:  # a Mac leaves these in every folder somebody looks at
+        open(os.path.join(d, ".DS_Store"), "wb").write(b"\0\0\0\1Bud1")
+    stand_in.Api.mood = "busy"  # so plain words are read by the word list
+    tell("a star")
+    say(ask("/api/state")[0] == 200 and find("item/star") and ask("/play")[0] == 200, "hidden Finder files in the game folders do no harm")
+    for f in glob.glob(GAMES + "/**/.DS_Store", recursive=True) + [os.path.join(d, ".DS_Store") for d, _, _ in os.walk(GAMES)]:
+        os.path.exists(f) and os.remove(f)
+
     # ---- interrupting
     act("set", quality="high")
     stand_in.Api.mood = "busy"  # so plain words are read by the word list
@@ -282,7 +294,16 @@ try:
     say(ask("/api/state")[0] == 200 and ask("/play")[0] in (200, 500) and ask("/api/state")[0] == 200, "a deleted picture does not take the program down")
     shutil.rmtree(os.path.join(GAMES, "milo-s-adventure"))
     say(ask("/api/state")[0] == 200, "neither does a deleted game")
-    end()
+    if os.name != "nt":  # closing the small window instead of pressing Ctrl+C
+        act("new", name="Last one"), act("say", text="a robot named Bolt who can run")
+        time.sleep(3)
+        os.killpg(p.pid, signal.SIGHUP)
+        p.wait(20)
+        time.sleep(1)
+        left = subprocess.run(["pgrep", "-f", os.path.join(HERE, "app", "worker.py")], capture_output=True, text=True).stdout.split()
+        say(not left and not os.path.exists(os.path.join(BOX, "mine", "open.json")), "closing its window while it draws leaves nothing running")
+    else:
+        end()
     time.sleep(1)
     say(not glob.glob(os.path.join(BOX, "kloudray-*")) or os.name == "nt", "closing cleans up its temporary pictures")
 finally:

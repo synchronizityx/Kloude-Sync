@@ -1,0 +1,45 @@
+# Builds and tests the Mac version on real Apple-chip Macs. Lives only on the studio-mac branch.
+name: Studio on Mac
+on:
+  push:
+    branches: [studio-mac]
+permissions:
+  contents: write
+concurrency: { group: studio-mac, cancel-in-progress: true }
+jobs:
+  build:
+    if: "contains(github.event.head_commit.message, '[build]')"
+    runs-on: macos-15
+    timeout-minutes: 75
+    defaults: { run: { working-directory: kloudray-studio, shell: bash } }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Renderer, Python and package versions
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p bin/mac qa
+          clang++ -arch arm64 -mcpu=apple-m1 -mmacosx-version-min=12.0 -O3 -ffast-math -std=c++17 src/render.cpp -o bin/mac/render2
+          (cd bin/mac && shasum -a 256 render2 > render2.sha256; file render2; otool -L render2; codesign -dv render2; ls -l) > qa/build.txt 2>&1
+          gh api repos/astral-sh/python-build-standalone/releases/latest --jq '.assets[] | select(.name | test("^cpython-3.12.*aarch64-apple-darwin-install_only_stripped.tar.gz$")) | "# The Python that runs Kloudray Studio on a Mac, from github.com/astral-sh/python-build-standalone\nURL=\"\(.browser_download_url)\"\nSHA256=\(.digest | ltrimstr("sha256:"))"' > tools/mac-python.txt
+          cat qa/build.txt tools/mac-python.txt
+      - name: First start and the whole deep test
+        run: |
+          python3 tools/check_studio.py ./start-studio.command > qa/deep.txt 2>&1 || true
+          ./python.nosync/bin/python3 -m pip freeze > requirements-mac.txt
+          du -sh python.nosync >> qa/build.txt
+          cat qa/deep.txt | tail -80
+      - name: Engine self-test
+        run: ./python.nosync/bin/python3 tools/check.py > qa/engine.txt 2>&1 || true
+      - name: Safari
+        run: |
+          sudo safaridriver --enable || true
+          python3 tools/check_mac.py qa/safari > qa/safari.txt 2>&1 || true
+          cat qa/safari.txt
+      - name: Send the results back to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f bin/mac qa tools/mac-python.txt requirements-mac.txt
+          git commit -m "Mac renderer and test results"
+          git push
