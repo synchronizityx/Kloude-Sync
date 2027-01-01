@@ -47,21 +47,41 @@ jobs:
     if: "contains(github.event.head_commit.message, '[look]')"
     strategy: { fail-fast: false, matrix: { on: [macos-15, macos-26, xcode-27] } }
     runs-on: ${{ matrix.on }}
-    timeout-minutes: 60
+    timeout-minutes: 80
     defaults: { run: { working-directory: kloudray-studio, shell: bash } }
     steps:
       - uses: actions/checkout@v5
       - name: The ZIP as a fresh download
+        timeout-minutes: 14
+        continue-on-error: true
         run: |
           D=$PWD/qa/${{ matrix.on }}; rm -rf "$D"; mkdir -p "$D"; sudo safaridriver --enable || true
           python3 tools/make_zip.py mac /tmp | tee "$D/zip.txt"
-          bash tools/check_mac_download.sh /tmp/kloudray-studio-mac.zip "$D/fresh" > "$D/fresh.txt" 2>&1 || true
-          cat "$D/fresh.txt"; cd "$(cat "$D/fresh/where.txt")"
+          bash tools/check_mac_download.sh /tmp/kloudray-studio-mac.zip "$D/fresh" 2>&1 | tee "$D/fresh.txt" || true
+      - name: Show it
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A -f qa; git commit -qm "What ${{ matrix.on }} showed"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 2)); done
+      - name: Browsers
+        timeout-minutes: 14
+        continue-on-error: true
+        run: |
+          D=$PWD/qa/${{ matrix.on }}; W="$(cat "$D/fresh/where.txt" 2>/dev/null)"; [ -d "$W" ] || { unzip -q /tmp/kloudray-studio-mac.zip -d /tmp/plain; W="/tmp/plain/Kloudray Studio"; }; cd "$W"
+          for B in safari chrome; do python3 tools/check_mac.py "$D/$B" $B > "$D/$B.txt" 2>&1 || true; cat "$D/$B.txt"; done
+      - name: Show them
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A -f qa; git commit -qm "What ${{ matrix.on }} showed"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 2)); done
+      - name: Deep test and engine
+        timeout-minutes: 35
+        continue-on-error: true
+        run: |
+          D=$PWD/qa/${{ matrix.on }}; W="$(cat "$D/fresh/where.txt" 2>/dev/null)"; [ -d "$W" ] || { unzip -q /tmp/kloudray-studio-mac.zip -d /tmp/plain; W="/tmp/plain/Kloudray Studio"; }; cd "$W"
           python3 tools/check_studio.py ./start-studio.command > "$D/deep.txt" 2>&1 || true
           grep -v "^      |" "$D/deep.txt"
-          ./python.nosync/bin/python3 tools/check.py > "$D/engine.txt" 2>&1 || true
-          tail -1 "$D/engine.txt"
-          for W in safari chrome; do python3 tools/check_mac.py "$D/$W" $W > "$D/$W.txt" 2>&1 || true; cat "$D/$W.txt"; done
+          ./python.nosync/bin/python3 tools/check.py > "$D/engine.txt" 2>&1 || true; tail -1 "$D/engine.txt"
       - name: Send the results back to the branch
         if: always()
         run: |
