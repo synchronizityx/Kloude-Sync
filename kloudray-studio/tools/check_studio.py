@@ -127,8 +127,9 @@ try:
     code, page = ask("/play")
     d = json.loads(re.search(rb"const D = (\{.*?\});\n", page)[1])
     say(code == 200 and d["you"]["name"] == "Milo" and len(d["stages"]) >= 3 and len(d["beasts"]) >= 4, f"the example is playable: {len(d['stages'])} stages, {len(d['beasts'])} creatures, {len(d['friends'])} friend, {len(page) / 1e6:.1f} MB")
-    two = subprocess.run([sys.executable, os.path.join("app", "server.py"), "--no-window"], cwd=HERE, env=ENV, capture_output=True, text=True, encoding="utf-8", timeout=90) if os.name != "nt" or os.path.exists(os.path.join(HERE, ".venv")) else None
-    say(two is None or ("already open" in two.stdout and home in two.stdout), "starting it twice shows the one that is open")
+    mine = os.path.join(HERE, ".venv", "Scripts", "python.exe")
+    two = subprocess.run([mine if os.path.exists(mine) else sys.executable, os.path.join("app", "server.py"), "--no-window"], cwd=HERE, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+    say("already open" in two.stdout and home in two.stdout, "starting it twice shows the one that is open")
 
     # ---- locked doors
     say(all(ask(q, key_="wrong")[0] == 403 for q in ("/", "/api/state", "/play", f"/game/{st['project']['id']}/{pics[0]}")) and ask("/api/say", dict(text="hi"), key_="")[0] == 403, "refuses anyone without the page key")
@@ -139,7 +140,8 @@ try:
     # ---- making and naming, without Claude
     out = tell("qwerty zxcvb")
     say(has(out, "nothing was made", "connect claude"), "does not pretend to understand nonsense")
-    say("id" in act("new", name="QA <b>Game</b> \u5fcd", theme="storybook"), "a new game can have any name")
+    qa = act("new", name="QA <b>Game</b> \u5fcd", theme="storybook").get("id")
+    say(qa, "a new game can have any name")
     say(game()["characters"] == [] and game()["assets"] == [], "and starts empty")
     say(b"needs somebody" in ask("/play")[1], "Play it explains what an empty game is missing")
     act("set", quality="draft")
@@ -156,6 +158,21 @@ try:
     c = find("scene/cave-2")
     say(c and c["time_of_day"] == "night" and len(c["layers"]) >= 4, "makes the exact place and time asked for")
     say(ask("/play")[0] == 200 and b'"name":"Pip"' in ask("/play")[1], "the new game is playable too")
+
+    # ---- Milo himself, from nothing, out of the sentence he was first made with
+    act("new", name="Milo again"), act("set", quality="standard")
+    old = os.path.join(GAMES, "milo-s-adventure")
+    words = json.load(open(os.path.join(old, "characters", "milo", "character.json"), encoding="utf-8"))["described"]
+    t = time.time()
+    tell(words.split(". Give me")[0] + "."), tell("Give me a door and some coins"), tell("Make Milo perform a backflip")
+    new = os.path.join(GAMES, game()["id"])
+    sys.path.insert(0, HERE)
+    probe = "import sys; sys.path.insert(0, sys.argv[1])\nfrom kloudray2.factory.project import load, same\nprint(*['%s %s' % (100 * r[0], r[1]) for a, b in zip(sys.argv[2::2], sys.argv[3::2]) for r in [same(load(a), load(b))]], sep=',')"
+    pairs = [os.path.join(d, *f.split("/")) for f in ("characters/milo/reference.png", "characters/milo/run/v1/milo-run-sheet.png", "characters/milo/jump/v1/milo-jump-sheet.png", "characters/milo/backflip/v1/milo-backflip-sheet.png", "items/coin/v1/coin-sheet.png") for d in (old, new)]
+    lost = [f for f in pairs if not os.path.exists(f)]
+    r = [] if lost else [[float(v) for v in q.split()] for q in subprocess.run([mine if os.path.exists(mine) else sys.executable, "-c", probe, HERE, *pairs], capture_output=True, text=True).stdout.strip().split(",")]
+    say(not lost and len(r) == 5 and all(a >= 99.5 and b < 1.5 for a, b in r), f"Milo made again from his first sentence in {time.time() - t:.0f} s, against the saved Milo: shape match {min((a for a, b in r), default=0):.2f}%, colour difference {max((b for a, b in r), default=255):.2f} of 255, over {len(r)} pictures (standing, running, jumping, backflip, coin)" + str(lost or ""))
+    act("set", quality="draft"), act("open", id=qa)
 
     # ---- styles and filters
     was, files = looks("pip-run"), tree(GAMES)
