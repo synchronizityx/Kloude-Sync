@@ -1,5 +1,5 @@
 name: publish
-on: {push: {branches: [studio-apps], paths: [kloudray-studio/packaging/release-notes.md]}}
+on: {push: {branches: [studio-apps], paths: [kloudray-studio/packaging/release-notes.md, .github/workflows/publish.yml]}}
 permissions: {contents: write, actions: read}
 jobs:
   publish:
@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          exec > >(tee /tmp/l) 2>&1; trap 'c=$?; sleep 1; echo "::notice::exit $c $(tail -8 /tmp/l | tr "\n" " ")"' EXIT; set -x
           gh run download 53185306314 -n windows -D /tmp/w
           gh release upload studio-v1 /tmp/w/Kloudray-Studio-Windows.zip --clobber
           gh release delete-asset studio-v1 kloudray-studio-windows.zip -y || true
