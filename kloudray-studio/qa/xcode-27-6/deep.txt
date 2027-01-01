@@ -1,0 +1,63 @@
+      | 
+      |   Kloudray Studio is open.
+      |   Your games are saved in /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/qa-u_nk2p9x/Zoë's games/Kloudray
+      | 
+      |   http://127.0.0.1:8440/?key=RqlDEa8GzGuUd4ZA-Lh2-A
+ok    first start opens with the example game
+ok    lists 16 styles and 11 filters, and says Claude is not connected
+ok    all 78 pictures of the example load
+ok    the example is playable: 3 stages, 4 creatures, 1 friend, 2.6 MB
+ok    starting it twice shows the one that is open
+ok    everybody in the example, drawn again on this computer, matches the saved picture: milo 100.0% (0.25), flit 100.0% (0.252), gloop 100.0% (0.248), tock 100.0% (0.25), ember 100.0% (0.251), bolete 100.0% (0.252)
+ok    refuses anyone without the page key
+ok    hands out game pictures and nothing else
+ok    15 broken requests each get a clear no, and nothing breaks
+ok    does not pretend to understand nonsense
+ok    a new game can have any name
+ok    and starts empty
+ok    Play it explains what an empty game is missing
+ok    makes and names a person: Pip with ['idle', 'run']
+ok    adds a move with one tap
+ok    asking about Pip again does not make a second Pip
+ok    makes a creature with moves, objects and items
+ok    makes the exact place and time asked for
+ok    the new game is playable too
+ok    Milo made again from his first sentence in 50 s, against the saved Milo: shape match 100.00%, colour difference 0.00 of 255, over 5 pictures (standing, running, jumping, backflip, coin)
+ok    all 16 styles can be tried on Pip and each looks different
+ok    all 11 filters work on people, places and items, each different
+ok    trying things on saves and changes nothing
+ok    the strength slider changes the picture
+ok    saving a style makes version 2
+ok    a new filter replaces the old one, it does not pile up
+ok    going back to version 1 gives exactly the first picture
+ok    save for all of Pip changes all of Pip and nobody else
+ok    a move added later comes out in Pip's saved look
+ok    places take filters and another time of day
+ok    save for the whole game reaches everything
+ok    a wrong key is refused and not kept
+ok    a good key connects
+ok    the key file is private to this user
+ok    a plan from Claude becomes a new sculpted creature with moves, and an object
+ok    Claude is told who already exists, and the cost is counted ($0.0026)
+ok    Claude trouble (broke): says so, and the word list does the job
+ok    Claude trouble (busy): says so, and the word list does the job
+ok    Claude trouble (cut): says so, and the word list does the job
+ok    Claude trouble (refuses): says so
+ok    strange answers from Claude are checked: only the sensible part is made
+ok    the game pack is a working ZIP with the playable page inside (5.6 MB)
+ok    the Claude key is in no game file, pack, log or page
+ok    hidden Finder files in the game folders do no harm
+ok    Stop stops in 0.2 s and clears the line
+ok    and it works again right after
+ok    things asked for while it is busy all happen
+ok    after closing and opening, all 24 things are exactly as they were
+ok    and the same Pip and Bolete learn new moves (their saved pictures are checked first)
+ok    if somebody edits Pip's file, it says so and draws nothing wrong
+ok    disconnecting deletes the key
+ok    Milo's game was never touched (461 files)
+ok    a deleted picture does not take the program down
+ok    neither does a deleted game
+ok    closing its window while it draws leaves nothing running
+ok    closing cleans up its temporary pictures
+
+ALL GOOD
