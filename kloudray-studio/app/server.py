@@ -388,7 +388,8 @@ def main():
     print(f"\n  Kloudray Studio is open.\n  Your games are saved in {project.HOME}\n\n  {url}\n\n  Keep this small window open while you use it. Close it to stop.\n", flush=True)
     for name in ("SIGTERM", "SIGHUP"):  # closing the small window ends it as tidily as Ctrl+C
         hasattr(signal, name) and signal.signal(getattr(signal, name), signal.default_int_handler)
-    "--no-window" in sys.argv or window(url)
+    if "--no-window" not in sys.argv:  # on the side: a browser that asks something first must not keep the app waiting
+        threading.Thread(target=window, args=(url,), daemon=True).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

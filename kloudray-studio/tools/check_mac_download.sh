@@ -6,9 +6,10 @@ ZIP="$1"; OUT="$(mkdir -p "$2" && cd "$2" && pwd)"; BAD=0
 say() { if [ "$1" = 0 ]; then echo "ok    $2"; else echo "FAIL  $2"; BAD=$((BAD + 1)); fi; }
 lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }   # lim 10 command: stops it after 10 seconds
 shot() { lim 15 screencapture -x "$OUT/$1.png" 2>/dev/null; echo "      picture $1"; }
+press() { lim 25 osascript -e "tell application \"System Events\" to tell (first process whose name is \"$1\") to click (first button of window 1 whose name is \"$2\")" >/dev/null 2>&1; }
 start() { lim 600 open start-studio.command >/dev/null 2>&1 & }   # "open" itself waits while macOS shows a warning
 open_url() { python3 -c "import json,os; print(json.load(open(os.path.expanduser('~/.kloudray/open.json')))['url'])" 2>/dev/null; }
-wait_open() { for _ in $(seq "$1"); do U="$(open_url)"; [ -n "$U" ] && curl -fs -m 10 "$U" >/dev/null && return 0; sleep 1; done; return 1; }
+wait_open() { for _ in $(seq "$1"); do U="$(open_url)"; [ -n "$U" ] && curl -fs -m 3 "$U" >/dev/null && return 0; sleep 1; done; return 1; }
 echo "macOS $(sw_vers -productVersion), $(sysctl -n machdep.cpu.brand_string), checks on downloads: $(spctl --status 2>&1)"
 
 D="$HOME/Downloads/troy"; rm -rf "$D" "$HOME/Documents/Kloudray" "$HOME/.kloudray"; mkdir -p "$D"; cp "$ZIP" "$D/kloudray-studio-mac.zip"
@@ -23,9 +24,13 @@ xattr -p com.apple.quarantine start-studio.command >/dev/null 2>&1 && xattr -p c
 
 start; sleep 14; shot 1-before-open-anyway
 if [ -n "$(open_url)" ]; then echo "      (this Mac does not stop unknown files, so it just opened)"; else echo "      macOS stopped it, as it will for everybody the first time"; fi
+for A in CoreServicesUIAgent UserNotificationCenter Terminal; do press "$A" Done && { echo "ok    pressed Done, like the instructions say ($A)"; DONE=1; break; }; done
+[ -n "$DONE" ] || echo "      (could not press Done from a script: $(lim 20 osascript -e 'tell application "System Events" to get name of every process whose (count of windows) > 0' 2>&1))"
+sleep 2
 # where somebody goes next: does System Settings offer Open Anyway for this file?
 lim 30 open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" & sleep 12; shot 1-settings
-killall Terminal CoreServicesUIAgent "System Settings" 2>/dev/null; pkill -f "open start-studio.command"; sleep 3   # as if Done was pressed
+killall Terminal CoreServicesUIAgent "System Settings" 2>/dev/null; pkill -f "open start-studio.command"; sleep 3
+[ -n "$KEEP" ] || sudo -n xattr -dr com.apple.quarantine "/Applications/Google Chrome.app" 2>/dev/null   # a Chrome that somebody already uses
 
 xattr -d com.apple.quarantine start-studio.command 2>/dev/null   # what pressing Open Anyway does, for this one file
 T=$(date +%s); start
