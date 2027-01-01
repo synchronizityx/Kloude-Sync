@@ -1,0 +1,19 @@
+macOS 26.7.3, Apple M1 (Virtual), checks on downloads: assessments enabled
+ok    the Mac's own Archive Utility unpacks it
+ok    the app is whole after unpacking (seal checked)
+ok    macOS stops it the first time, as the instructions say
+ok    pressed Done (CoreServicesUIAgent)
+FAIL  first start, from a double-click, in 204 seconds
+FAIL  Milo's game is in Documents/Kloudray
+curl: option : blank argument where content is expected
+curl: try 'curl --help' or 'curl --manual' for more information
+FAIL  Play it answers
+ok    running it changed nothing inside the app
+No matching processes belonging to you were found
+FAIL  clicking the app again brings a closed window back
+ok    Quit leaves nothing running
+ok    and tidies up
+FAIL  starts from a place it cannot write to, without Chrome, in 143 seconds
+FAIL  and then opens in Safari
+ok    Force Quit leaves nothing running either
+6 PROBLEMS
