@@ -1,0 +1,23 @@
+404M	/tmp/out/Kloudray Studio/Kloudray Studio.app
+source files inside:       16
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/misc/version.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/misc/__init__.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/mat_wrapper/__init__.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/config.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/version.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/__init__.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/utils/__init__.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/typing/__init__.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/load_config_py3.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/config-3.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Resources/cv2/data/__init__.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Frameworks/cv2/config.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Frameworks/cv2/version.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Frameworks/cv2/__init__.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Frameworks/cv2/load_config_py3.py
+/tmp/out/Kloudray Studio/Kloudray Studio.app/Contents/Frameworks/cv2/config-3.py
+oldest macOS each part needs:
+ 161 11.0
+   1 12.0
+  90 12.3
+  75 13.0
