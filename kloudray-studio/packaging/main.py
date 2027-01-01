@@ -10,6 +10,18 @@ os.environ.setdefault("NUMBA_CACHE_DIR", os.path.join(home, "cache-" + VERSION))
 os.environ.setdefault("KLOUDRAY2_WORK", os.path.join(home, "work"))
 
 
+def opencv():
+    """Loads OpenCV's compiled part directly. Its own loader gets lost between the folders of a Mac app."""
+    import glob
+    from importlib.machinery import ExtensionFileLoader
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    so = glob.glob(os.path.join(sys._MEIPASS, "cv2", "**", "cv2*.so"), recursive=True)[0]
+    spec = spec_from_file_location("cv2", so, loader=ExtensionFileLoader("cv2", so))
+    sys.modules["cv2"] = m = module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+
 def stay_with(parent):
     """Ends when the app that started it is gone, even if that one was forced to quit."""
     while os.getppid() == parent:
@@ -81,9 +93,12 @@ def mac():
     AppHelper.runEventLoop(installInterrupt=False)
 
 
+SERVING = sys.platform != "darwin" or len(sys.argv) > 1 or "KLOUDRAY_INSIDE" in os.environ or "KLOUDRAY_DESK" in os.environ
+if sys.platform == "darwin" and SERVING and getattr(sys, "frozen", False):
+    opencv()
 if "KLOUDRAY_DESK" in os.environ:
     import app.worker  # works until the app closes its line
-elif sys.platform == "darwin" and len(sys.argv) == 1 and "KLOUDRAY_INSIDE" not in os.environ:
+elif not SERVING:
     mac()
 else:
     if parent := os.environ.pop("KLOUDRAY_INSIDE", None):

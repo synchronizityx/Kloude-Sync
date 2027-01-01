@@ -56,6 +56,7 @@ jobs:
           mkdir -p "/tmp/out/Kloudray Studio" qa; mv "/tmp/dist/Kloudray Studio.app" "/tmp/out/Kloudray Studio/"; cp packaging/START-mac.txt "/tmp/out/Kloudray Studio/START HERE.txt"
           A="/tmp/out/Kloudray Studio/Kloudray Studio.app"; $P packaging/licenses.py "$A/Contents/Resources/LICENCES.txt"; codesign --force --deep -s - "$A"; codesign --verify --deep --strict "$A"
           (set +e; du -sh "$A"; echo "source files inside: $(find "$A" -name '*.py' -o -name '*.cpp' | wc -l)"; find "$A" -name '*.py'; echo "oldest macOS each part needs:"; find "$A" -type f \( -name "*.so" -o -name "*.dylib" -o -perm -100 \) -exec otool -l {} + 2>/dev/null | awk '$1=="minos"{print $2}' | sort | uniq -c) | tee qa/mac-build.txt
+          KLOUDRAY_PROJECTS=/tmp/t/g KLOUDRAY_HOME=/tmp/t/h "$A/Contents/MacOS/Kloudray Studio" --no-window > /tmp/start.txt 2>&1 & sleep 45; kill %1 || true; tail -15 /tmp/start.txt; grep -q "is open" /tmp/start.txt; find "$A" -name "cv2*"
           cd /tmp/out && zip -qry9 /tmp/Kloudray-Studio-Mac.zip "Kloudray Studio"; ls -l /tmp/*.zip
       - uses: actions/upload-artifact@v4
         with: {name: mac, path: /tmp/Kloudray-Studio-Mac.zip, compression-level: 0}
