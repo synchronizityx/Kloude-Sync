@@ -1,7 +1,7 @@
 name: apps
-on: {push: {branches: [studio-apps]}}
+on: {push: {branches: [studio-apps], paths: [.github/workflows/apps.yml]}}
 permissions: {contents: write}
-concurrency: {group: apps, cancel-in-progress: true}
+concurrency: {group: apps, cancel-in-progress: false}
 defaults: {run: {working-directory: kloudray-studio, shell: bash}}
 jobs:
   windows:
@@ -55,7 +55,7 @@ jobs:
           $P -m PyInstaller --noconfirm --log-level WARN --distpath /tmp/dist --workpath /tmp/work packaging/studio.spec
           mkdir -p "/tmp/out/Kloudray Studio" qa; mv "/tmp/dist/Kloudray Studio.app" "/tmp/out/Kloudray Studio/"; cp packaging/START-mac.txt "/tmp/out/Kloudray Studio/START HERE.txt"
           A="/tmp/out/Kloudray Studio/Kloudray Studio.app"; $P packaging/licenses.py "$A/Contents/Resources/LICENCES.txt"; codesign --force --deep -s - "$A"; codesign --verify --deep --strict "$A"
-          (du -sh "$A"; echo "source files inside: $(find "$A" -name '*.py' -o -name '*.cpp' | wc -l)"; find "$A" -name '*.py'; echo "oldest macOS each part needs:"; find "$A" -type f | while read -r f; do file -b "$f" | grep -q Mach-O && otool -l "$f" | awk '/minos|LC_VERSION_MIN_MACOSX/{m=1} /minos/{print $2} /^ *version [0-9]/{if(v)print $2} {v=/LC_VERSION_MIN_MACOSX/||v&&/cmdsize/}'; done | sort | uniq -c) | tee qa/mac-build.txt
+          (set +e; du -sh "$A"; echo "source files inside: $(find "$A" -name '*.py' -o -name '*.cpp' | wc -l)"; find "$A" -name '*.py'; echo "oldest macOS each part needs:"; find "$A" -type f \( -name "*.so" -o -name "*.dylib" -o -perm -100 \) -exec otool -l {} + 2>/dev/null | awk '$1=="minos"{print $2}' | sort | uniq -c) | tee qa/mac-build.txt
           cd /tmp/out && zip -qry9 /tmp/Kloudray-Studio-Mac.zip "Kloudray Studio"; ls -l /tmp/*.zip
       - uses: actions/upload-artifact@v4
         with: {name: mac, path: /tmp/Kloudray-Studio-Mac.zip, compression-level: 0}
