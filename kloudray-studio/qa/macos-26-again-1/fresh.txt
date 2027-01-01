@@ -1,0 +1,18 @@
+macOS 26.7.3, Apple M1 (Virtual), checks on downloads: assessments enabled
+ok    the Mac's own Archive Utility unpacks it
+ok    the app is whole after unpacking (seal checked)
+ok    macOS stops it the first time, as the instructions say
+ok    pressed Done
+ok    the warning has a Done button
+      pressed Allow on a question from macOS
+ok    first start, from a double-click, in 14 seconds
+ok    Milo's game is in Documents/Kloudray
+ok    Play it answers
+ok    running it changed nothing inside the app
+ok    clicking the app again brings a closed window back
+ok    Quit leaves nothing running
+ok    and tidies up
+ok    starts from a place it cannot write to, without Chrome, in 10 seconds
+ok    and then opens in Safari
+ok    Force Quit leaves nothing running either
+ALL GOOD
