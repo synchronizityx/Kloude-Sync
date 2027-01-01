@@ -9,14 +9,14 @@ For Macs with an Apple chip (M1 or newer) and macOS 13 or newer.
    Press DONE. Do not press the blue Move to Trash button.
 
 3. Open System Settings, then Privacy & Security. Scroll down to Security.
-   Next to "start-studio.command" press Open Anyway, and confirm with your password.
-   You do this once. Only do it if you got this folder from somebody you trust.
+   It says "start-studio.command" was blocked to protect your Mac. Press Open Anyway
+   next to it, and confirm with your password. Then it starts. You do this once. Only do it if you got this folder from somebody you trust.
 
 4. If macOS asks whether Terminal may use your Documents or Downloads folder, press Allow.
    Your games are saved in Documents, in a folder called Kloudray.
 
 5. A small Terminal window downloads what it needs (about 150 MB, once). Then Kloudray
-   Studio opens with Milo's game in it. Press Play it to try that first.
+   Studio opens in its own window or in Safari, with Milo's game in it. Press Play it to try that first.
 
 Keep the small Terminal window open while you use it. Close it to stop.
 

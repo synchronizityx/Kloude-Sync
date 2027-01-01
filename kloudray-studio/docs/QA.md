@@ -18,7 +18,8 @@ Run on GitHub's Apple-chip Macs (M1, virtual) with macOS 15.8, 26.7 and 27.0. Th
 
 | Test | Result on all three |
 |---|---|
-| First start by opening the start file, setting itself up, Milo's game in Documents, closing Terminal leaves nothing running | All good |
+| The warning macOS shows, pressing Done, and the Open Anyway button waiting in System Settings with the name of the file | As described in `START HERE.txt` |
+| First start by opening the start file, setting itself up in 20 to 25 seconds, Milo's game in Documents, closing Terminal leaves nothing running | All good |
 | Folder moved to another place with an accent in its name, started again without Chrome, opens in Safari | All good |
 | `tools/check_studio.py`, 56 checks | All good |
 | Everybody in the example drawn again on the Mac, against the pictures saved on Linux | Shape match 100%, colour difference 0.25 of 255 |
@@ -29,6 +30,7 @@ Run on GitHub's Apple-chip Macs (M1, virtual) with macOS 15.8, 26.7 and 27.0. Th
 ## Bugs this found, now fixed
 
 - On Macs without a working graphics chip, Safari showed no pictures in the app. It now notices and draws without the chip.
+- If Chrome had never been opened on a Mac, its "Are you sure?" question kept the whole app waiting. The app now starts first and opens its window on the side.
 - Closing the Terminal window could leave temporary pictures behind.
 
 - "Forest stage 2 and stage 3" made stage 1 again.
@@ -43,7 +45,7 @@ Run on GitHub's Apple-chip Macs (M1, virtual) with macOS 15.8, 26.7 and 27.0. Th
 ## Not tested
 
 - A live prompt with a real, paid Claude key. The connection, the wrong-key answer from the real address, and everything after the answer are tested.
-- A Mac somebody really owns. The three above are real Apple chips, but rented and virtual. Pressing Open Anyway needs a person, so the test did the same thing another way.
+- A Mac somebody really owns. The three above are real Apple chips, but rented and virtual. Pressing Open Anyway asks for the password of the Mac, so the test checked that the button is there and then allowed the file another way.
 - macOS 13 and 14. Every part it downloads supports them, but there was no such Mac to run it on.
 - Macs with an Intel chip. This version does not support them and says so.
 - Windows without any Python. That path asks before it installs one with winget, and has not been run.

@@ -37,7 +37,7 @@ T=$(date +%s); start
 wait_open 400; say $? "first start, from a double-click: set up and open in $(($(date +%s) - T)) seconds"
 sleep 9; shot 2-first-start
 [ -f "$HOME/Documents/Kloudray/milo-s-adventure/project.json" ]; say $? "Milo's game is in Documents/Kloudray"
-curl -fs -m 60 "${U/\/?//play?}" | grep -q '"name":"Milo"'; say $? "Play it answers"
+curl -fs -m 60 "$(echo "$U" | sed "s#/?key#/play?key#")" | grep -q '"name":"Milo"'; say $? "Play it answers"
 lim 20 osascript -e 'tell application "System Events" to get name of every process whose background only is false' 2>&1 | head -3 | sed 's/^/      open programs: /'
 killall Terminal; sleep 4
 ! pgrep -f "app/server.py" >/dev/null && ! pgrep -f "app/worker.py" >/dev/null; say $? "closing Terminal leaves nothing running"
