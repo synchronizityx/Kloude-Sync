@@ -146,6 +146,8 @@ const note = (text, kind) => { const l = $("#log"); l.append(el("li", { textCont
 const go = (path, body) => call(path, body).then(r => { poll(); return r; }).catch(e => note(e.message, "trouble"));
 
 /* ---- pictures */
+/* Some computers cannot draw with the graphics chip (remote or virtual Macs, a sleeping driver). Find out once, then draw the plain way. */
+const SOFT = (() => { try { const c = document.createElement("canvas"); c.width = c.height = 300; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 300, 300); return g.getImageData(9, 9, 1, 1).data[3] === 255 ? undefined : { willReadFrequently: true }; } catch { return { willReadFrequently: true }; } })();
 const pics = new Map(), pic = f => { if (!pics.has(f)) { const i = new Image(); i.src = f + "?key=" + encodeURIComponent(KEY); pics.set(f, i); } return pics.get(f); };
 const ready = i => i.complete && i.naturalWidth > 0, file = f => `/game/${S.project.id}/${f}`;
 const asset = id => S.project && S.project.assets.find(a => a.id === id), person = id => S.project && S.project.characters.find(c => c.id === id);
@@ -156,7 +158,7 @@ function frame(a, t) {  // the part of the sheet to show now
   const c = a.columns || 1;
   return [f % c * a.frame_size[0], Math.floor(f / c) * a.frame_size[1], ...a.frame_size];
 }
-function fit(c) { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (w && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; } return c.getContext("2d"); }
+function fit(c) { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (w && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; } return c.getContext("2d", SOFT); }
 function small(c, a, t) {
   const g = fit(c), i = pic(file(a.picture)); g.clearRect(0, 0, c.width, c.height);
   if (!ready(i)) return;

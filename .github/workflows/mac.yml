@@ -45,28 +45,22 @@ jobs:
           git push
   look:
     if: "contains(github.event.head_commit.message, '[look]')"
-    runs-on: macos-15
-    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { on: [macos-15, macos-26, xcode-27] } }
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 60
     defaults: { run: { working-directory: kloudray-studio, shell: bash } }
     steps:
       - uses: actions/checkout@v5
-      - name: Which package versions also run on macOS 13
-        run: |
-          . tools/mac-python.txt
-          curl -fsL -o /tmp/p.tar.gz "$URL" && tar -xzf /tmp/p.tar.gz -C /tmp
-          /tmp/python/bin/python3 -m pip install -q --target /tmp/none --platform macosx_13_0_arm64 --python-version 3.12 --only-binary=:all: --dry-run --report qa/thirteen.json -r requirements.txt > qa/thirteen.txt 2>&1 || true
-          python3 -c "import json; print('\n'.join(sorted(i['metadata']['name'].lower() + '==' + i['metadata']['version'] for i in json.load(open('qa/thirteen.json'))['install'])))" > qa/thirteen-pins.txt || true
-          rm -f qa/thirteen.json; cat qa/thirteen-pins.txt; [ -s qa/thirteen-pins.txt ] && cp qa/thirteen-pins.txt requirements-mac.txt
-      - name: Safari
+      - name: Safari and Chrome
         run: |
           sudo safaridriver --enable || true
-          rm -rf qa/safari; python3 tools/check_mac.py qa/safari > qa/safari.txt 2>&1 || true
-          cat qa/safari.txt
+          D=qa/${{ matrix.on }}; rm -rf $D; mkdir -p $D
+          for W in safari chrome; do python3 tools/check_mac.py $D/$W $W > $D/$W.txt 2>&1 || true; cat $D/$W.txt; done
       - name: Send the results back to the branch
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -f qa requirements-mac.txt
-          git commit -m "Safari results"
-          git push
+          git add -A -f qa
+          git commit -m "What ${{ matrix.on }} showed"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push && break; sleep $((RANDOM % 9 + 2)); done

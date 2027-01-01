@@ -1,7 +1,0 @@
-#=#=#                                                                          ##########                                                                14.9%############################################################              83.7%######################################################################## 100.0%
-Safari 27.2 on macOS 15.8.3
-ok    Safari opens the app with Milo's game in it
-      visible: ['visible', True, 57, 8, 13] frames in a second: 60 one drawing step by hand: fine errors: []
-      letters drawn in: Bahnschrift
-FAIL  Safari said: {"value":{"error":"javascript error","message":"A JavaScript exception occured: The object is in an invalid state.","stacktrace":""}}
-      while doing {"script": "const c = document.querySelectorAll('#shelf .card canvas')[arguments[0]], d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return true; return false", "args": [0]}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Looks at Kloudray Studio in Safari on a Mac and clicks through it, then plays Milo's slice to the end.
-python3 tools/check_mac.py folder-for-pictures      (turn Safari's remote control on first: sudo safaridriver --enable)
+"""Looks at Kloudray Studio in a real browser on a Mac and clicks through it, then plays Milo's slice to the end.
+python3 tools/check_mac.py folder-for-pictures [safari or chrome]
+Safari needs its remote control on first: sudo safaridriver --enable. Chrome needs chromedriver.
 Runs in a throwaway folder. It uses only what comes with Python."""
 
 import base64, json, os, re, shutil, signal, subprocess, sys, tempfile, time, urllib.error, urllib.request
@@ -11,6 +12,7 @@ os.makedirs(OUT, exist_ok=True)
 BOX = tempfile.mkdtemp(prefix="look-")
 ENV = {**os.environ, "KLOUDRAY_PROJECTS": BOX + "/Kloudray", "KLOUDRAY_HOME": BOX + "/mine"}
 ENV.pop("ANTHROPIC_API_KEY", None)
+WHO = (sys.argv[2:] or ["safari"])[0]
 bad = 0
 
 
@@ -20,19 +22,20 @@ def say(ok, what):
     print(("ok    " if ok else "FAIL  ") + what, flush=True)
 
 
-class Safari:
+class Browser:
     def __init__(s):
-        s.p = subprocess.Popen(["safaridriver", "-p", "4477"])
+        driver = "safaridriver" if WHO == "safari" else os.path.join(os.environ.get("CHROMEWEBDRIVER", ""), "chromedriver")
+        s.p = subprocess.Popen([driver, "-p" if WHO == "safari" else "--port=4477", *["4477"] * (WHO == "safari")], stdout=subprocess.DEVNULL)
         for _ in range(60):
             time.sleep(0.5)
             try:
-                a = s.call("", dict(capabilities=dict(alwaysMatch=dict(browserName="safari"))))
+                a = s.call("", dict(capabilities=dict(alwaysMatch=dict(browserName=WHO))))
                 break
             except (urllib.error.URLError, ConnectionError) as e:
                 if isinstance(e, urllib.error.HTTPError):
-                    raise SystemExit("FAIL  Safari: " + e.read().decode()[:300])
+                    raise SystemExit(f"FAIL  {WHO}: " + e.read().decode()[:300])
         s.id = a["sessionId"]
-        print("Safari", a["capabilities"].get("browserVersion"), "on macOS", a["capabilities"].get("platformVersion") or subprocess.run(["sw_vers", "-productVersion"], capture_output=True, text=True).stdout.strip(), flush=True)
+        print(WHO.capitalize(), a["capabilities"].get("browserVersion"), "on macOS", a["capabilities"].get("platformVersion") or subprocess.run(["sw_vers", "-productVersion"], capture_output=True, text=True).stdout.strip(), flush=True)
 
     def call(s, path, body=None, how=None):
         u = "http://127.0.0.1:4477/session" + (f"/{s.id}/{path}" if path else "")
@@ -43,7 +46,7 @@ class Safari:
         except urllib.error.HTTPError as e:
             if not path:
                 raise
-            raise SystemExit(f"FAIL  Safari said: {e.read().decode()[:600]}\n      while doing {json.dumps(body)[:300]}")
+            raise SystemExit(f"FAIL  {WHO} said: {e.read().decode()[:600]}\n      while doing {json.dumps(body)[:300]}")
 
     def go(s, url):
         s.call("url", dict(url=url))
@@ -80,14 +83,15 @@ class Safari:
 
 app = subprocess.Popen(["./start-studio.command", "--no-window"], cwd=HERE, env=ENV, stdout=subprocess.PIPE, text=True, start_new_session=True)
 url = next(m[0] for m in (re.search(r"http://127\S+", l) for l in app.stdout) if m)
-b = Safari()
+b = Browser()
 try:
     b.size(1400, 900)
     b.go(url)
-    say(b.until("typeof S !== 'undefined' && S && S.project && document.querySelectorAll('#shelf .card').length", 30), "Safari opens the app with Milo's game in it")
+    say(b.until("typeof S !== 'undefined' && S && S.project && document.querySelectorAll('#shelf .card').length", 30), f"{WHO.capitalize()} opens the app with Milo's game in it")
     b.js("window.oops = []; addEventListener('error', e => oops.push(e.message)); addEventListener('unhandledrejection', e => oops.push(String(e.reason)))")
     time.sleep(2)
     print("      visible:", b.js("return [document.visibilityState, document.hasFocus(), S.project.assets.length, near.size, pics.size]"), "frames in a second:", b.js("return new Promise(r => { let n = 0; const f = () => { n++; requestAnimationFrame(f) }; requestAnimationFrame(f); setTimeout(() => r(n), 1000) })"), "one drawing step by hand:", b.js("try { big(1); for (const c of near) small(c, c.art, 1); return 'fine' } catch (e) { return String(e) + e.stack }"), "errors:", b.js("return oops"))
+    print("      drawing with the graphics chip:", b.js("return !SOFT"), b.js("""const o = {}; for (const [n, w, h, k] of [['small', 96, 96], ['big', 1400, 900], ['small plain', 96, 96, {willReadFrequently: true}], ['big plain', 1400, 900, {willReadFrequently: true}]]) try { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', k); g.fillRect(0, 0, w, h); o[n] = g.getImageData(5, 5, 1, 1).data[3]; } catch (e) { o[n] = String(e); } const g = document.createElement('canvas').getContext('webgl'), x = g && g.getExtension('WEBGL_debug_renderer_info'); o.chip = g ? (x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'webgl') : 'no webgl'; return o"""))
     b.shot("1-app")
     subprocess.run(["screencapture", "-x", os.path.join(OUT, "0-screen.png")])
     print("      letters drawn in:", b.js("return getComputedStyle(document.body).fontFamily.split(',').map(f => f.trim().replaceAll('\"', '')).find(f => document.fonts.check('16px \"' + f + '\"'))"))
