@@ -1,0 +1,47 @@
+# Builds the Windows renderer and tries the look desk on a real Windows machine. Lives only on the windows-build branch.
+name: Windows build
+on:
+  push:
+    branches: [windows-build]
+permissions:
+  contents: write
+jobs:
+  windows:
+    if: "!contains(github.event.head_commit.message, '[built]')"
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults: { run: { working-directory: kloudray-v2.1 } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build both renderers
+        shell: bash
+        run: |
+          mkdir -p bin/windows
+          F="-O3 -ffast-math -std=c++17 -D_USE_MATH_DEFINES -DNOMINMAX -D_CRT_SECURE_NO_WARNINGS -fms-runtime-lib=static"
+          clang++ $F -msse4.2 src/render.cpp -o bin/windows/render2.exe
+          clang++ $F -mavx2 -mfma src/render.cpp -o bin/windows/render2-avx2.exe
+          ls -l bin/windows
+      - name: First start, the way a person does it
+        shell: cmd
+        run: python tools\check_gui.py start-gui.bat
+      - name: Second start
+        shell: cmd
+        run: python tools\check_gui.py start-gui.bat
+      - name: Every style, and the older renderer
+        shell: bash
+        run: |
+          .venv/Scripts/python tools/check.py 2>&1 | grep -v "^ok.*scene loads" | tail -70
+          rm bin/windows/render2-avx2.exe
+          .venv/Scripts/python render.py scenes/t00_test_shapes.py --style comic --quality draft --out build/old-pc.png
+          git checkout -- bin/windows 2>/dev/null || true
+      - name: Keep the two programs on this branch
+        shell: bash
+        run: |
+          clang++ -O3 -ffast-math -std=c++17 -D_USE_MATH_DEFINES -DNOMINMAX -D_CRT_SECURE_NO_WARNINGS -fms-runtime-lib=static -mavx2 -mfma src/render.cpp -o bin/windows/render2-avx2.exe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f bin/windows/*.exe
+          git commit -m "Windows renderer [built]"
+          git push

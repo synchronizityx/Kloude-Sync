@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Self-test. Checks that V1 and V2 are unchanged, that every plugin, preset and filter loads, and that small renders work.
 python3 tools/check.py [--fast]    (--fast skips the renders)"""
-import glob, hashlib, os, sys, tempfile
+import glob, hashlib, json, os, sys, tempfile
 import numpy as np, cv2
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,17 +15,23 @@ def say(ok, what):
     print(("ok    " if ok else "FAIL  ") + what)
 
 
+
+def digest(path):  # Git on Windows may have changed the line endings, which is not a change to the file
+    b = open(path, "rb").read()
+    return hashlib.sha256(b if b"\0" in b else b.replace(b"\r\n", b"\n")).hexdigest()
+
+
 v1 = os.path.join(HERE, "..", "kloudray")
 if os.path.isdir(v1):
     rows = [l.split(maxsplit=1) for l in open(os.path.join(HERE, "tools", "v1.sha256"))]
-    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v1, p.strip())) or hashlib.sha256(open(os.path.join(v1, p.strip()), "rb").read()).hexdigest() != h]
+    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v1, p.strip())) or digest(os.path.join(v1, p.strip())) != h]
     say(not diff, f"V1 unchanged ({len(rows)} files)" + (f": {diff}" if diff else ""))
 else:
     print("skip  V1 folder not here (this is a V2.1-only copy)")
 v2 = os.path.join(HERE, "..", "kloudray-v2")
 if os.path.isdir(v2):
     rows = [l.split(maxsplit=1) for l in open(os.path.join(HERE, "tools", "v2.sha256"))]
-    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v2, p.strip())) or hashlib.sha256(open(os.path.join(v2, p.strip()), "rb").read()).hexdigest() != h]
+    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v2, p.strip())) or digest(os.path.join(v2, p.strip())) != h]
     say(not diff, f"V2 unchanged ({len(rows)} files)" + (f": {diff}" if diff else ""))
 else:
     print("skip  V2 folder not here")
@@ -33,10 +39,13 @@ else:
 from kloudray2 import engine
 from kloudray2.plugin import Filter, Lever
 
-words = open(os.path.join(HERE, "docs", "COMMANDS.md")).read()
+words = open(os.path.join(HERE, "docs", "COMMANDS.md"), encoding="utf-8").read()
 for n, p in engine.styles().items():
     miss = [k for k in p.levers if f"`{k}" not in words] + [k for k in p.presets if f"--preset {k}`" not in words]
     say(not miss, f"{n}: every lever and preset is in docs/COMMANDS.md" + (f", missing {miss}" if miss else ""))
+
+known = json.load(open(os.path.join(HERE, "gui", "light_levers.json"))) if os.path.exists(os.path.join(HERE, "gui", "light_levers.json")) else {}
+say(set(engine.styles()) - {"none"} == set(known) and all(k in engine.styles()[n].levers for n in known for k in known[n]), "look desk knows which sliders light the scene again (gui/find_light_levers.py)")
 
 for kind, group in (("style", engine.styles()), ("filter", engine.filters())):
     for n, p in group.items():

@@ -954,7 +954,14 @@ int main(int ac, char** av) {
   V o(H.cam[0], H.cam[1], H.cam[2]), tg(H.tgt[0], H.tgt[1], H.tgt[2]),
       w = norm(tg - o), u = norm(cross(w, V(H.up[0], H.up[1], H.up[2]))), v = cross(u, w);
   float th = tanf(H.fov * .5f * M_PI / 180);
+  const char* pe = getenv("KLOUDRAY_PROGRESS");
+  const bool tell = pe && *pe;
+  atomic<int> rows{0};
   par(Ht, [&](int y) {
+    if (tell) {
+      int k = ++rows;
+      if (k * 50 / Ht != (k - 1) * 50 / Ht) fprintf(stderr, "progress %.2f\n", .95 * k / Ht), fflush(stderr);
+    }
     for (int x = 0; x < W; x++) {
       Rng r((uint64_t)(y * (uint64_t)W + x) * 7919 + H.seed);
       V s(0), s2(0), a(0), nn(0);

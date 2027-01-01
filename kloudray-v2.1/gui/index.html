@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kloudray look desk</title>
+<meta name="claude:search" content="Kloudray look desk: a control panel for an offline 3D renderer. Pick a scene, try it in twelve art styles, move sliders, compare two versions and save looks. Grey colour-grading desk with fader sliders.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23434547'/%3E%3Crect x='4' y='14' width='24' height='4' fill='%23ffb65c'/%3E%3Crect x='11' y='6' width='9' height='20' rx='2' fill='%23f4f4f2'/%3E%3C/svg%3E">
+<!--DEMO-->
+<style>
+/* Neutral grey, like a colour-grading room, so the page never tints how you see the picture.
+   White fader = quick change. Tungsten fader = the scene has to be lit again. */
+:root { color-scheme: dark; --room: #5b5d5f; --desk: #434547; --slot: #2a2b2d; --ink: #f4f4f2; --soft: #cfd1d2; --line: #6f7274; --lamp: #ffb65c; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--room); color: var(--ink); font: 16px/1.4 Bahnschrift, "DIN Alternate", "Roboto Condensed", "Barlow", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, p { margin: 0; font-weight: inherit; font-size: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 3px; background: var(--desk); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+button.main { background: var(--ink); color: #1d1e1f; border-color: var(--ink); font-weight: 600; }
+button[aria-pressed=true], button[aria-current=true] { background: var(--ink); color: #1d1e1f; border-color: var(--ink); }
+:focus-visible { outline: 3px solid #9fd0ff; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.soft { color: var(--soft); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<style>
+header { display: flex; align-items: center; gap: 12px; padding: 10px 20px; flex-wrap: wrap; }
+header h1 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; margin-right: 8px; }
+#scene { display: flex; align-items: center; gap: 12px; text-align: left; padding: 4px 16px 4px 4px; flex: 0 1 auto; }
+#scene img { width: 64px; height: 36px; object-fit: cover; border-radius: 2px; background: var(--slot); }
+header .right { margin-left: auto; display: flex; gap: 8px; }
+#note { background: var(--ink); color: #1d1e1f; padding: 10px 20px; font-size: 15px; }
+</style>
+<p id="note" hidden></p>
+<header>
+  <h1>Kloudray</h1>
+  <button id="scene" aria-haspopup="dialog"><img alt=""><span></span></button>
+  <div class="right"><button id="copy">Copy for chat</button><button id="phone" hidden>Open on phone</button></div>
+</header>
+
+<style>
+main { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 0 20px; padding: 0 0 0 20px; align-items: start; }
+#stage { position: sticky; top: 0; z-index: 2; background: var(--room); padding-bottom: 4px; }
+#frame { position: relative; aspect-ratio: 16/9; background: var(--slot); overflow: hidden; max-height: calc(100vh - 330px); min-height: 200px; width: 100%; }
+#frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#b { clip-path: inset(0 0 0 var(--cut, 50%)); background: var(--slot); }
+#cut { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+#cut::after { content: ""; position: absolute; top: 50%; left: -11px; width: 24px; height: 44px; margin-top: -22px; background: var(--ink); border-radius: 3px; box-shadow: inset 0 0 0 9px var(--ink), inset 0 0 0 11px #1d1e1f; }
+#wipe { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+#wipe:focus-visible ~ #cut { outline: 3px solid #9fd0ff; }
+.tag { position: absolute; bottom: 10px; background: #1d1e1fd9; padding: 3px 9px; border-radius: 2px; font-size: 14px; pointer-events: none; max-width: calc(50% - 30px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#taga { left: 10px; } #tagb { right: 10px; }
+#empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 20px; }
+#bar { height: 5px; background: var(--slot); } #bar i { display: block; height: 100%; width: 0; background: var(--lamp); transition: width .3s; }
+#row { display: flex; gap: 8px; align-items: center; padding: 8px 0; flex-wrap: wrap; }
+#say { flex: 1 1 200px; } #big { color: inherit; padding: 10px 6px; }
+</style>
+<main>
+<div id="left">
+  <section id="stage" aria-label="Picture">
+    <div id="frame">
+      <img id="a" alt="" hidden><img id="b" alt="" hidden>
+      <div id="empty"><p>No picture yet. Press <b>Draft</b> to light this scene.</p></div>
+      <input id="wipe" type="range" min="0" max="100" value="50" step=".1" aria-label="Slide between the two pictures" hidden><div id="cut" hidden></div>
+      <span class="tag" id="taga" hidden></span><span class="tag" id="tagb" hidden></span>
+    </div>
+    <div id="bar"><i></i></div>
+    <div id="row">
+      <p id="say" role="status"></p>
+      <a id="big" target="_blank" hidden>Full size</a>
+      <button id="hold">Compare</button>
+      <button id="stop" hidden>Stop</button>
+      <button id="draft">Draft</button>
+      <button id="final" class="main">Final picture</button>
+    </div>
+  </section>
+
+  <style>
+  .strip { display: flex; gap: 8px; overflow-x: auto; padding: 3px 3px 12px; margin: 0 -3px; scrollbar-color: var(--line) transparent; }
+  .head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 8px; flex-wrap: wrap; } .head h2 { font-size: 19px; font-weight: 600; }
+  .head button { min-height: 32px; padding: 0 10px; font-size: 14px; margin-left: auto; }
+  .tile { flex: none; width: 138px; padding: 0; display: flex; flex-direction: column; text-align: left; overflow: hidden; }
+  .tile img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--slot); }
+  .tile span { display: block; padding: 5px 8px 6px; font-size: 14px; line-height: 1.2; min-height: 45px; }
+  .tile.working img { animation: lamp 1s infinite alternate; } @keyframes lamp { to { opacity: .35; } }
+  #takes .tile { width: 112px; }
+  </style>
+  <section>
+    <div class="head"><h2>Styles</h2><span class="soft" id="about"></span><button id="all">Try every style</button></div>
+    <div class="strip" id="styles"></div>
+  </section>
+  <section id="taken" hidden>
+    <div class="head"><h2>Takes</h2><span class="soft">Tap one to go back to it, settings included.</span></div>
+    <div class="strip" id="takes"></div>
+  </section>
+</div>
+
+<style>
+#desk { background: var(--desk); min-height: calc(100vh - 66px); padding: 16px 20px 40px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips button { min-height: 38px; padding: 0 12px; } .chips button:not([aria-pressed=true]) { background: var(--slot); }
+#desk h2 { font-size: 19px; font-weight: 600; margin: 22px 0 2px; } #desk h2:first-child { margin-top: 0; }
+#desk .soft { margin-bottom: 10px; }
+.lever { padding: 9px 0 5px; display: grid; grid-template-columns: 1fr auto; column-gap: 10px; }
+.lever label { font-weight: 600; } .lever output { font-variant-numeric: tabular-nums; }
+.lever output button { min-height: 24px; padding: 0 7px; font-size: 13px; margin-left: 8px; }
+.lever .soft { grid-column: 1/-1; margin: 0; line-height: 1.3; }
+.lever input[type=range] { grid-column: 1/-1; appearance: none; -webkit-appearance: none; width: 100%; height: 38px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.lever input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--cap) var(--at), var(--slot) var(--at)); }
+.lever input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--cap) var(--at), var(--slot) var(--at)); }
+.lever input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 30px; margin-top: -12px; border-radius: 3px; background: linear-gradient(90deg, var(--cap) 8px, #1d1e1f 8px 10px, var(--cap) 10px); border: 1px solid #1d1e1f; }
+.lever input::-moz-range-thumb { width: 18px; height: 30px; border-radius: 3px; background: linear-gradient(90deg, var(--cap) 8px, #1d1e1f 8px 10px, var(--cap) 10px); border: 1px solid #1d1e1f; }
+.lever { --cap: var(--ink); } .light .lever { --cap: var(--lamp); }
+.lever .chips { grid-column: 1/-1; padding: 7px 0 6px; }
+.light .lever .chips button[aria-pressed=true] { background: var(--lamp); border-color: var(--lamp); }
+#auto { display: flex; gap: 10px; align-items: center; margin-top: 16px; min-height: 44px; cursor: pointer; } #auto input { width: 22px; height: 22px; accent-color: var(--ink); margin: 0; }
+#looks { margin-bottom: 8px; } #looks span { display: inline-flex; } #looks span button:first-child { border-radius: 3px 0 0 3px; } #looks span button:last-child { border-radius: 0 3px 3px 0; border-left: 0; padding: 0 11px; }
+#saver { display: flex; gap: 6px; } #saver input { flex: 1; height: 44px; background: var(--slot); border: 1px solid var(--line); border-radius: 3px; padding: 0 12px; }
+</style>
+<aside id="desk" aria-label="Look controls">
+  <h2>Starting point</h2>
+  <p class="soft" id="from"></p>
+  <div class="chips" id="presets"></div>
+  <label id="auto"><input type="checkbox" checked> Redraw a draft when I let go of a slider</label>
+  <section id="quickbox"><h2>Finish</h2><p class="soft">Quick to change. The saved light is reused.</p><div id="quick"></div></section>
+  <section class="light" id="lightbox"><h2>Light and surfaces</h2><p class="soft">These light the scene again, so they take longer.</p><div id="light"></div></section>
+  <h2>Saved looks</h2>
+  <p class="soft">Keep this style and its sliders, then use them on any scene.</p>
+  <div class="chips" id="looks"></div>
+  <form id="saver"><input id="lookname" maxlength="40" placeholder="Name this look" aria-label="Name this look" autocomplete="off"><button>Save look</button></form>
+</aside>
+</main>
+
+<style>
+dialog { border: 0; padding: 0; background: var(--desk); color: var(--ink); width: min(1120px, 100vw - 24px); max-height: calc(100vh - 24px); border-radius: 4px; }
+dialog::backdrop { background: #1d1e1fb8; }
+dialog .top { position: sticky; top: 0; background: var(--desk); display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; z-index: 1; } dialog h2 { font-size: 24px; font-weight: 600; }
+#scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; padding: 4px 16px 20px; }
+#scenes button { padding: 0; text-align: left; overflow: hidden; background: var(--slot); display: flex; flex-direction: column; } #scenes img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--room); }
+#scenes b { display: block; padding: 9px 12px 2px; font-size: 18px; } #scenes span { padding: 0 12px 12px; font-size: 14px; color: var(--soft); line-height: 1.35; }
+#scenes button[aria-current=true] { background: var(--ink); } #scenes button[aria-current=true] span { color: #3c3e40; }
+#phonebox .in { padding: 4px 16px 20px; display: grid; gap: 12px; justify-items: start; } #phonebox { width: min(420px, 100vw - 24px); } #qr { width: 240px; height: 240px; image-rendering: pixelated; background: #fff; } #url { overflow-wrap: anywhere; user-select: all; }
+@media (max-width: 860px) {
+  header { padding: 8px 12px; gap: 8px; } header h1 { display: none; } #scene { flex: 1 1 0; white-space: nowrap; } #scene span { overflow: hidden; text-overflow: ellipsis; } #note { padding: 8px 12px; font-size: 14px; }
+  main { display: block; padding: 0; } #left { display: contents; } #left > section:not(#stage) { padding: 0 12px; }
+  #stage { padding: 0; box-shadow: 0 1px 0 var(--line); } #frame { max-height: none; min-height: 0; } #row { padding: 8px 12px; } #say { flex: 1 1 100%; font-size: 14px; } #row button { flex: 1; padding: 0 8px; white-space: nowrap; }
+  .tile { width: 116px; } .head .soft { order: 3; flex-basis: 100%; } .head button { min-height: 36px; } #desk { padding: 16px 12px 40px; margin-top: 8px; } #scenes { grid-template-columns: minmax(0, 1fr); padding: 4px 12px 16px; }
+}
+</style>
+<dialog id="picker" aria-label="Choose a scene"><div class="top"><h2>Choose a scene</h2><button data-close>Close</button></div><div id="scenes"></div></dialog>
+<dialog id="phonebox" aria-label="Open on phone"><div class="top"><h2>Open on phone</h2><button data-close>Close</button></div><div class="in"><p>On the same Wi-Fi, point the phone's camera at this code. Only share it with people you trust: it can start renders on this computer.</p><img id="qr" alt="QR code for the phone address"><p id="url"></p></div></dialog>
+
+<script>
+{
+const $ = q => document.querySelector(q);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const nice = k => { const t = k.replace(/_/g, " "); if (t === "color") return "Colour"; return t[0].toUpperCase() + t.slice(1); };
+const key = new URLSearchParams(location.search).get("key") || "";
+
+/* The program itself. demo.js replaces this with canned pictures for the online preview. */
+const api = window.KLOUDRAY_DEMO || {
+  async ask(path, body) {
+    const r = await fetch("/api/" + path, { method: body ? "POST" : "GET", headers: { "X-Key": key, "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
+    const d = await r.json();
+    if (!r.ok) throw Error(d.error || "Kloudray did not answer");
+    return d;
+  },
+  img: p => "/" + p + "?key=" + key,
+};
+
+let D, scene, style, preset, levers = {}, seed = 1, held = null, now = null, busy = false, queue = [], timer, shown = {};
+
+const own = () => D.scenes.find(s => s.id === scene).look || {};
+const look = () => ({ style, preset, levers: { ...levers } });
+const base = () => { const s = D.styles[style], v = {}; for (const k in s.levers) v[k] = s.levers[k].default; return Object.assign(v, s.presets[preset] || {}); };
+const value = k => k in levers ? levers[k] : base()[k];
+const title = t => D.styles[t.look.style].title;
+const say = t => { $("#say").textContent = t; };
+
+function choose(st, pr, lv) {
+  style = st; preset = pr || D.styles[st].default || ""; levers = {};
+  const b = base();
+  for (const k in lv || {}) if (k in D.styles[st].levers && lv[k] !== b[k]) levers[k] = lv[k];
+}
+function pickStyle(st) {  // a scene remembers the look it was made for
+  const o = own();
+  o.style === st ? choose(st, o.preset, o.levers) : choose(st);
+  const t = shown[scene + st];
+  if (t) { show(t); choose(st, t.look.preset, t.look.levers); } draw();
+  if (!t) render("draft");
+}
+function pickScene(id) {
+  scene = id; const o = own(); choose(o.style || "pixel", o.preset, o.levers); held = null;
+  const t = D.takes.find(t => t.scene === id);
+  if (t) { show(t); choose(t.look.style, t.look.preset, t.look.levers); } else { now = null; paint(); say("Press Draft to light this scene."); }
+  draw();
+}
+
+/* ---- picture ---- */
+function paint() {
+  const two = held && now && held !== now;
+  $("#empty").hidden = !!now; $("#a").hidden = !now; $("#b").hidden = $("#cut").hidden = $("#wipe").hidden = !two;
+  if (now) { const a = two ? held : now; $("#a").src = api.img(a.view); $("#a").alt = title(a) + " version of the scene"; $("#a").style.filter = a.css || ""; }
+  if (two) { $("#b").src = api.img(now.view); $("#b").alt = title(now) + " version of the scene"; $("#b").style.filter = now.css || ""; }
+  $("#taga").hidden = $("#tagb").hidden = !two; if (two) { $("#taga").textContent = title(held); $("#tagb").textContent = title(now); }
+  $("#hold").textContent = held ? "End compare" : "Compare"; $("#hold").disabled = !now; $("#big").hidden = !now?.full; if (now?.full) $("#big").href = api.img(now.full);
+}
+function show(t) { now = t; shown[t.scene + t.look.style] = t; paint(); }
+$("#wipe").oninput = e => $("#frame").style.setProperty("--cut", e.target.value + "%");
+$("#hold").onclick = () => { held = held ? null : now; if (held) say("This one is held. Pick another style or move a slider to see them side by side."); paint(); };
+
+/* ---- rendering ---- */
+function working(on, pct = 0) { busy = on; $("#stop").hidden = !on; $("#draft").hidden = on; $("#final").disabled = on; $("#bar i").style.width = on ? Math.max(3, pct) + "%" : 0; }
+async function render(quality, job) {
+  job ||= { scene, look: look(), seed };
+  if (busy) { await api.ask("stop", {}).catch(() => {}); queue = []; while (busy) await new Promise(r => setTimeout(r, 60)); }
+  working(true); say("Setting up the scene");
+  const mark = document.querySelector(`[data-style="${job.look.style}"]`); mark?.classList.add("working");
+  try {
+    await api.ask("render", { ...job, quality });
+    for (;;) {
+      const j = await api.ask("job");
+      working(true, j.pct); if (j.state === "working") { say(j.say); await new Promise(r => setTimeout(r, 350)); continue; }
+      if (j.state === "stopped") { say("Stopped."); break; }
+      if (j.state === "failed") { say(j.say); queue = []; break; }
+      D.takes = [j.take, ...D.takes.filter(t => t.id !== j.take.id)].slice(0, 40);
+      shown[j.take.scene + j.take.look.style] = j.take;
+      if (j.take.scene === scene) show(j.take);
+      say(j.say); drawStyles(); drawTakes(); break;
+    }
+  } catch (e) { say(e.message === "Failed to fetch" ? "Kloudray is not running. Start it again with start-gui, then reload this page." : e.message); queue = []; }
+  mark?.classList.remove("working"); working(false);
+  const q = queue.shift(); if (q) render("draft", q);
+}
+$("#draft").onclick = () => render("draft"); $("#final").onclick = () => render("good");
+$("#stop").onclick = () => { queue = []; api.ask("stop", {}); };
+$("#all").onclick = () => { queue = Object.keys(D.styles).filter(s => !shown[scene + s]).map(s => ({ scene, seed, look: own().style === s ? { ...own() } : { style: s, preset: D.styles[s].default, levers: {} } })); const q = queue.shift(); q ? render("draft", q) : say("Every style already has a draft of this scene."); };
+function nudge() { drawDesk(); clearTimeout(timer); if ($("#auto input").checked) timer = setTimeout(() => render("draft"), 250); }
+
+/* ---- lists ---- */
+function tile(pic, name, on, click, css) { const i = el("img", { src: api.img(pic), alt: "", loading: "lazy" }); i.style.filter = css || ""; const b = el("button", { className: "tile", onclick: click, title: name }, i, el("span", { textContent: name })); b.setAttribute("aria-pressed", on); return b; }
+function drawStyles() {
+  const x = $("#styles").scrollLeft;
+  $("#styles").replaceChildren(...Object.entries(D.styles).map(([n, s]) => { const t = shown[scene + n], b = tile(t ? t.view : s.picture, s.title, n === style, () => pickStyle(n)); b.dataset.style = n; return b; }));
+  $("#styles").scrollLeft = x; $("#about").textContent = D.styles[style].about;
+}
+function drawTakes() {
+  const l = D.takes.filter(t => t.scene === scene); $("#taken").hidden = l.length < 2;
+  $("#takes").replaceChildren(...l.map(t => tile(t.view, title(t) + (t.quality === "draft" ? "" : ", final"), t === now, () => { choose(t.look.style, t.look.preset, t.look.levers); seed = t.seed; show(t); draw(); say(t.say); }, t.css)));
+}
+function leverRow(k, l) {
+  const v = value(k), id = "l-" + k, out = el("output"), row = el("div", { className: "lever" }, el("label", { textContent: nice(k), htmlFor: id }), out);
+  const set = n => { n === base()[k] ? delete levers[k] : levers[k] = n; };
+  const text = n => { out.replaceChildren(l.type === "number" ? String(+(+n).toFixed(3)) : ""); if (k in levers) out.append(el("button", { textContent: "Reset", ariaLabel: "Reset " + nice(k), onclick: () => { delete levers[k]; nudge(); } })); };
+  if (l.type === "number") {
+    const r = el("input", { type: "range", id, min: l.lo, max: l.hi, step: l.step }); r.value = v;
+    const at = () => row.style.setProperty("--at", (r.value - l.lo) / (l.hi - l.lo) * 100 + "%"); at();
+    r.oninput = () => { set(+r.value); at(); text(+r.value); }; r.onchange = nudge; row.append(r);
+  } else {
+    const opts = l.type === "switch" ? [[true, "On"], [false, "Off"]] : l.choices.map(c => [c, nice(c)]);
+    row.append(el("div", { className: "chips", role: "group", id }, ...opts.map(([o, n]) => { const b = el("button", { textContent: n, onclick: () => { set(o); nudge(); } }); b.setAttribute("aria-pressed", o === v); return b; })));
+  }
+  text(v); row.append(el("p", { className: "soft", textContent: l.help })); return row;
+}
+function drawDesk() {
+  const s = D.styles[style], keys = Object.keys(s.levers), first = ["bright", "contrast", "color", "glow"];
+  const order = a => a.sort((x, y) => (first.indexOf(x) + 9) % 9 - (first.indexOf(y) + 9) % 9);
+  const n = Object.keys(levers).length;
+  $("#from").textContent = s.title + (n ? `, with ${n} slider${n > 1 ? "s" : ""} changed` : "");
+  $("#presets").replaceChildren(...Object.keys(s.presets).map(p => { const b = el("button", { textContent: nice(p), onclick: () => { choose(style, p); nudge(); } }); b.setAttribute("aria-pressed", p === preset); return b; }));
+  const focus = document.activeElement?.id;
+  $("#quick").replaceChildren(...order(keys.filter(k => !s.levers[k].light)).map(k => leverRow(k, s.levers[k])));
+  $("#quickbox").hidden = !$("#quick").children.length;
+  const light = keys.filter(k => s.levers[k].light); $("#lightbox").hidden = !light.length;
+  $("#light").replaceChildren(...light.map(k => leverRow(k, s.levers[k])));
+  if (focus?.startsWith("l-")) document.getElementById(focus)?.focus({ preventScroll: true });
+  $("#looks").replaceChildren(...D.looks.map(k => el("span", {}, el("button", { textContent: k.name, onclick: () => { choose(k.look.style, k.look.preset, k.look.levers); draw(); render("draft"); } }), el("button", { textContent: "×", ariaLabel: "Delete " + k.name, onclick: async () => { D.looks = (await api.ask("looks/delete", { name: k.name })).looks; drawDesk(); } }))));
+}
+function reveal() { const b = document.querySelector(`[data-style="${style}"]`), s = $("#styles"); if (b && (b.offsetLeft < s.scrollLeft + s.offsetLeft || b.offsetLeft + b.offsetWidth > s.scrollLeft + s.offsetLeft + s.clientWidth)) s.scrollTo({ left: b.offsetLeft - s.offsetLeft - (s.clientWidth - b.offsetWidth) / 2 }); }
+function draw() { const s = D.scenes.find(s => s.id === scene); $("#scene img").src = api.img(s.picture); $("#scene span").textContent = s.title; drawStyles(); drawTakes(); drawDesk(); paint(); reveal(); }
+$("#saver").onsubmit = async e => { e.preventDefault(); const name = $("#lookname").value.trim(); if (!name) return $("#lookname").focus(); try { D.looks = (await api.ask("looks/save", { name, look: look() })).looks; $("#lookname").value = ""; drawDesk(); say(`Saved "${name}".`); } catch (x) { say(x.message); } };
+
+/* ---- top bar ---- */
+$("#scene").onclick = () => { $("#scenes").replaceChildren(...D.scenes.map(s => { const b = el("button", { onclick: () => { $("#picker").close(); pickScene(s.id); } }, el("img", { src: api.img(s.picture), alt: "", loading: "lazy" }), el("b", { textContent: s.title }), el("span", { textContent: s.about })); b.setAttribute("aria-current", s.id === scene); return b; })); $("#picker").showModal(); };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d => d.onclick = e => e.target === d && d.close());
+$("#copy").onclick = async () => {
+  const t = `Kloudray V2.1, ${D.styles[style].title}${preset ? ", preset " + preset : ""}${Object.entries(levers).map(([k, v]) => `, ${k} ${v}`).join("")}, on the scene "${D.scenes.find(s => s.id === scene).title}".`;
+  try { await navigator.clipboard.writeText(t); say("Copied. Paste it to Claude and say what you want different."); } catch { say(t); }
+};
+$("#phone").onclick = async () => { try { const p = await api.ask("phone", {}); $("#qr").src = p.qr; $("#url").textContent = p.url; $("#phonebox").showModal(); } catch (e) { say(e.message); } };
+
+(async () => {
+  try { D = await api.ask("state"); } catch (e) { return say(e.message); }
+  for (const t of [...D.takes].reverse()) shown[t.scene + t.look.style] = t;
+  $("#phone").hidden = !D.phone; if (D.note) { $("#note").textContent = D.note; $("#note").hidden = false; }
+  pickScene(D.takes[0]?.scene || D.start || D.scenes[0].id);
+  if (now) say(now.say);
+})();
+}
+</script>
+</body>
+</html>

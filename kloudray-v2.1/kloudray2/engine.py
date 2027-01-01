@@ -10,6 +10,30 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.abspath(os.environ.get("KLOUDRAY2_WORK", os.path.join(ROOT, "build")))
 OUT = (2560, 1440)
 NOTES = ("focus_on", "mood")  # scene hints that only the styles read
+report = None  # the look desk sets this to a function(stage, part) to follow along
+running = None  # the renderer process while it works, so the look desk can stop it
+
+
+def step(stage, part=0.0):
+    if report:
+        report(stage, part)
+
+
+def renderer():
+    """The one built on this computer if there is one, otherwise the ready-made Windows version."""
+    nt = os.name == "nt"
+    exe = os.path.join(ROOT, "build", "render2" + (".exe" if nt else ""))
+    if os.path.exists(exe):
+        return exe
+    if nt:
+        try:
+            from numpy._core._multiarray_umath import __cpu_features__ as cpu
+        except ImportError:
+            cpu = {}
+        for name in ("render2-avx2.exe",) * bool(cpu.get("AVX2") and cpu.get("FMA3")) + ("render2.exe",):
+            if os.path.exists(os.path.join(ROOT, "bin", "windows", name)):
+                return os.path.join(ROOT, "bin", "windows", name)
+    raise SystemExit("The renderer is not built yet. Run build.sh in the kloudray-v2.1 folder first.")
 
 
 class Plain(Plugin):
@@ -40,20 +64,30 @@ def load_scene(path):
 
 def render(scene, shot, name, w, h, spp, textures=(), seed=1):
     """Path-trace, or reuse the saved light if nothing that matters has changed."""
-    exe = os.path.join(ROOT, "build", "render2" + (".exe" if os.name == "nt" else ""))
-    if not os.path.exists(exe):
-        raise SystemExit("render2 not found - run kloudray-v2.1/build.sh first")
+    global running
+    exe = renderer()
     os.makedirs(os.path.join(WORK, "cache"), exist_ok=True)
     scn = os.path.join(WORK, "cache", name + ".scn")
     scene.write(scn, w, h, spp, seed=seed, textures=textures, **{k: q for k, q in shot.items() if k not in NOTES})
     raw = os.path.join(WORK, "cache", f"{name}-{hashlib.sha1(open(scn, 'rb').read() + open(exe, 'rb').read()).hexdigest()[:12]}.raw")
     if not os.path.exists(raw):
         t = time.time()
-        subprocess.run([exe, scn, raw + ".part"], check=True)
+        step("light")
+        running = subprocess.Popen([exe, scn, raw + ".part"], stderr=subprocess.PIPE, text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), env={**os.environ, "KLOUDRAY_PROGRESS": "1" if report else ""})
+        for line in running.stderr:
+            if line.startswith("progress "):
+                step("light", float(line.split()[1]))
+            else:
+                sys.stderr.write(line)
+        code, running = running.wait(), None
+        if code:
+            raise SystemExit(f"The renderer stopped with code {code}.")
         os.replace(raw + ".part", raw)
         print(f"  light: {time.time() - t:.0f}s")
     else:
         print("  light: reused")
+        os.utime(raw)
+        step("reused")
     os.remove(scn)
     return Frame(open(raw, "rb").read(), scene, shot, seed)
 
@@ -85,6 +119,7 @@ def make(path, look, quality="good", out=None, seed=1, spp=None):
             raise SystemExit(f"no filter '{q['name']}'. There is: {', '.join(F) or 'none yet'}")
         chain.append((F[q["name"]], F[q["name"]].values(q.get("preset"), q.get("levers", {}))))
     t0 = time.time()
+    step("scene")
     m = load_scene(path)
     name = os.path.splitext(os.path.basename(path))[0]
     s = Scene()
@@ -95,6 +130,7 @@ def make(path, look, quality="good", out=None, seed=1, spp=None):
     spp = spp or n
     print(f"{name}: {st.title}, {quality}, {w}x{h}, {spp} samples")
     f = render(s, shot, name, w, h, spp, tex, seed)
+    step("style")
     img = np.clip(fit(np.clip(st.develop(f, v), 0, 1).astype(np.float32), getattr(st, "pixels", False)), 0, 1)
     for flt, fv in chain:
         img = np.clip(flt.apply(img, f, fv), 0, 1).astype(np.float32)

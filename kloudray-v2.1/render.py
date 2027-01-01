@@ -71,7 +71,7 @@ def main():
         a.error("give a scene file, or use --list")
     look = {}
     if o.look:
-        look = json.load(open(o.look))
+        look = json.load(open(o.look, encoding="utf-8"))
     elif not o.style:
         look = dict(getattr(engine.load_scene(o.scene), "LOOK", {}))
     if o.style:
@@ -83,7 +83,7 @@ def main():
     if o.filter:
         look["filters"] = [one_filter(q) for q in o.filter]
     if o.save_look:
-        json.dump(look, open(o.save_look, "w"), indent=1)
+        json.dump(look, open(o.save_look, "w", encoding="utf-8"), indent=1)
         print("saved look:", o.save_look)
     engine.make(o.scene, look, o.quality, o.out, o.seed, o.spp)
 
