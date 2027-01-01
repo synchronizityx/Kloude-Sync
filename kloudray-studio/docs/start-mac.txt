@@ -4,8 +4,9 @@ For Macs with an Apple chip (M1 or newer) and macOS 13 or newer.
 1. Put this folder where you want to keep it, for example in your home folder.
 
 2. Double-click  start-studio.command
-   The first time, macOS says it could not check the file. That is because it does not
-   come from a registered Apple developer. Press Done.
+   The first time, macOS says: "start-studio.command" Not Opened. That is because it
+   does not come from a registered Apple developer.
+   Press DONE. Do not press the blue Move to Trash button.
 
 3. Open System Settings, then Privacy & Security. Scroll down to Security.
    Next to "start-studio.command" press Open Anyway, and confirm with your password.

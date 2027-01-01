@@ -10,7 +10,7 @@ It opens with a finished example, **Milo's Adventure**: a small playable game ma
 
 **Mac with an Apple chip (M1 or newer), macOS 13 or newer:** double-click `start-studio.command`.
 
-- The first time, macOS says it could not check the file, because it does not come from a registered Apple developer. Press Done. Open System Settings, Privacy & Security, scroll down and press **Open Anyway**. macOS asks for your Mac password to confirm. This is once only. Do it only if you got the file from somebody you trust.
+- The first time, macOS says "start-studio.command" Not Opened, because it does not come from a registered Apple developer. Press **Done**, not the blue Move to Trash. Open System Settings, Privacy & Security, scroll down and press **Open Anyway**. macOS asks for your Mac password to confirm. This is once only. Do it only if you got the file from somebody you trust.
 - If it asks whether Terminal may use your Documents (or Downloads) folder, press Allow. That is where your games are saved.
 - The first start downloads about 150 MB into this folder, including its own Python. It installs nothing on your Mac. To remove it all, delete this folder.
 

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Treats the Mac ZIP the way somebody does who just downloaded it: unpack, double-click, close, move, start again.
 # bash tools/check_mac_download.sh the.zip folder-for-pictures       Only for a throwaway Mac: it uses the real home folder.
+[ -n "$CI" ] || { echo "This test deletes Documents/Kloudray. It only runs on a throwaway Mac."; exit 1; }
 ZIP="$1"; OUT="$(mkdir -p "$2" && cd "$2" && pwd)"; BAD=0
 say() { if [ "$1" = 0 ]; then echo "ok    $2"; else echo "FAIL  $2"; BAD=$((BAD + 1)); fi; }
 lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }   # lim 10 command: stops it after 10 seconds
@@ -22,10 +23,12 @@ xattr -p com.apple.quarantine start-studio.command >/dev/null 2>&1 && xattr -p c
 
 start; sleep 14; shot 1-before-open-anyway
 if [ -n "$(open_url)" ]; then echo "      (this Mac does not stop unknown files, so it just opened)"; else echo "      macOS stopped it, as it will for everybody the first time"; fi
-killall CoreServicesUIAgent 2>/dev/null; pkill -f "open start-studio.command"; sleep 2
+# where somebody goes next: does System Settings offer Open Anyway for this file?
+lim 30 open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" & sleep 12; shot 1-settings
+killall Terminal CoreServicesUIAgent "System Settings" 2>/dev/null; pkill -f "open start-studio.command"; sleep 3   # as if Done was pressed
 
 xattr -d com.apple.quarantine start-studio.command 2>/dev/null   # what pressing Open Anyway does, for this one file
-T=$(date +%s); [ -n "$(open_url)" ] || start
+T=$(date +%s); start
 wait_open 400; say $? "first start, from a double-click: set up and open in $(($(date +%s) - T)) seconds"
 sleep 9; shot 2-first-start
 [ -f "$HOME/Documents/Kloudray/milo-s-adventure/project.json" ]; say $? "Milo's game is in Documents/Kloudray"

@@ -87,3 +87,20 @@ jobs:
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A -f qa; git commit -qm "What ${{ matrix.on }} showed"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 2)); done
+  windows:
+    if: "contains(github.event.head_commit.message, '[look]')"
+    runs-on: windows-latest
+    timeout-minutes: 75
+    defaults: { run: { working-directory: kloudray-studio, shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: First start and the whole deep test, the way a person does it
+        run: |
+          ok=0; python tools/check_studio.py start-studio.bat > one.txt 2>&1 || ok=1
+          cat one.txt
+          echo "::notice::$(grep -E '^(ok|FAIL|ALL|[0-9]+ PROB|.*Error)' one.txt | head -35 | tr -d '\r' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          echo "::notice::$(grep -E '^(ok|FAIL|ALL|[0-9]+ PROB|.*Error)' one.txt | tail -n +36 | tr -d '\r' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          [ $ok = 0 ] || echo "::warning::$(tail -25 one.txt | tr -d '\r' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          exit $ok
