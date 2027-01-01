@@ -1,7 +1,7 @@
 Type what you want in your game, like "a girl named Pip in a mustard coat who can run", and Kloudray Studio draws it, animates it and saves it on your computer. Milo's Adventure, a small playable game made with it, is inside.
 
 ## Download
-- **Windows 10 or 11:** [Kloudray-Studio-Windows.zip](https://github.com/synchronizityx/Kloude-Sync/releases/download/studio-v1/Kloudray-Studio-Windows.zip). Everything is inside, nothing else to install.
+- **Windows 10 or 11:** [Kloudray-Studio-for-Windows.zip](https://github.com/synchronizityx/Kloude-Sync/releases/download/studio-v1/Kloudray-Studio-for-Windows.zip). Everything is inside, nothing else to install.
 - **Mac with an Apple chip (M1 or newer), macOS 13 or newer:** [kloudray-studio-mac.zip](https://github.com/synchronizityx/Kloude-Sync/releases/download/studio-v1/kloudray-studio-mac.zip). The first start downloads about 150 MB, once.
 
 The "Source code" files below are added by GitHub. You do not need them.
