@@ -21,6 +21,7 @@ class Scene:
         s.names = {}
         s.tex = {}  # material name -> texture request
         s.count = 0
+        s.smooth = False  # True: round parts made with lathe() shade smoothly
 
     def mat(
         s, name, a, b=None, e=(0, 0, 0), rough=0.6, f0=0.04, metal=0, scale=0, bump=0, contrast=1.5, strat=0, trans=0,
@@ -54,7 +55,7 @@ class Scene:
     def sub(s):
         """Empty scene sharing this one's materials; build a prop in it, then place copies with add()."""
         o = Scene()
-        o.m, o.names, o.tex = s.m, s.names, s.tex
+        o.m, o.names, o.tex, o.smooth = s.m, s.names, s.tex, s.smooth
         return o
 
     def add(s, o, pos=(0, 0, 0), yaw=0, scale=1.0, R=None, remap=None, whole=False):
@@ -170,7 +171,24 @@ class Scene:
                 a0 = k * seg + j
                 a1 = k * seg + (j + 1) % seg
                 F += [[a0, a1, a0 + seg], [a1, a1 + seg, a0 + seg]]
-        s.mesh(V, F, mat)
+        if not s.smooth:
+            s.mesh(V, F, mat)
+            return
+        # one ring of corners per side of each step, so hard steps stay crisp and round ones shade smoothly
+        d = np.diff(prof, axis=0)
+        d = np.stack([d[:, 1], -d[:, 0]], 1)
+        d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12
+        V2, N2, F2 = [], [], []
+        rad = np.cos(a)[:, None] * u + np.sin(a)[:, None] * w
+        for k in range(len(d)):
+            for e, q in ((k, k - 1), (k + 1, k + 1)):
+                n = d[k] + (d[q] if 0 <= q < len(d) and d[q] @ d[k] > 0.75 else 0)
+                V2.append(V[e * seg : (e + 1) * seg])
+                N2.append(nz(n)[0] * rad + nz(n)[1] * ax)
+            for j in range(seg):
+                a0, a1 = 2 * k * seg + j, 2 * k * seg + (j + 1) % seg
+                F2 += [[a0, a1, a0 + seg], [a1, a1 + seg, a0 + seg]]
+        s.mesh(np.concatenate(V2), F2, mat, np.concatenate(N2))
 
     def sdf(s, fn, lo, hi, res, mat, R=None, c=(0, 0, 0), sc=1.0, pick=None):
         lo = np.asarray(lo, float)

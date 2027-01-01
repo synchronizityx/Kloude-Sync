@@ -45,7 +45,7 @@ def render(scene, shot, name, w, h, spp, textures=(), seed=1):
     os.makedirs(os.path.join(WORK, "cache"), exist_ok=True)
     scn = os.path.join(WORK, "cache", name + ".scn")
     scene.write(scn, w, h, spp, seed=seed, textures=textures, **shot)
-    raw = os.path.join(WORK, "cache", f"{name}-{hashlib.sha1(open(scn, 'rb').read()).hexdigest()[:12]}.raw")
+    raw = os.path.join(WORK, "cache", f"{name}-{hashlib.sha1(open(scn, 'rb').read() + open(exe, 'rb').read()).hexdigest()[:12]}.raw")
     if not os.path.exists(raw):
         t = time.time()
         subprocess.run([exe, scn, raw + ".part"], check=True)
@@ -71,7 +71,7 @@ def fit(img, pixels=False):
     return cv2.resize(img, OUT, interpolation=cv2.INTER_AREA if w > OUT[0] else cv2.INTER_CUBIC)
 
 
-def make(path, look, quality="good", out=None, seed=1):
+def make(path, look, quality="good", out=None, seed=1, spp=None):
     """look = {"style", "preset", "levers": {}, "filters": [{"name", "preset", "levers"}]}"""
     S, F = styles(), filters()
     if look["style"] not in S:
@@ -90,7 +90,8 @@ def make(path, look, quality="good", out=None, seed=1):
     shot = m.build(s)
     shot = st.prepare(s, dict(shot), v)
     tex = shot.pop("textures", ())
-    w, h, spp = st.size(v, quality)
+    w, h, n = st.size(v, quality)
+    spp = spp or n
     print(f"{name}: {st.title}, {quality}, {w}x{h}, {spp} samples")
     f = render(s, shot, name, w, h, spp, tex, seed)
     img = np.clip(fit(np.clip(st.develop(f, v), 0, 1).astype(np.float32), getattr(st, "pixels", False)), 0, 1)

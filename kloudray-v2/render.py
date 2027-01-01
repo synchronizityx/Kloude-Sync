@@ -59,6 +59,7 @@ def main():
     a.add_argument("--set", nargs="+", metavar="LEVER=VALUE")
     a.add_argument("--filter", action="append", metavar="NAME[/PRESET][:LEVER=VALUE,...]")
     a.add_argument("--quality", choices=["draft", "good", "best"], default="good")
+    a.add_argument("--spp", type=int, help="light samples per pixel, instead of the quality's own number")
     a.add_argument("--look", help="use a saved look (.json)"), a.add_argument("--save-look", help="save this look to a .json file")
     a.add_argument("--seed", type=int, default=1), a.add_argument("--out")
     a.add_argument("--list", action="store_true"), a.add_argument("--json", action="store_true", help="with --list: machine-readable, for a future GUI")
@@ -84,7 +85,7 @@ def main():
     if o.save_look:
         json.dump(look, open(o.save_look, "w"), indent=1)
         print("saved look:", o.save_look)
-    engine.make(o.scene, look, o.quality, o.out, o.seed)
+    engine.make(o.scene, look, o.quality, o.out, o.seed, o.spp)
 
 
 if __name__ == "__main__":

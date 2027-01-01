@@ -43,3 +43,17 @@ Add `ortho=12` for a straight-on camera 12 metres tall, which is what side-view 
 Copy `kloudray2/plugins/_template.py` or `kloudray2/filters/_template.py` to a new name in the same folder and edit it. It appears in `render.py --list` without touching any other file. Declare every setting as a `Lever` with limits and a help line, so the command line, the command list and a future GUI can all read them. `render.py --list --json` prints the same list for programs.
 
 Bigger versions of a style (Photoreal Plus and so on) should be new files that inherit from the basic one, so the basic look never changes.
+
+## The three styles, briefly
+
+- **Pixel Art** renders 4 x 4 samples per art pixel, gives each pixel the colour of whichever material fills most of it, darkens silhouettes, picks a palette, limits colours per tile if asked, dithers, then enlarges by a whole number so every pixel stays square.
+- **Comic Book** finds edges from depth, parts and surface direction, thins them to one-pixel paths, walks each path into a stroke, adds wobble and pen pressure, and draws it. Hatching lines follow the way each surface faces. Flat colours are averaged per material and light step.
+- **Photorealistic** swaps in texture maps with bumps, roughness and rust, renders with full light, then sets exposure, bloom and a colour grade. Textures come from `kit/textures.py` and are computed from noise, so nothing is scanned or downloaded.
+
+## Good to know
+
+- Give a group of overlapping shapes `s.add(group, whole=True)` to stop styles outlining each piece. Use it for smoke, clouds and bushes.
+- Set `s.smooth = True` at the top of a scene so round parts shade smoothly. Photoreal scenes want it.
+- A scene can render in any style, but each scene is lit for one. Expect to adjust `bright` when switching.
+- Comic lines get crowded on very fine detail seen from far away. Lower `detail` or move closer.
+- Photoreal fog and many small lights need more samples. Raise `--spp` if it looks grainy.

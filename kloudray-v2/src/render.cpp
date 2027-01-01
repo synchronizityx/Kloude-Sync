@@ -601,7 +601,7 @@ static V radiance(V o, V d, V back, Rng& r, V* aA, V* aN, float* aD) {  // back:
         d = norm(t);
         murk = entering ? -m.trans : 0;
         wtint = m.a;
-        o = s.p + d * (1e-3f + 1e-5f * len(s.p));
+        o = s.p + d * (1e-4f + 1e-6f * len(s.p));
       }
       spec = true;
       continue;

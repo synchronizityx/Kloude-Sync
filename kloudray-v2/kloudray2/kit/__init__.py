@@ -6,3 +6,4 @@ from .scene import *
 from .figures import human, limbs, smin, ik
 from .props import *
 from .tech import *
+from . import textures

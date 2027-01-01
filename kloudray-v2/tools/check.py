@@ -26,6 +26,11 @@ else:
 from kloudray2 import engine
 from kloudray2.plugin import Filter, Lever
 
+words = open(os.path.join(HERE, "docs", "COMMANDS.md")).read()
+for n, p in engine.styles().items():
+    miss = [k for k in p.levers if f"`{k}" not in words] + [k for k in p.presets if f"--preset {k}`" not in words]
+    say(not miss, f"{n}: every lever and preset is in docs/COMMANDS.md" + (f", missing {miss}" if miss else ""))
+
 for kind, group in (("style", engine.styles()), ("filter", engine.filters())):
     for n, p in group.items():
         for q in [None, *p.presets]:

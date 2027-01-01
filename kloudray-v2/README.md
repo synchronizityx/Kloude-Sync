@@ -18,7 +18,7 @@ It makes still images on the CPU. It is not a game engine, a video generator or 
 | Filter slot | Working, **no filters built yet** (monochrome, sepia, film grain and so on come later) |
 | **Pixel Art** (`pixel`) | Working. Presets `8bit`, `16bit`, `hybrid`, `chunky` |
 | **Comic Book, Hand Drawn** (`comic`) | Working. Presets `color`, `noir`, `newsprint`, `sketch` |
-<!--STATUS-->
+| **Photorealistic, Basic** (`photoreal`) | Working. Presets `indie`, `ps3`, `ps2`. Plus, Max and Ultra versions are not built |
 
 ## Set up and run
 
@@ -39,6 +39,7 @@ python3 render.py scenes/t00_test_shapes.py --quality draft
 | `--filter name/preset:lever=value,...` | Add a filter. Repeat it to stack several, in order |
 | `--quality` | `draft`, `good`, `best` |
 | `--save-look my.json`, `--look my.json` | Save a look and use it on any scene |
+| `--spp` | Light samples per pixel, if you want cleaner or faster than the quality setting |
 | `--seed` | Another roll of the same picture |
 | `--out` | Output file. The picture is always 2560x1440 |
 
