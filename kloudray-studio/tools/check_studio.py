@@ -301,7 +301,7 @@ try:
         os.killpg(p.pid, signal.SIGHUP)
         p.wait(20)
         time.sleep(1)
-        left = subprocess.run(["pgrep", "-f", cmd[0] if APP else os.path.join(HERE, "app", "worker.py")], capture_output=True, text=True).stdout.split()
+        left = subprocess.run(["pgrep", "-f", "^" + re.escape(cmd[0]) if APP else os.path.join(HERE, "app", "worker.py")], capture_output=True, text=True).stdout.split()
         say(not left and not os.path.exists(os.path.join(BOX, "mine", "open.json")), "closing its window while it draws leaves nothing running")
     else:
         end()
