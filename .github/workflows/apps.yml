@@ -14,6 +14,7 @@ jobs:
         with: {python-version: "3.12"}
       - name: Pack
         run: |
+          exec > >(tee /tmp/pack.log) 2>&1; trap 'c=$?; [ $c = 0 ] || { sleep 1; echo "::error::$(tail -25 /tmp/pack.log | tr -d "\r" | sed "s/%/%25/g" | awk "{printf \"%s%%0A\", \$0}")"; }' EXIT
           python -m venv /c/v && P=/c/v/Scripts/python.exe
           $P -m pip install -q -r requirements-mac.txt pyinstaller
           $P -m PyInstaller --noconfirm --log-level WARN --distpath /c/dist --workpath /c/work packaging/studio.spec
@@ -43,9 +44,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pack
         run: |
+          exec > >(tee /tmp/pack.log) 2>&1; trap 'c=$?; [ $c = 0 ] || { sleep 1; echo "::error::$(tail -25 /tmp/pack.log | tr -d "\r" | sed "s/%/%25/g" | awk "{printf \"%s%%0A\", \$0}")"; }' EXIT
           . tools/mac-python.txt; curl -fsSL -o /tmp/p.tgz "$URL"; echo "$SHA256  /tmp/p.tgz" | shasum -a 256 -c -; tar -xzf /tmp/p.tgz -C /tmp; P=/tmp/python/bin/python3
           S=$($P -c "import site; print(site.getsitepackages()[0])")
-          $P -m pip install -q --platform macosx_13_0_arm64 --platform macosx_13_0_universal2 --platform macosx_12_0_arm64 --platform macosx_11_0_arm64 --platform macosx_10_13_universal2 --platform macosx_10_9_universal2 --only-binary :all: --target "$S" -r requirements-mac.txt pyobjc-framework-Cocoa
+          $P -m pip install -q --upgrade --platform macosx_13_0_arm64 --platform macosx_13_0_universal2 --platform macosx_12_0_arm64 --platform macosx_12_0_universal2 --platform macosx_11_0_arm64 --platform macosx_11_0_universal2 --platform macosx_10_13_universal2 --platform macosx_10_9_universal2 --only-binary :all: --target "$S" -r requirements-mac.txt pyobjc-framework-Cocoa
           $P -m pip install -q pyinstaller
           chmod +x bin/mac/render2
           $P -m PyInstaller --noconfirm --log-level WARN --distpath /tmp/dist --workpath /tmp/work packaging/studio.spec
