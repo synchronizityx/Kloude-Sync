@@ -1,4 +1,0 @@
-macOS 26.7.3, Apple M1 (Virtual), checks on downloads: assessments enabled
-ok    the Mac's own Archive Utility unpacks it
-ok    the start file can be double-clicked
-ok    everything carries the downloaded-from-the-internet mark, as on a real Mac

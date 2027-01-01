@@ -55,7 +55,7 @@ jobs:
         timeout-minutes: 14
         continue-on-error: true
         run: |
-          D=$PWD/qa/${{ matrix.on }}; rm -rf "$D"; mkdir -p "$D"; sudo safaridriver --enable || true
+          D=$PWD/qa/${{ matrix.on }}-${{ github.run_number }}; rm -rf "$D"; mkdir -p "$D"; sudo safaridriver --enable || true
           python3 tools/make_zip.py mac /tmp | tee "$D/zip.txt"
           bash tools/check_mac_download.sh /tmp/kloudray-studio-mac.zip "$D/fresh" 2>&1 | tee "$D/fresh.txt" || true
       - name: Show it
@@ -67,7 +67,7 @@ jobs:
         timeout-minutes: 14
         continue-on-error: true
         run: |
-          D=$PWD/qa/${{ matrix.on }}; W="$(cat "$D/fresh/where.txt" 2>/dev/null)"; [ -d "$W" ] || { unzip -q /tmp/kloudray-studio-mac.zip -d /tmp/plain; W="/tmp/plain/Kloudray Studio"; }; cd "$W"
+          D=$PWD/qa/${{ matrix.on }}-${{ github.run_number }}; W="$(cat "$D/fresh/where.txt" 2>/dev/null)"; [ -d "$W" ] || { unzip -q /tmp/kloudray-studio-mac.zip -d /tmp/plain; W="/tmp/plain/Kloudray Studio"; }; cd "$W"
           for B in safari chrome; do python3 tools/check_mac.py "$D/$B" $B > "$D/$B.txt" 2>&1 || true; cat "$D/$B.txt"; done
       - name: Show them
         timeout-minutes: 3
@@ -78,15 +78,12 @@ jobs:
         timeout-minutes: 35
         continue-on-error: true
         run: |
-          D=$PWD/qa/${{ matrix.on }}; W="$(cat "$D/fresh/where.txt" 2>/dev/null)"; [ -d "$W" ] || { unzip -q /tmp/kloudray-studio-mac.zip -d /tmp/plain; W="/tmp/plain/Kloudray Studio"; }; cd "$W"
+          D=$PWD/qa/${{ matrix.on }}-${{ github.run_number }}; W="$(cat "$D/fresh/where.txt" 2>/dev/null)"; [ -d "$W" ] || { unzip -q /tmp/kloudray-studio-mac.zip -d /tmp/plain; W="/tmp/plain/Kloudray Studio"; }; cd "$W"
           python3 tools/check_studio.py ./start-studio.command > "$D/deep.txt" 2>&1 || true
           grep -v "^      |" "$D/deep.txt"
           ./python.nosync/bin/python3 tools/check.py > "$D/engine.txt" 2>&1 || true; tail -1 "$D/engine.txt"
-      - name: Send the results back to the branch
-        if: always()
+      - name: Show the rest
+        timeout-minutes: 3
+        continue-on-error: true
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -f qa
-          git commit -m "What ${{ matrix.on }} showed"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push && break; sleep $((RANDOM % 9 + 2)); done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A -f qa; git commit -qm "What ${{ matrix.on }} showed"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 2)); done
