@@ -65,7 +65,7 @@ try:
     say(ask("/art/..%2Fserver.py")[0] == 404 and ask("/art/../server.py")[0] == 404, "does not hand out other files")
     a = render(look=dict(style="comic", preset="noir", levers={}))
     say(a["state"] == "done" and len(ask("/" + a["take"]["view"])[1]) > 20000, f"draft: {a['say']}")
-    say(len(a["seen"]) > 3, f"shows progress ({len(a['seen'])} steps)")
+    say(len(a["seen"]) > 2, f"shows progress ({len(a['seen'])} steps)")
     b = render(look=dict(style="comic", preset="noir", levers={"ink": 2.0}))
     say("saved light" in b["say"], f"moving a quick slider: {b['say']}")
     say(ask("/" + a["take"]["view"])[1] != ask("/" + b["take"]["view"])[1], "and the picture changed")

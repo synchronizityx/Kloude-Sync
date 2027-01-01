@@ -12,7 +12,8 @@
   "round",
   "wax",
   "shine",
-  "soft_light"
+  "soft_light",
+  "clay_metal"
  ],
  "clay-pro": [
   "prints",
@@ -22,7 +23,8 @@
   "wax",
   "shine",
   "soft_light",
-  "grease"
+  "grease",
+  "clay_metal"
  ],
  "comic": [],
  "photoreal": [
