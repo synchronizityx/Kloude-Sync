@@ -1,0 +1,14 @@
+name: release
+on: {push: {branches: [studio-release]}}
+permissions: {contents: write}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cp .github/notes.md /tmp/notes.md
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD
+          mkdir /tmp/out && python3 kloudray-studio/tools/make_zip.py windows /tmp/out && python3 kloudray-studio/tools/make_zip.py mac /tmp/out
+          gh release create studio-v1 /tmp/out/*.zip --target "$(git rev-parse HEAD)" --title "Kloudray Studio" --notes-file /tmp/notes.md
