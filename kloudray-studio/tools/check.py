@@ -15,35 +15,22 @@ def say(ok, what):
     print(("ok    " if ok else "FAIL  ") + what)
 
 
-v1 = os.path.join(HERE, "..", "kloudray")
-if os.path.isdir(v1):
-    rows = [l.split(maxsplit=1) for l in open(os.path.join(HERE, "tools", "v1.sha256"))]
-    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v1, p.strip())) or hashlib.sha256(open(os.path.join(v1, p.strip()), "rb").read()).hexdigest() != h]
-    say(not diff, f"V1 unchanged ({len(rows)} files)" + (f": {diff}" if diff else ""))
-else:
-    print("skip  V1 folder not here (this is a Studio-only copy)")
-v2 = os.path.join(HERE, "..", "kloudray-v2")
-if os.path.isdir(v2):
-    rows = [l.split(maxsplit=1) for l in open(os.path.join(HERE, "tools", "v2.sha256"))]
-    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v2, p.strip())) or hashlib.sha256(open(os.path.join(v2, p.strip()), "rb").read()).hexdigest() != h]
-    say(not diff, f"V2 unchanged ({len(rows)} files)" + (f": {diff}" if diff else ""))
-else:
-    print("skip  V2 folder not here")
-v21 = os.path.join(HERE, "..", "kloudray-v2.1")
-if os.path.isdir(v21):
-    rows = [l.split(maxsplit=1) for l in open(os.path.join(HERE, "tools", "v2.1.sha256"))]
-    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v21, p.strip())) or hashlib.sha256(open(os.path.join(v21, p.strip()), "rb").read()).hexdigest() != h]
-    say(not diff, f"V2.1 unchanged ({len(rows)} files)" + (f": {diff}" if diff else ""))
-else:
-    print("skip  V2.1 folder not here")
+def mark(path, want):
+    """Does this file still have its recorded fingerprint? Windows copies of a repo may end lines differently, which is fine."""
+    if not os.path.exists(path):
+        return False
+    b = open(path, "rb").read()
+    return want in (hashlib.sha256(b).hexdigest(), hashlib.sha256(b.replace(b"\r\n", b"\n")).hexdigest())
 
-v22 = os.path.join(HERE, "..", "kloudray-v2.2")
-if os.path.isdir(v22):
-    rows = [l.split(maxsplit=1) for l in open(os.path.join(HERE, "tools", "v2.2.sha256"))]
-    diff = [p.strip() for h, p in rows if not os.path.exists(os.path.join(v22, p.strip())) or hashlib.sha256(open(os.path.join(v22, p.strip()), "rb").read()).hexdigest() != h]
-    say(not diff, f"V2.2 unchanged ({len(rows)} files)" + (f": {diff}" if diff else ""))
-else:
-    print("skip  V2.2 folder not here")
+
+for name, folder in (("V1", "kloudray"), ("V2", "kloudray-v2"), ("V2.1", "kloudray-v2.1"), ("V2.2", "kloudray-v2.2")):
+    there = os.path.join(HERE, "..", folder)
+    if os.path.isdir(there):
+        rows = [l.split(maxsplit=1) for l in open(os.path.join(HERE, "tools", name.lower() + ".sha256"))]
+        diff = [p.strip() for h, p in rows if not mark(os.path.join(there, p.strip()), h)]
+        say(not diff, f"{name} unchanged ({len(rows)} files)" + (f": {diff}" if diff else ""))
+    else:
+        print(f"skip  {name} folder not here (this is a Studio-only copy)")
 
 from kloudray2 import engine
 from kloudray2.plugin import Filter, Lever
