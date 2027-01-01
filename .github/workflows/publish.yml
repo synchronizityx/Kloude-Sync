@@ -1,0 +1,14 @@
+name: publish
+on: {push: {branches: [studio-apps], paths: [kloudray-studio/packaging/release-notes.md]}}
+permissions: {contents: write, actions: read}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh run download 53185306314 -n windows -D /tmp/w
+          gh release upload studio-v1 /tmp/w/Kloudray-Studio-Windows.zip --clobber
+          gh release delete-asset studio-v1 kloudray-studio-windows.zip -y || true
+          gh release edit studio-v1 --notes-file kloudray-studio/packaging/release-notes.md
