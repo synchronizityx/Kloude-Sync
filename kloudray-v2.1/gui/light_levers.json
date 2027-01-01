@@ -1,0 +1,69 @@
+{
+ "abstract": [],
+ "anime-basic": [],
+ "clay-basic": [
+  "thumbs",
+  "turn_to_clay"
+ ],
+ "clay-enhanced": [
+  "prints",
+  "print_size",
+  "lumpy",
+  "round",
+  "wax",
+  "shine",
+  "soft_light"
+ ],
+ "clay-pro": [
+  "prints",
+  "print_size",
+  "lumpy",
+  "round",
+  "wax",
+  "shine",
+  "soft_light",
+  "grease"
+ ],
+ "comic": [],
+ "photoreal": [
+  "resolution",
+  "texture",
+  "blocky",
+  "bumps",
+  "shine",
+  "sun_soft"
+ ],
+ "photoreal-pro": [
+  "texture",
+  "bumps",
+  "detail",
+  "edges",
+  "wear",
+  "dirt",
+  "variety",
+  "shine",
+  "sun_soft",
+  "lens",
+  "air"
+ ],
+ "pixel": [
+  "grid"
+ ],
+ "pixel-enhanced": [
+  "grid"
+ ],
+ "pixel-pro": [
+  "grid",
+  "texels",
+  "tex_steps",
+  "bumps",
+  "shine"
+ ],
+ "santa": [
+  "snow",
+  "glaze",
+  "hand_paint",
+  "chunky",
+  "windows"
+ ]
+}

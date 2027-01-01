@@ -1,36 +1,36 @@
 """Renders what the look desk asks for, one line of JSON per picture. It stays running, so the styles are only loaded once.
-When its input closes it stops at once and takes the renderer with it."""
+When its line to the desk closes it stops at once and takes the renderer with it."""
 
-import contextlib, glob, json, os, queue, sys, threading, traceback
+import contextlib, glob, json, os, queue, socket, sys, threading, traceback
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-out = sys.stdout
-sys.stdout = sys.stderr
+import cv2
+from kloudray2 import engine
+
+port, word = os.environ.pop("KLOUDRAY_DESK").split()
+line = socket.create_connection(("127.0.0.1", int(port)))
+desk = line.makefile("rw", encoding="utf-8", newline="\n")
+desk.write(word + "\n")
+desk.flush()
 KEEP = 3e9  # bytes of saved light to keep on disk
 
 
 def tell(**m):
-    out.write(json.dumps(m) + "\n")
-    out.flush()
+    desk.write(json.dumps(m) + "\n")
+    desk.flush()
 
 
 jobs = queue.Queue()
 
 
 def listen():
-    for line in sys.stdin:
-        jobs.put(json.loads(line))
-    from kloudray2 import engine
-
+    with contextlib.suppress(OSError):
+        for q in line.makefile("r", encoding="utf-8"):
+            jobs.put(json.loads(q))
     if engine.running:
         engine.running.kill()
     os._exit(0)
-
-
-threading.Thread(target=listen, daemon=True).start()
-import cv2
-from kloudray2 import engine
 
 
 def tidy():
@@ -47,6 +47,7 @@ def tidy():
             os.remove(f)
 
 
+threading.Thread(target=listen, daemon=True).start()
 while True:
     q = jobs.get()
     reused = [False]

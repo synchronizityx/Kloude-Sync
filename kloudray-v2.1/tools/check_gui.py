@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
 """Starts the look desk the way a person would and uses it: state, a draft, the saved light, a final, stop, looks, the key.
 python3 tools/check_gui.py [command that starts it]      for example   tools\\check_gui.py start-gui.bat"""
-import json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cmd = sys.argv[1:] or [sys.executable, os.path.join("gui", "server.py")]
 p = subprocess.Popen([*cmd, "--no-browser"], cwd=HERE, stdout=subprocess.PIPE, text=True, shell=os.name == "nt" and cmd[0].endswith(".bat"))
 bad = 0
+
+
+def give_up():  # never leave a test hanging
+    time.sleep(1500)
+    print("FAIL  the whole test took over 25 minutes", flush=True)
+    os._exit(1)
+
+
+threading.Thread(target=give_up, daemon=True).start()
 
 
 def say(ok, what):
@@ -38,9 +47,12 @@ def render(**q):
     code, a = ask("/api/render", dict(scene="t00_test_shapes", seed=1, quality="draft") | q)
     if code != 200:
         return a
-    seen = set()
+    seen, t0 = set(), time.time()
     while (j := ask("/api/job")[1])["state"] == "working":
         seen.add(j["pct"])
+        if time.time() - t0 > 400:
+            print("      | still at:", j, flush=True)
+            return {**j, "say": "took too long", "seen": seen}
         time.sleep(0.15)
     return {**j, "seen": seen}
 

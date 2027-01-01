@@ -93,13 +93,41 @@ def look_file(name):
 STYLES = styles()
 
 
+def lines(f):
+    try:
+        for line in f:  # not "yield from", which would close the line to the worker after each picture
+            yield line
+    except (OSError, ValueError):  # the worker ended
+        pass
+
+
 # ---- rendering: one worker process, one job at a time ----
 class Desk:
     def __init__(s):
         s.lock = threading.Lock()
         s.takes = [t for t in read(os.path.join(DATA, "takes.json"), []) if os.path.exists(os.path.join(DATA, os.path.basename(t["view"])))]
         s.times = read(os.path.join(DATA, "times.json"), {})
-        s.p, s.job = None, dict(state="idle", pct=0, say="")
+        s.p, s.talk, s.job = None, None, dict(state="idle", pct=0, say="")
+
+    def worker(s):
+        """Starts the worker and talks to it over a private local socket. (A pipe to its input can freeze Python on Windows
+        while it loads libraries.)"""
+        word = secrets.token_hex(16)
+        with socket.create_server(("127.0.0.1", 0)) as door:
+            door.settimeout(180)
+            s.p = subprocess.Popen([sys.executable, os.path.join(HERE, "worker.py")], stdin=subprocess.DEVNULL, cwd=ROOT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), env={**os.environ, "KLOUDRAY_DESK": f"{door.getsockname()[1]} {word}"})
+            try:
+                while True:
+                    line, _ = door.accept()
+                    line.settimeout(None)
+                    f = line.makefile("rw", encoding="utf-8", newline="\n")
+                    if hmac.compare_digest(f.readline().strip(), word):
+                        break
+                    line.close()
+            except OSError:
+                s.p.kill()
+                raise Oops("The render worker did not start. Close Kloudray and start it again.")
+        s.talk, s.sock = f, line
 
     def start(s, q):
         scene, look, quality = str(q.get("scene")), q.get("look") or {}, q.get("quality")
@@ -114,7 +142,7 @@ class Desk:
             if s.job["state"] == "working":
                 raise Oops("Kloudray is already working on a picture.")
             if not s.p or s.p.poll() is not None:
-                s.p = subprocess.Popen([sys.executable, os.path.join(HERE, "worker.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8", cwd=ROOT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                s.worker()
             s.job = dict(state="working", pct=1, say="Setting up the scene")
             n = f"{int(time.time() * 1000):x}"
             full = None
@@ -123,12 +151,12 @@ class Desk:
                 while os.path.exists(full := os.path.join(PICTURES, f"{scene}-{look['style']}-{i}.png")):
                     i += 1
             ask = dict(scene=scene, look=dict(style=look["style"], preset=look.get("preset") or "", levers=look.get("levers") or {}), quality=quality, seed=seed, view=os.path.join(DATA, n + ".jpg"), full=full)
-            s.p.stdin.write(json.dumps(ask) + "\n")
-            s.p.stdin.flush()
-            threading.Thread(target=s.follow, args=(s.p, ask, n, time.time()), daemon=True).start()
+            s.talk.write(json.dumps(ask) + "\n")
+            s.talk.flush()
+            threading.Thread(target=s.follow, args=(s.talk, ask, n, time.time()), daemon=True).start()
 
-    def follow(s, p, ask, n, t0):
-        for line in p.stdout:
+    def follow(s, talk, ask, n, t0):
+        for line in lines(talk):
             try:
                 m = json.loads(line)
             except ValueError:
@@ -161,7 +189,7 @@ class Desk:
         with s.lock:
             if s.p and s.p.poll() is None and s.job["state"] == "working":
                 p = s.p
-                p.stdin.close()  # the worker ends itself and the renderer when its input closes
+                s.sock.shutdown(socket.SHUT_WR)  # the worker ends itself and the renderer when this closes
                 try:
                     p.wait(6)
                 except subprocess.TimeoutExpired:

@@ -73,7 +73,7 @@ def render(scene, shot, name, w, h, spp, textures=(), seed=1):
     if not os.path.exists(raw):
         t = time.time()
         step("light")
-        running = subprocess.Popen([exe, scn, raw + ".part"], stderr=subprocess.PIPE, text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), env={**os.environ, "KLOUDRAY_PROGRESS": "1" if report else ""})
+        running = subprocess.Popen([exe, scn, raw + ".part"], stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), env={**os.environ, "KLOUDRAY_PROGRESS": "1" if report else ""})
         for line in running.stderr:
             if line.startswith("progress "):
                 step("light", float(line.split()[1]))
