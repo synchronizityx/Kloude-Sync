@@ -353,7 +353,7 @@ def clay(t, fine=1.0):
     drag = drag / drag.std() * t.step(t.nz(3, 3), 0.56, 0.72)
     h = h - 0.16 * t.soft(nick, 0.8) + 0.018 * drag
     speck = t.step(t.nz(120, 1), 0.93, 0.97)
-    v = 0.95 + 0.12 * (a - 0.5) + 0.10 * (b - 0.5) + 0.05 * ridge - 0.10 * nick
+    v = 0.95 + 0.14 * (a - 0.5) + 0.12 * (b - 0.5) + 0.20 * (ridge - 0.4) * cover * fine - 0.30 * nick
     return t.out(lay(v[..., None] * np.ones(3), np.array([0.75, 0.72, 0.68]), speck * 0.35), h, 1.05 - 0.28 * cover + 0.25 * (b - 0.5), 1.0)
 
 
@@ -363,7 +363,10 @@ def clay_pro(t):
     w1, w2 = t.nz(3, 5), t.nz(4, 5)
     m = 0.5 + 0.5 * np.sin((t.X * 2 + 2.6 * w1 + 1.2 * w2) * 6.283 * 2)
     streak = t.step(m, 0.72, 0.98) * t.step(t.nz(2, 4), 0.45, 0.62)
-    o[..., :3] *= (1 + 0.16 * (w2 - 0.5) + 0.20 * streak)[..., None] * np.array([1.0, 0.99, 0.97])
+    o[..., :3] *= (1 + 0.24 * (w2 - 0.5) - 0.34 * streak)[..., None] * np.array([1.0, 0.99, 0.97])
+    pale = t.step(1 - m, 0.80, 0.99) * t.step(t.nz(2, 4), 0.42, 0.60)
+    o[..., :3] = lay(o[..., :3], [1.10, 1.06, 1.0], pale * 0.32)
+    o[..., 5] = 1 - 0.11 * pale
     fl = np.zeros((t.n, t.n), np.float32)
     for k in range(26):
         p = t.rg.uniform(0, t.n, 2)

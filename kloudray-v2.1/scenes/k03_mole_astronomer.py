@@ -1,7 +1,7 @@
 """CLAY PRO TEST. A mole who has never seen daylight keeps very good notes about the night sky."""
 from kloudray2 import *
 
-LOOK = {"style": "clay-pro", "preset": "midnight", "levers": {"bright": 1.5, "contrast": 1.15}}
+LOOK = {"style": "clay-pro", "preset": "midnight", "levers": {"bright": 2.3, "contrast": 1.12, "grease": 0.15, "rim": 0.8}}
 
 
 def build(s):

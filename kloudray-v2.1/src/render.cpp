@@ -474,7 +474,7 @@ static void texel(const Tex& t, float u, float v, float* o) {
 // box-projected texture lookup in object space; changes albedo, roughness, metalness and the normal
 static void texture(Sf& s, const Tri& t, const Mat& m, float u, float v) {
   const Tex& x = X[(int)m.tex - 1];
-  V p = (t.l0 * (1 - u - v) + t.l1 * u + t.l2 * v) * (1 / m.tscale) + V(.137f, .291f, .523f) * m.tseed;
+  V p = (t.l0 * (1 - u - v) + t.l1 * u + t.l2 * v) * (1 / fabsf(m.tscale)) + V(.137f, .291f, .523f) * m.tseed;
   V le1 = t.l1 - t.l0, le2 = t.l2 - t.l0, ln = norm(cross(le1, le2));
   V w(powf(fabsf(ln.x), 6), powf(fabsf(ln.y), 6), powf(fabsf(ln.z), 6));
   w = w / (w.x + w.y + w.z);
@@ -482,7 +482,8 @@ static void texture(Sf& s, const Tri& t, const Mat& m, float u, float v) {
   V g(0);
   const float e = 1.f / x.n;
   float mixb = 0;
-  if (H.detile > 0) mixb = max(0.f, min(1.f, (fbm(p * .9f + V(5.1f, 2.3f, 7.7f), 3) - .46f) * 12)) * H.detile;
+  const bool laid = m.tscale < 0;  // bricks, tiles, boards: the pattern must stay straight, so no rotated copy
+  if (H.detile > 0 && !laid) mixb = max(0.f, min(1.f, (fbm(p * .9f + V(5.1f, 2.3f, 7.7f), 3) - .46f) * 12)) * H.detile;
   auto side = [&](float k, float U, float V_, V du, V dv) {
     if (k < .02f) return;
     texel(x, U, V_, q);
@@ -491,7 +492,6 @@ static void texture(Sf& s, const Tri& t, const Mat& m, float u, float v) {
     if (mixb > 0) {  // a second copy from elsewhere in the texture, blended in by noise, hides the repeat
       float q2[7], a2[7], b2[7], c0 = .8192f, s0 = .5736f, S = .37f;
       float U2 = (U * c0 - V_ * s0) * 1.13f + S, V2 = (U * s0 + V_ * c0) * 1.13f + .61f;
-      if (m.tscale < 0) { U2 = U + .5f, V2 = V_ + .5f; }
       texel(x, U2, V2, q2);
       texel(x, U2 + e, V2, a2);
       texel(x, U2, V2 + e, b2);
@@ -501,7 +501,10 @@ static void texture(Sf& s, const Tri& t, const Mat& m, float u, float v) {
         b[i] += (b2[i] - b[i]) * mixb;
       }
     }
-    if (H.micro > 0) {  // fine grain from the same texture, several times smaller
+    if (H.micro > 0 && laid) {
+      float l = fbm(V(U, V_, k) * 46.f, 3) - .5f;
+      for (int i = 0; i < 3; i++) q[i] *= 1 + l * H.micro * .35f;
+    } else if (H.micro > 0) {  // fine grain from the same texture, several times smaller
       float q2[7], a2[7], b2[7], f = 7.3f;
       texel(x, U * f, V_ * f, q2);
       texel(x, U * f + e, V_ * f, a2);

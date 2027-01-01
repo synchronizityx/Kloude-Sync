@@ -13,12 +13,12 @@ class ClayEnhanced(Plugin):
     name = "clay-enhanced"
     title = "Claymation Enhanced"
     about = "Hand-modelled clay with fingerprints, lumpy shapes, rounded edges and soft studio light."
-    texture, wax = "clay", 0.012
+    texture, wax, relief, fill = "clay", 0.006, 4.6, 0.85
     levers = {
         "prints": Lever(1.0, 0, 3, "Depth of fingerprints and dents"),
         "print_size": Lever(1.0, 0.3, 4, "Bigger prints make the set feel smaller"),
-        "lumpy": Lever(0.5, 0, 2, "How wonky the shapes are"),
-        "round": Lever(0.030, 0, 0.15, "Edge softness, in metres"),
+        "lumpy": Lever(1.0, 0, 2, "How wonky the shapes are"),
+        "round": Lever(0.045, 0, 0.15, "Edge softness, in metres"),
         "wax": Lever(0.5, 0, 2, "Light soaking into the clay"),
         "shine": Lever(1.0, 0.3, 2.5, "Higher = fresher, oilier clay"),
         "soft_light": Lever(1.0, 0, 5, "Size of the studio light. Higher = softer shadows"),
@@ -29,7 +29,7 @@ class ClayEnhanced(Plugin):
         "color": Lever(1.15, 0, 2, "Colour strength"),
         "clay_metal": Lever(True, help="Model metal parts in clay too"),
     }
-    presets = {"studio": {}, "rough": dict(prints=1.9, lumpy=1.1, round=0.05, shine=0.8), "smooth": dict(prints=0.35, lumpy=0.2)}
+    presets = {"studio": {}, "rough": dict(prints=1.9, lumpy=1.8, round=0.07, shine=0.8), "smooth": dict(prints=0.35, lumpy=0.2)}
     default = "studio"
 
     def size(self, v, quality):
@@ -49,7 +49,7 @@ class ClayEnhanced(Plugin):
             if m[15] < 2:
                 m[12], m[13] = (m[12] if m[13] == 0 else 2.5), 0.0
             m[9], m[10] = float(np.clip(np.clip(m[9], 0.34, 0.62) / v["shine"], 0.1, 1)), 0.045
-            m[17], m[18], m[19] = 1, 1.15 * v["print_size"], 0.9 * v["prints"]
+            m[17], m[18], m[19] = 1, 1.9 * v["print_size"], self.relief * v["prints"]
             m[20] = i % 17
             m[21], m[22] = v["round"], self.wax * v["wax"]
         big = np.concatenate(scene.t)
@@ -60,6 +60,8 @@ class ClayEnhanced(Plugin):
 
     def prepare(self, scene, shot, v):
         self.clay(scene, v)
+        if shot.get("env") is not None:
+            shot["env"] = shot["env"] * self.fill
         shot["textures"] = [textures.make(self.texture, 1024)]
         shot["vary"] = 0.06
         shot["sunr"] = max(shot.get("sunr", 0.01), 0.06) * v["soft_light"]

@@ -47,6 +47,9 @@ class PhotorealPro(Photoreal):
 
     def prepare(self, scene, shot, v):
         shot = super().prepare(scene, shot, {**v, "blocky": False})
+        for name, i in scene.names.items():
+            if scene.tex.get(name, ("",))[0] in ("brick", "tiles", "flagstone", "wood"):
+                scene.m[i][18] = -abs(scene.m[i][18])  # laid patterns stay straight
         for m in scene.m:
             if max(m[6:9]) == 0 and m[23] == 0 and m[16] <= 0:
                 m[21] = m[21] or 0.012 * v["edges"]

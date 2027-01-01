@@ -11,18 +11,20 @@ class ClayPro(ClayEnhanced):
     name = "clay-pro"
     title = "Claymation Pro"
     about = "Feature-film stop motion: glowing translucent clay, marbled colour, macro lens, rim light and film finish."
-    texture, wax = "clay_pro", 0.030
+    texture, wax, relief, fill = "clay_pro", 0.055, 5.2, 0.42
     levers = {
         **ClayEnhanced.levers,
         "wax": Lever(1.0, 0, 3, "Light soaking into the clay and glowing out of thin parts"),
-        "prints": Lever(1.1, 0, 3, "Depth of fingerprints and dents"),
-        "focus": Lever(0.55, 0, 1, "Macro-lens blur in front of and behind the subject"),
-        "grease": Lever(0.25, 0, 1, "Thin oily sheen on top of the clay"),
-        "rim": Lever(0.5, 0, 2, "Coloured light from behind that outlines every figure"),
+        "prints": Lever(1.0, 0, 3, "Depth of fingerprints and dents"),
+        "print_size": Lever(0.75, 0.3, 4, "Bigger prints make the set feel smaller"),
+        "contrast": Lever(1.2, 0.5, 2, "Difference between light and dark"),
+        "focus": Lever(0.7, 0, 1, "Macro-lens blur in front of and behind the subject"),
+        "grease": Lever(0.4, 0, 1, "Thin oily sheen on top of the clay"),
+        "rim": Lever(1.0, 0, 2, "Coloured light from behind that outlines every figure"),
         "rim_hue": Lever("cool", help="Colour of the rim light", choices=["cool", "warm", "pink", "green"]),
         "film": Lever(0.5, 0, 1, "Film finish: lifted blacks, gentle halo around highlights, grain"),
     }
-    presets = {"feature": {}, "midnight": dict(rim=1.1, contrast=1.22, glow=0.22, film=0.7), "daylight": dict(rim=0.15, film=0.3, focus=0.4, soft_light=1.6), "deep_focus": dict(focus=0)}
+    presets = {"feature": {}, "midnight": dict(rim=1.1, contrast=1.22, glow=0.22, film=0.7), "daylight": dict(rim=0.5, film=0.3, focus=0.4, soft_light=1.6), "deep_focus": dict(focus=0)}
     default = "feature"
 
     def size(self, v, quality):
@@ -51,6 +53,10 @@ class ClayPro(ClayEnhanced):
             col = dict(cool=(0.35, 0.62, 1.0), warm=(1.0, 0.60, 0.28), pink=(1.0, 0.35, 0.70), green=(0.40, 1.0, 0.55))[v["rim_hue"]]
             lum = np.median(c[f.obj >= 0].mean(-1)) if (f.obj >= 0).any() else 0.2
             k = (1 - view) ** 2.6 * back * f.open * (f.obj >= 0) * ~f.glow
+            # roads and floors seen at a low angle are not edges: only curved or upright things get the outline
+            ids = (f.mat.astype(np.int64) + 1).ravel()
+            facing_up = np.bincount(ids, n[..., 1].ravel()) / np.maximum(np.bincount(ids), 1)
+            k = k * (1 - np.clip((facing_up[ids].reshape(k.shape) - 0.55) / 0.2, 0, 1) * np.clip((n[..., 1] - 0.5) / 0.3, 0, 1))
             k = cv2.GaussianBlur(k.astype(np.float32), (0, 0), 1.2 * f.w / 2560 + 0.2)
             c = c + k[..., None] * np.array(col, np.float32) * (0.30 + f.base * 1.3) * lum * 9 * v["rim"]
         c = self.lens(f, v, c)

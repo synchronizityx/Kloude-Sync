@@ -1,7 +1,7 @@
 """CLAY TEST, all three tiers. The 8:15 is a worm. Commuters wait at the stop on a clay street under a sun on a stick."""
 from kloudray2 import *
 
-LOOK = {"style": "clay-pro", "preset": "daylight", "levers": {"bright": 0.62, "color": 1.25, "contrast": 1.2}}
+LOOK = {"style": "clay-pro", "levers": {"bright": 0.8, "color": 1.2}}
 
 
 def build(s):
