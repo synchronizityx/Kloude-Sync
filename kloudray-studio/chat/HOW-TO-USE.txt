@@ -1,0 +1,23 @@
+KLOUDRAY IN YOUR CLAUDE CHAT
+
+1. Open Claude (claude.ai or the app) and start a new chat.
+2. Attach this ZIP. Do not unzip it.
+3. Paste this:
+
+   This is Kloudray, a tool that draws game art. Unzip it, read
+   READ-ME-FIRST-CLAUDE.md, and get it running. Show me Milo, then ask me what
+   I want to make.
+
+4. Say what you want, in your own words. For example:
+   "A grumpy robot chef named Brisket who can run and jump"
+   "Put him in a snowy place at night"
+   "Show me him as pixel art"
+   "Make it playable"
+
+Before you leave, say "save my game" and keep the file. In a new chat, attach this
+ZIP and your save file, and say "continue my game".
+
+If Claude says it cannot run code, switch on "Code execution and file creation" in
+Settings, Capabilities.
+
+It uses your normal Claude message limits. It does not use an API key or credits.
