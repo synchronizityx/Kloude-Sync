@@ -20,7 +20,7 @@ jobs:
           $P -m PyInstaller --noconfirm --log-level WARN --distpath /c/dist --workpath /c/work packaging/studio.spec
           cp packaging/START-windows.txt "/c/dist/Kloudray Studio/START HERE.txt"
           $P packaging/licenses.py "/c/dist/Kloudray Studio/files/LICENCES.txt"
-          mkdir -p qa; (du -sh "/c/dist/Kloudray Studio"; ls "/c/dist/Kloudray Studio"; echo "source files inside: $(find "/c/dist/Kloudray Studio" -name '*.py' -o -name '*.cpp' | wc -l)"; find "/c/dist/Kloudray Studio" -iname 'msvcp140*' -o -iname 'vcruntime*') | tee qa/windows-build.txt
+          mkdir -p qa; (du -sh "/c/dist/Kloudray Studio"; ls "/c/dist/Kloudray Studio"; echo "source files inside: $(find "/c/dist/Kloudray Studio" -name '*.py' -o -name '*.cpp' | wc -l)"; find "/c/dist/Kloudray Studio" -name '*.py'; find "/c/dist/Kloudray Studio" -iname 'msvcp140*' -o -iname 'vcruntime*') | tee qa/windows-build.txt
           cd /c/dist && 7z a -tzip -mx=9 -bso0 Kloudray-Studio-Windows.zip "Kloudray Studio" && ls -l *.zip
       - uses: actions/upload-artifact@v4
         with: {name: windows, path: 'C:\dist\Kloudray-Studio-Windows.zip', compression-level: 0}
@@ -53,7 +53,7 @@ jobs:
           $P -m PyInstaller --noconfirm --log-level WARN --distpath /tmp/dist --workpath /tmp/work packaging/studio.spec
           mkdir -p "/tmp/out/Kloudray Studio" qa; mv "/tmp/dist/Kloudray Studio.app" "/tmp/out/Kloudray Studio/"; cp packaging/START-mac.txt "/tmp/out/Kloudray Studio/START HERE.txt"
           A="/tmp/out/Kloudray Studio/Kloudray Studio.app"; $P packaging/licenses.py "$A/Contents/Resources/LICENCES.txt"; codesign --force --deep -s - "$A"; codesign --verify --deep --strict "$A"
-          (du -sh "$A"; echo "source files inside: $(find "$A" -name '*.py' -o -name '*.cpp' | wc -l)"; echo "oldest macOS each part needs:"; find "$A" -type f | while read -r f; do file -b "$f" | grep -q Mach-O && otool -l "$f" | awk '/minos|LC_VERSION_MIN_MACOSX/{m=1} /minos/{print $2} /^ *version [0-9]/{if(v)print $2} {v=/LC_VERSION_MIN_MACOSX/||v&&/cmdsize/}'; done | sort | uniq -c) | tee qa/mac-build.txt
+          (du -sh "$A"; echo "source files inside: $(find "$A" -name '*.py' -o -name '*.cpp' | wc -l)"; find "$A" -name '*.py'; echo "oldest macOS each part needs:"; find "$A" -type f | while read -r f; do file -b "$f" | grep -q Mach-O && otool -l "$f" | awk '/minos|LC_VERSION_MIN_MACOSX/{m=1} /minos/{print $2} /^ *version [0-9]/{if(v)print $2} {v=/LC_VERSION_MIN_MACOSX/||v&&/cmdsize/}'; done | sort | uniq -c) | tee qa/mac-build.txt
           cd /tmp/out && zip -qry9 /tmp/Kloudray-Studio-Mac.zip "Kloudray Studio"; ls -l /tmp/*.zip
       - uses: actions/upload-artifact@v4
         with: {name: mac, path: /tmp/Kloudray-Studio-Mac.zip, compression-level: 0}
