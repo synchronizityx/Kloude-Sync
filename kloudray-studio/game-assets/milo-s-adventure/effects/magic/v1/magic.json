@@ -1,0 +1,42 @@
+{
+ "asset": "magic",
+ "type": "effect",
+ "frame_count": 8,
+ "frame_size": [
+  192,
+  192
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 14,
+ "loop": true,
+ "pivot": [
+  96,
+  96
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "magic-01.png",
+  "magic-02.png",
+  "magic-03.png",
+  "magic-04.png",
+  "magic-05.png",
+  "magic-06.png",
+  "magic-07.png",
+  "magic-08.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "sheet": "magic-sheet.png",
+ "columns": 8,
+ "rows": 1
+}

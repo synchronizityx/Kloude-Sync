@@ -1,0 +1,41 @@
+{
+ "asset": "milo-attack",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 3,
+ "gear": [],
+ "animation": "attack",
+ "frame_count": 5,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "fps": 14,
+ "loop": false,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-attack-sheet.png",
+ "columns": 5,
+ "rows": 1,
+ "frames": [
+  "frames/milo-attack-01.png",
+  "frames/milo-attack-02.png",
+  "frames/milo-attack-03.png",
+  "frames/milo-attack-04.png",
+  "frames/milo-attack-05.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "The hit lands on frame 3."
+}

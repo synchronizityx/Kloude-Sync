@@ -1,0 +1,25 @@
+{
+ "asset": "sign",
+ "type": "object",
+ "frame_count": 1,
+ "frame_size": [
+  128,
+  144
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  64,
+  137
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "sign.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

@@ -1,0 +1,39 @@
+{
+ "asset": "milo-jump",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "jump",
+ "frame_count": 4,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "fps": 12,
+ "loop": false,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-jump-sheet.png",
+ "columns": 4,
+ "rows": 1,
+ "frames": [
+  "frames/milo-jump-01.png",
+  "frames/milo-jump-02.png",
+  "frames/milo-jump-03.png",
+  "frames/milo-jump-04.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Drawn in place. The game moves the character up. Hold the last frame until it falls."
+}

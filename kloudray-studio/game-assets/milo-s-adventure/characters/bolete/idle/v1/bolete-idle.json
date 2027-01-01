@@ -1,0 +1,47 @@
+{
+ "asset": "bolete-idle",
+ "type": "animation",
+ "character": "bolete",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "idle",
+ "frame_count": 8,
+ "frame_size": [
+  208,
+  176
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 8,
+ "loop": true,
+ "pivot": [
+  104,
+  166
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "bolete-idle-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "frames": [
+  "frames/bolete-idle-01.png",
+  "frames/bolete-idle-02.png",
+  "frames/bolete-idle-03.png",
+  "frames/bolete-idle-04.png",
+  "frames/bolete-idle-05.png",
+  "frames/bolete-idle-06.png",
+  "frames/bolete-idle-07.png",
+  "frames/bolete-idle-08.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

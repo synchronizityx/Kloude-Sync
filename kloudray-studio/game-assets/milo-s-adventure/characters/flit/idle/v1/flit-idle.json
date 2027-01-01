@@ -1,0 +1,47 @@
+{
+ "asset": "flit-idle",
+ "type": "animation",
+ "character": "flit",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "idle",
+ "frame_count": 8,
+ "frame_size": [
+  160,
+  176
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 8,
+ "loop": true,
+ "pivot": [
+  80,
+  168
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "flit-idle-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "frames": [
+  "frames/flit-idle-01.png",
+  "frames/flit-idle-02.png",
+  "frames/flit-idle-03.png",
+  "frames/flit-idle-04.png",
+  "frames/flit-idle-05.png",
+  "frames/flit-idle-06.png",
+  "frames/flit-idle-07.png",
+  "frames/flit-idle-08.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

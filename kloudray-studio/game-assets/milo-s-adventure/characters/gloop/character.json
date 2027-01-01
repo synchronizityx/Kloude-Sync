@@ -1,0 +1,279 @@
+{
+ "id": "gloop",
+ "name": "Gloop",
+ "described": "A slime named Gloop",
+ "made": "2027-01-01",
+ "revision": 1,
+ "gear": [],
+ "recipe": {
+  "name": "Gloop",
+  "kind": "creature",
+  "flies": false,
+  "shapes": [
+   {
+    "kind": "ball",
+    "at": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "points": [],
+    "size": [
+     0.34,
+     0.25,
+     0.31
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#58b89a",
+    "glow": false,
+    "shine": 0.75,
+    "part": "body",
+    "mirror": false
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.0,
+     0.06,
+     0.0
+    ],
+    "points": [],
+    "size": [
+     0.355,
+     0.1,
+     0.325
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#3f9a80",
+    "glow": false,
+    "shine": 0.7,
+    "part": "body",
+    "mirror": false
+   },
+   {
+    "kind": "ball",
+    "at": [
+     -0.1,
+     0.36,
+     0.14
+    ],
+    "points": [],
+    "size": [
+     0.06,
+     0.035,
+     0.03
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     25.0
+    ],
+    "color": "#e9fff6",
+    "glow": true,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": false
+   },
+   {
+    "kind": "limb",
+    "at": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "points": [
+     0.0,
+     0.42,
+     0.0,
+     0.02,
+     0.55,
+     0.0,
+     0.12,
+     0.6,
+     0.0
+    ],
+    "size": [
+     0.018,
+     0.012
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#3f9a80",
+    "glow": false,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": false
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.14,
+     0.6,
+     0.0
+    ],
+    "points": [],
+    "size": [
+     0.045,
+     0.045,
+     0.045
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#ffd98a",
+    "glow": true,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": false
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.27,
+     0.24,
+     0.13
+    ],
+    "points": [],
+    "size": [
+     0.0455,
+     0.065,
+     0.052000000000000005
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#fbfaf5",
+    "glow": false,
+    "shine": 0.6,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.29925,
+     0.24,
+     0.1378
+    ],
+    "points": [],
+    "size": [
+     0.02925,
+     0.0403,
+     0.0325
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#3a2430",
+    "glow": false,
+    "shine": 0.8,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.32330000000000003,
+     0.2621,
+     0.1417
+    ],
+    "points": [],
+    "size": [
+     0.010400000000000001,
+     0.010400000000000001,
+     0.010400000000000001
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#ffffff",
+    "glow": true,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "limb",
+    "at": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "points": [
+     0.345,
+     0.13,
+     0.05,
+     0.36,
+     0.115,
+     0.0,
+     0.345,
+     0.13,
+     -0.05
+    ],
+    "size": [
+     0.012
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#22574a",
+    "glow": false,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": false
+   }
+  ]
+ },
+ "recipe_rig": 1,
+ "recipe_box": [
+  1.221,
+  1.063,
+  0.177
+ ],
+ "style": "storybook",
+ "animations": [
+  "idle",
+  "move"
+ ],
+ "history": [
+  {
+   "revision": 1,
+   "what": "created",
+   "on": "2027-01-01"
+  }
+ ],
+ "signature": "4a022991f5422ed8",
+ "proportions": {
+  "height_m": 1.063,
+  "frame": [
+   160,
+   160
+  ],
+  "pivot": [
+   80,
+   137
+  ],
+  "pixels_per_metre": 128
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "milo",
+ "name": "Milo",
+ "described": "Create a cheerful little explorer named Milo who can run and jump. He has a red jacket, a blue backpack, a teal scarf, goggles, curly chestnut hair and oversized boots. Give me a beautiful forest stage with layered backgrounds, some coins, a door, and a treasure chest.",
+ "made": "2027-01-01",
+ "revision": 3,
+ "gear": [],
+ "design": {
+  "rig": 1,
+  "kind": "human",
+  "height": 1.14,
+  "head": 1.0,
+  "width": 1.0,
+  "legs": 1.0,
+  "arms": 1.0,
+  "boots": 1.45,
+  "skin": "#c98a5f",
+  "hair": "curly",
+  "hair_color": "chestnut",
+  "eyes": "#2c5b8a",
+  "freckles": false,
+  "ears": "none",
+  "tail": "none",
+  "top": "jacket",
+  "top_color": "red",
+  "shirt_color": "cream",
+  "legs_color": "grey",
+  "boots_color": "brown",
+  "sole_color": "cream",
+  "gloves": "none",
+  "belt": "brown",
+  "hat": "none",
+  "hat_color": "brown",
+  "scarf": "teal",
+  "bag": "blue",
+  "goggles": "yes",
+  "cape": "none",
+  "badge": "leaf",
+  "badge_color": "gold",
+  "seed": 3122
+ },
+ "style": "storybook",
+ "chosen_for_you": [
+  "arms",
+  "badge",
+  "badge_color",
+  "belt",
+  "boots_color",
+  "cape",
+  "ears",
+  "eyes",
+  "freckles",
+  "gloves",
+  "hat",
+  "hat_color",
+  "head",
+  "kind",
+  "legs",
+  "legs_color",
+  "shirt_color",
+  "skin",
+  "sole_color",
+  "tail",
+  "width"
+ ],
+ "animations": [
+  "run",
+  "jump",
+  "backflip",
+  "skate",
+  "idle",
+  "climb",
+  "walk",
+  "fall",
+  "land",
+  "crouch",
+  "attack",
+  "hurt",
+  "celebrate"
+ ],
+ "history": [
+  {
+   "revision": 1,
+   "what": "created",
+   "on": "2027-01-01"
+  },
+  {
+   "revision": 2,
+   "what": "added skateboard",
+   "on": "2027-01-01"
+  },
+  {
+   "revision": 3,
+   "what": "removed skateboard",
+   "on": "2027-01-01"
+  }
+ ],
+ "signature": "d227a4827c4b6240",
+ "proportions": {
+  "height_m": 1.14,
+  "frame": [
+   256,
+   272
+  ],
+  "pivot": [
+   128,
+   246
+  ],
+  "pixels_per_metre": 128
+ }
+}

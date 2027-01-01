@@ -1,0 +1,25 @@
+{
+ "asset": "lamp",
+ "type": "object",
+ "frame_count": 1,
+ "frame_size": [
+  160,
+  272
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  80,
+  265
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "lamp.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

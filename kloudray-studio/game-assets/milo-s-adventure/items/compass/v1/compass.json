@@ -1,0 +1,26 @@
+{
+ "asset": "compass",
+ "type": "item",
+ "frame_count": 1,
+ "frame_size": [
+  72,
+  72
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  36,
+  36
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "compass.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "icon": "compass-icon.png"
+}

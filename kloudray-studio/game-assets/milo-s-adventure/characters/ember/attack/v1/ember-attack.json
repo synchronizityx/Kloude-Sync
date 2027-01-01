@@ -1,0 +1,43 @@
+{
+ "asset": "ember-attack",
+ "type": "animation",
+ "character": "ember",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "attack",
+ "frame_count": 6,
+ "frame_size": [
+  336,
+  240
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "fps": 12,
+ "loop": false,
+ "pivot": [
+  168,
+  217
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "ember-attack-sheet.png",
+ "columns": 6,
+ "rows": 1,
+ "frames": [
+  "frames/ember-attack-01.png",
+  "frames/ember-attack-02.png",
+  "frames/ember-attack-03.png",
+  "frames/ember-attack-04.png",
+  "frames/ember-attack-05.png",
+  "frames/ember-attack-06.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

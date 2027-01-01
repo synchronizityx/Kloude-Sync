@@ -1,0 +1,1128 @@
+{
+ "kloudray": "2.2",
+ "name": "Milo's Adventure",
+ "about": "",
+ "made": "2027-01-01",
+ "seed": 13489192,
+ "look": {
+  "art_style": "storybook",
+  "theme": "storybook",
+  "palette": {
+   "wood": "#8a5a33",
+   "wood2": "#5f3b22",
+   "stone": "#8d8a86",
+   "stone2": "#6b6a70",
+   "metal": "#c9963f",
+   "iron": "#5b6270",
+   "accent": "#c23a30",
+   "accent2": "#2f63b5",
+   "leaf": "#5c9a45",
+   "leaf2": "#3c7a4a",
+   "cloth": "#2a938f",
+   "paper": "#f1e2c0",
+   "glow": "#ffd98a",
+   "gem": "#4fc0d0",
+   "earth": "#7a4e33",
+   "grass": "#74ab46",
+   "ink": "#3a2430"
+  },
+  "target_resolution": [
+   1920,
+   1080
+  ],
+  "pixels_per_metre": {
+   "draft": 64,
+   "standard": 128,
+   "high": 256
+  },
+  "lighting": "sun from the upper left, soft sky light",
+  "perspective": "side view, no perspective",
+  "outline": "coloured, one shade darker than each part",
+  "texture": "hand-kneaded clay",
+  "animation": "in place, feet on the pivot, facing right"
+ },
+ "characters": [
+  "milo",
+  "flit",
+  "gloop",
+  "tock",
+  "ember",
+  "bolete"
+ ],
+ "assets": [
+  {
+   "id": "milo-run",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/run/v1",
+   "meta": "characters/milo/run/v1/milo-run.json",
+   "made": "2027-01-01 00:35"
+  },
+  {
+   "id": "milo-jump",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/jump/v1",
+   "meta": "characters/milo/jump/v1/milo-jump.json",
+   "made": "2027-01-01 00:35"
+  },
+  {
+   "id": "milo-backflip",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/backflip/v1",
+   "meta": "characters/milo/backflip/v1/milo-backflip.json",
+   "made": "2027-01-01 00:35"
+  },
+  {
+   "id": "milo-skate",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/skate/v1",
+   "meta": "characters/milo/skate/v1/milo-skate.json",
+   "made": "2027-01-01 00:36"
+  },
+  {
+   "id": "milo-idle",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/idle/v1",
+   "meta": "characters/milo/idle/v1/milo-idle.json",
+   "made": "2027-01-01 00:36"
+  },
+  {
+   "id": "milo-climb",
+   "kind": "animation",
+   "version": 1,
+   "current": false,
+   "folder": "characters/milo/climb/v1",
+   "meta": "characters/milo/climb/v1/milo-climb.json",
+   "made": "2027-01-01 00:36"
+  },
+  {
+   "id": "scene/forest-1",
+   "kind": "scene",
+   "version": 1,
+   "current": true,
+   "folder": "scenes/forest-1/v1",
+   "meta": "scenes/forest-1/v1/forest-1.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "object/chest",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/chest/v1",
+   "meta": "objects/chest/v1/chest.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "object/door",
+   "kind": "object",
+   "version": 1,
+   "current": false,
+   "folder": "objects/door/v1",
+   "meta": "objects/door/v1/door.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "item/coin",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/coin/v1",
+   "meta": "items/coin/v1/coin.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "object/crate",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/crate/v1",
+   "meta": "objects/crate/v1/crate.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "item/gem",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/gem/v1",
+   "meta": "items/gem/v1/gem.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "effect/smoke",
+   "kind": "effect",
+   "version": 1,
+   "current": true,
+   "folder": "effects/smoke/v1",
+   "meta": "effects/smoke/v1/smoke.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "menu/panel",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/panel/v1",
+   "meta": "menus/panel/v1/panel.json",
+   "made": "2027-01-01 00:38"
+  },
+  {
+   "id": "menu/button",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/button/v1",
+   "meta": "menus/button/v1/button.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "menu/bar_frame",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/bar_frame/v1",
+   "meta": "menus/bar_frame/v1/bar_frame.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "menu/bar_health",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/bar_health/v1",
+   "meta": "menus/bar_health/v1/bar_health.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "tiles/forest",
+   "kind": "tiles",
+   "version": 1,
+   "current": true,
+   "folder": "tiles/forest/v1",
+   "meta": "tiles/forest/v1/forest-tiles.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "font/clay-letters",
+   "kind": "font",
+   "version": 1,
+   "current": true,
+   "folder": "fonts/clay-letters/v1",
+   "meta": "fonts/clay-letters/v1/clay-letters.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "milo-climb",
+   "kind": "animation",
+   "version": 2,
+   "current": true,
+   "folder": "characters/milo/climb/v2",
+   "meta": "characters/milo/climb/v2/milo-climb.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "object/door",
+   "kind": "object",
+   "version": 2,
+   "current": true,
+   "folder": "objects/door/v2",
+   "meta": "objects/door/v2/door.json",
+   "made": "2027-01-01 00:39"
+  },
+  {
+   "id": "milo-walk",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/walk/v1",
+   "meta": "characters/milo/walk/v1/milo-walk.json",
+   "made": "2027-01-01 01:57"
+  },
+  {
+   "id": "milo-fall",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/fall/v1",
+   "meta": "characters/milo/fall/v1/milo-fall.json",
+   "made": "2027-01-01 01:57"
+  },
+  {
+   "id": "milo-land",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/land/v1",
+   "meta": "characters/milo/land/v1/milo-land.json",
+   "made": "2027-01-01 01:57"
+  },
+  {
+   "id": "milo-crouch",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/crouch/v1",
+   "meta": "characters/milo/crouch/v1/milo-crouch.json",
+   "made": "2027-01-01 01:57"
+  },
+  {
+   "id": "milo-attack",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/attack/v1",
+   "meta": "characters/milo/attack/v1/milo-attack.json",
+   "made": "2027-01-01 01:57"
+  },
+  {
+   "id": "milo-hurt",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/hurt/v1",
+   "meta": "characters/milo/hurt/v1/milo-hurt.json",
+   "made": "2027-01-01 01:57"
+  },
+  {
+   "id": "milo-celebrate",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/milo/celebrate/v1",
+   "meta": "characters/milo/celebrate/v1/milo-celebrate.json",
+   "made": "2027-01-01 01:57"
+  },
+  {
+   "id": "scene/forest-2",
+   "kind": "scene",
+   "version": 1,
+   "current": true,
+   "folder": "scenes/forest-2/v1",
+   "meta": "scenes/forest-2/v1/forest-2.json",
+   "made": "2027-01-01 02:00"
+  },
+  {
+   "id": "scene/forest-3",
+   "kind": "scene",
+   "version": 1,
+   "current": true,
+   "folder": "scenes/forest-3/v1",
+   "meta": "scenes/forest-3/v1/forest-3.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "object/ladder",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/ladder/v1",
+   "meta": "objects/ladder/v1/ladder.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "object/barrel",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/barrel/v1",
+   "meta": "objects/barrel/v1/barrel.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "object/lamp",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/lamp/v1",
+   "meta": "objects/lamp/v1/lamp.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "object/sign",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/sign/v1",
+   "meta": "objects/sign/v1/sign.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "object/mushroom",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/mushroom/v1",
+   "meta": "objects/mushroom/v1/mushroom.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "object/rock",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/rock/v1",
+   "meta": "objects/rock/v1/rock.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "object/bush",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/bush/v1",
+   "meta": "objects/bush/v1/bush.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "item/heart",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/heart/v1",
+   "meta": "items/heart/v1/heart.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "item/key",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/key/v1",
+   "meta": "items/key/v1/key.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "item/star",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/star/v1",
+   "meta": "items/star/v1/star.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "item/compass",
+   "kind": "item",
+   "version": 1,
+   "current": true,
+   "folder": "items/compass/v1",
+   "meta": "items/compass/v1/compass.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "menu/dialog",
+   "kind": "menu",
+   "version": 1,
+   "current": true,
+   "folder": "menus/dialog/v1",
+   "meta": "menus/dialog/v1/dialog.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "effect/magic",
+   "kind": "effect",
+   "version": 1,
+   "current": true,
+   "folder": "effects/magic/v1",
+   "meta": "effects/magic/v1/magic.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "effect/sparks",
+   "kind": "effect",
+   "version": 1,
+   "current": true,
+   "folder": "effects/sparks/v1",
+   "meta": "effects/sparks/v1/sparks.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "effect/impact",
+   "kind": "effect",
+   "version": 1,
+   "current": true,
+   "folder": "effects/impact/v1",
+   "meta": "effects/impact/v1/impact.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "flit-idle",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/flit/idle/v1",
+   "meta": "characters/flit/idle/v1/flit-idle.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "flit-move",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/flit/move/v1",
+   "meta": "characters/flit/move/v1/flit-move.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "gloop-idle",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/gloop/idle/v1",
+   "meta": "characters/gloop/idle/v1/gloop-idle.json",
+   "made": "2027-01-01 02:01"
+  },
+  {
+   "id": "gloop-move",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/gloop/move/v1",
+   "meta": "characters/gloop/move/v1/gloop-move.json",
+   "made": "2027-01-01 02:02"
+  },
+  {
+   "id": "tock-idle",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/tock/idle/v1",
+   "meta": "characters/tock/idle/v1/tock-idle.json",
+   "made": "2027-01-01 02:02"
+  },
+  {
+   "id": "tock-celebrate",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/tock/celebrate/v1",
+   "meta": "characters/tock/celebrate/v1/tock-celebrate.json",
+   "made": "2027-01-01 02:02"
+  },
+  {
+   "id": "ember-idle",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/ember/idle/v1",
+   "meta": "characters/ember/idle/v1/ember-idle.json",
+   "made": "2027-01-01 02:02"
+  },
+  {
+   "id": "ember-move",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/ember/move/v1",
+   "meta": "characters/ember/move/v1/ember-move.json",
+   "made": "2027-01-01 02:02"
+  },
+  {
+   "id": "ember-attack",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/ember/attack/v1",
+   "meta": "characters/ember/attack/v1/ember-attack.json",
+   "made": "2027-01-01 02:03"
+  },
+  {
+   "id": "bolete-idle",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/bolete/idle/v1",
+   "meta": "characters/bolete/idle/v1/bolete-idle.json",
+   "made": "2027-01-01 02:03"
+  },
+  {
+   "id": "bolete-move",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/bolete/move/v1",
+   "meta": "characters/bolete/move/v1/bolete-move.json",
+   "made": "2027-01-01 02:03"
+  },
+  {
+   "id": "bolete-attack",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/bolete/attack/v1",
+   "meta": "characters/bolete/attack/v1/bolete-attack.json",
+   "made": "2027-01-01 02:03"
+  },
+  {
+   "id": "bolete-hurt",
+   "kind": "animation",
+   "version": 1,
+   "current": true,
+   "folder": "characters/bolete/hurt/v1",
+   "meta": "characters/bolete/hurt/v1/bolete-hurt.json",
+   "made": "2027-01-01 02:03"
+  },
+  {
+   "id": "object/stump-house",
+   "kind": "object",
+   "version": 1,
+   "current": true,
+   "folder": "objects/stump-house/v1",
+   "meta": "objects/stump-house/v1/stump-house.json",
+   "made": "2027-01-01 02:03"
+  },
+  {
+   "id": "milo-run",
+   "kind": "animation",
+   "version": 2,
+   "current": false,
+   "folder": "characters/milo/run/v2",
+   "meta": "characters/milo/run/v2/milo-run.json",
+   "made": "2027-01-01 02:03"
+  },
+  {
+   "id": "milo-run",
+   "kind": "animation",
+   "version": 3,
+   "current": false,
+   "folder": "characters/milo/run/v3",
+   "meta": "characters/milo/run/v3/milo-run.json",
+   "made": "2027-01-01 02:05"
+  },
+  {
+   "id": "milo-run",
+   "kind": "animation",
+   "version": 4,
+   "current": false,
+   "folder": "characters/milo/run/v4",
+   "meta": "characters/milo/run/v4/milo-run.json",
+   "made": "2027-01-01 02:05"
+  }
+ ],
+ "recipes": {
+  "stump-house": {
+   "recipe": {
+    "name": "Stump House",
+    "kind": "object",
+    "flies": false,
+    "shapes": [
+     {
+      "kind": "limb",
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "points": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.45,
+       0.0,
+       0.03,
+       0.9,
+       0.0
+      ],
+      "size": [
+       0.52,
+       0.42,
+       0.4
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#8a5f3c",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.03,
+       0.93,
+       0.0
+      ],
+      "points": [],
+      "size": [
+       0.4,
+       0.04,
+       0.38
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#c79863",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "limb",
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "points": [
+       0.3,
+       0.1,
+       0.2,
+       0.5,
+       0.03,
+       0.3,
+       0.72,
+       0.0,
+       0.36
+      ],
+      "size": [
+       0.14,
+       0.09,
+       0.03
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#8a5f3c",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "limb",
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "points": [
+       -0.3,
+       0.1,
+       0.2,
+       -0.52,
+       0.03,
+       0.28,
+       -0.74,
+       0.0,
+       0.3
+      ],
+      "size": [
+       0.14,
+       0.09,
+       0.03
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#8a5f3c",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "spike",
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "points": [
+       0.03,
+       0.86,
+       0.0,
+       0.1,
+       1.72,
+       0.0
+      ],
+      "size": [
+       0.62
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#b5472f",
+      "glow": false,
+      "shine": 0.2,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.03,
+       0.95,
+       0.0
+      ],
+      "points": [],
+      "size": [
+       0.6,
+       0.12,
+       0.56
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#b5472f",
+      "glow": false,
+      "shine": 0.2,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.3,
+       1.1,
+       0.36
+      ],
+      "points": [],
+      "size": [
+       0.09,
+       0.07,
+       0.05
+      ],
+      "turn": [
+       30.0,
+       0.0,
+       0.0
+      ],
+      "color": "#f3e3c3",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       -0.16,
+       1.22,
+       0.3
+      ],
+      "points": [],
+      "size": [
+       0.08,
+       0.07,
+       0.05
+      ],
+      "turn": [
+       30.0,
+       0.0,
+       0.0
+      ],
+      "color": "#f3e3c3",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.12,
+       1.42,
+       0.19
+      ],
+      "points": [],
+      "size": [
+       0.06,
+       0.06,
+       0.04
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#f3e3c3",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.08,
+       0.33,
+       0.41
+      ],
+      "points": [],
+      "size": [
+       0.19,
+       0.3,
+       0.07
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#4f7d8c",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.08,
+       0.33,
+       0.44
+      ],
+      "points": [],
+      "size": [
+       0.15,
+       0.25,
+       0.06
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#3f6674",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.18,
+       0.33,
+       0.505
+      ],
+      "points": [],
+      "size": [
+       0.022,
+       0.022,
+       0.022
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#e0b04a",
+      "glow": false,
+      "shine": 0.8,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       -0.24,
+       0.56,
+       0.34
+      ],
+      "points": [],
+      "size": [
+       0.09,
+       0.1,
+       0.04
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#ffd98a",
+      "glow": true,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "at": [
+       -0.24,
+       0.56,
+       0.365
+      ],
+      "points": [],
+      "size": [
+       0.1,
+       0.02
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#5d4028",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "limb",
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "points": [
+       -0.24,
+       0.47,
+       0.385,
+       -0.24,
+       0.65,
+       0.385
+      ],
+      "size": [
+       0.012
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#5d4028",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "limb",
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "points": [
+       -0.3,
+       1.0,
+       -0.1,
+       -0.34,
+       1.35,
+       -0.1
+      ],
+      "size": [
+       0.07,
+       0.06
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#7b7f83",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ring",
+      "at": [
+       -0.34,
+       1.35,
+       -0.1
+      ],
+      "points": [],
+      "size": [
+       0.06,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "color": "#5f6367",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       0.44,
+       0.05,
+       0.36
+      ],
+      "points": [],
+      "size": [
+       0.16,
+       0.1,
+       0.12
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#5e8a3a",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     },
+     {
+      "kind": "ball",
+      "at": [
+       -0.5,
+       0.06,
+       0.38
+      ],
+      "points": [],
+      "size": [
+       0.17,
+       0.12,
+       0.12
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "color": "#6f9c46",
+      "glow": false,
+      "shine": 0.15,
+      "part": "body",
+      "mirror": false
+     }
+    ]
+   },
+   "box": [
+    1.816,
+    1.824,
+    0.06
+   ]
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "asset": "forest-3",
+ "type": "scene",
+ "title": "Old grove",
+ "place": "forest",
+ "stage": 3,
+ "time_of_day": "dusk",
+ "canvas": [
+  1920,
+  1080
+ ],
+ "quality": "standard",
+ "layers": [
+  {
+   "name": "sky",
+   "order": 0,
+   "file": "forest-3-1-sky.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "scroll_speed": 0.05,
+   "repeats_sideways": true,
+   "joint": 0.35,
+   "transparent": false,
+   "in_front_of_player": false
+  },
+  {
+   "name": "far",
+   "order": 1,
+   "file": "forest-3-2-far.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "scroll_speed": 0.25,
+   "repeats_sideways": true,
+   "joint": 0.24,
+   "transparent": true,
+   "in_front_of_player": false
+  },
+  {
+   "name": "mid",
+   "order": 2,
+   "file": "forest-3-3-mid.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "scroll_speed": 0.55,
+   "repeats_sideways": true,
+   "joint": 0.43,
+   "transparent": true,
+   "in_front_of_player": false
+  },
+  {
+   "name": "near",
+   "order": 3,
+   "file": "forest-3-4-near.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "scroll_speed": 0.85,
+   "repeats_sideways": true,
+   "joint": 0.5,
+   "transparent": true,
+   "in_front_of_player": false
+  },
+  {
+   "name": "front",
+   "order": 4,
+   "file": "forest-3-5-front.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "scroll_speed": 1.25,
+   "repeats_sideways": true,
+   "joint": 0.73,
+   "transparent": true,
+   "in_front_of_player": true
+  }
+ ],
+ "ground_line": 0.879,
+ "pixels_per_metre": 128.0,
+ "preview": "forest-3-preview.png",
+ "empty": true,
+ "note": "Scroll speeds are suggestions: 1 moves with the ground. ground_line is where feet stand, as a share of the height from the top."
+}

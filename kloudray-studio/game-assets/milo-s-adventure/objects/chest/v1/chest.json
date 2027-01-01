@@ -1,0 +1,36 @@
+{
+ "asset": "chest",
+ "type": "object",
+ "frame_count": 5,
+ "frame_size": [
+  144,
+  144
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "fps": 10,
+ "loop": false,
+ "pivot": [
+  72,
+  137
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "chest-01.png",
+  "chest-02.png",
+  "chest-03.png",
+  "chest-04.png",
+  "chest-05.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Frame 1 is closed, the last is open.",
+ "sheet": "chest-sheet.png",
+ "columns": 5,
+ "rows": 1
+}

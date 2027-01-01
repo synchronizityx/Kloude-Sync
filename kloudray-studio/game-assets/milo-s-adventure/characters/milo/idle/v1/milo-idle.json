@@ -1,0 +1,47 @@
+{
+ "asset": "milo-idle",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 3,
+ "gear": [],
+ "animation": "idle",
+ "frame_count": 8,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 8,
+ "loop": true,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-idle-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "frames": [
+  "frames/milo-idle-01.png",
+  "frames/milo-idle-02.png",
+  "frames/milo-idle-03.png",
+  "frames/milo-idle-04.png",
+  "frames/milo-idle-05.png",
+  "frames/milo-idle-06.png",
+  "frames/milo-idle-07.png",
+  "frames/milo-idle-08.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

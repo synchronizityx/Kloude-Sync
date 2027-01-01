@@ -1,0 +1,47 @@
+{
+ "asset": "tock-celebrate",
+ "type": "animation",
+ "character": "tock",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "celebrate",
+ "frame_count": 8,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 12,
+ "loop": true,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "tock-celebrate-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "frames": [
+  "frames/tock-celebrate-01.png",
+  "frames/tock-celebrate-02.png",
+  "frames/tock-celebrate-03.png",
+  "frames/tock-celebrate-04.png",
+  "frames/tock-celebrate-05.png",
+  "frames/tock-celebrate-06.png",
+  "frames/tock-celebrate-07.png",
+  "frames/tock-celebrate-08.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

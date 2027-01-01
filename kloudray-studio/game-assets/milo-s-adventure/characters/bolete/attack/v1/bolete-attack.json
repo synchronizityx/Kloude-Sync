@@ -1,0 +1,43 @@
+{
+ "asset": "bolete-attack",
+ "type": "animation",
+ "character": "bolete",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "attack",
+ "frame_count": 6,
+ "frame_size": [
+  208,
+  176
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "fps": 12,
+ "loop": false,
+ "pivot": [
+  104,
+  166
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "bolete-attack-sheet.png",
+ "columns": 6,
+ "rows": 1,
+ "frames": [
+  "frames/bolete-attack-01.png",
+  "frames/bolete-attack-02.png",
+  "frames/bolete-attack-03.png",
+  "frames/bolete-attack-04.png",
+  "frames/bolete-attack-05.png",
+  "frames/bolete-attack-06.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kloudray Studio</title>
+<link rel="icon" href="data:,">
+<style>
+/* Neutral grey, like a colour-grading room, so the page never tints your art. White = quick. Tungsten = gets lit again, slower. */
+:root { color-scheme: dark; --room: #5b5d5f; --desk: #434547; --slot: #2a2b2d; --ink: #f4f4f2; --soft: #d3d5d6; --line: #75787a; --lamp: #ffb65c; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--room); color: var(--ink); font: 16px/1.4 Bahnschrift, "DIN Alternate", "Roboto Condensed", Barlow, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 3px; background: var(--desk); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+button.main, button[aria-pressed=true] { background: var(--ink); color: #1d1e1f; border-color: var(--ink); font-weight: 600; }
+button.plain { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; }
+input[type=text], input[type=password], textarea { width: 100%; min-height: 48px; padding: 10px 14px; background: var(--slot); border: 1px solid var(--line); border-radius: 3px; }
+::placeholder { color: #b4b7b9; opacity: 1; }
+:focus-visible { outline: 3px solid #9fd0ff; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.soft { color: var(--soft); font-size: 14px; }
+header { display: flex; align-items: center; gap: 10px; padding: 10px 20px; flex-wrap: wrap; }
+header h1 { font-size: 19px; font-weight: 600; margin-right: 8px; }
+header .gap { flex: 1; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 348px; gap: 20px; padding: 0 20px 48px; align-items: start; }
+#view { position: relative; background: #4a4c4e; }
+#view canvas { display: block; width: 100%; height: min(54vh, 560px); }
+#cap { position: absolute; left: 0; bottom: 0; padding: 7px 14px; background: var(--slot); font-size: 14px; }
+#say { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+#say textarea { font-size: 21px; line-height: 1.35; min-height: 62px; resize: none; }
+#say button { font-size: 18px; padding: 0 24px; }
+#tips { display: flex; gap: 2px 4px; flex-wrap: wrap; margin-top: 4px; }
+#tips button { font-size: 14px; text-align: left; }
+#busy { margin-top: 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+#bar { grid-column: 1 / -1; height: 6px; background: var(--slot); }
+#bar i { display: block; height: 100%; width: 0; background: var(--lamp); transition: width .3s; }
+#log { list-style: none; margin-top: 10px; font-size: 15px; max-height: 130px; overflow-y: auto; }
+#log li { padding: 2px 0; overflow-wrap: anywhere; }
+#log .trouble { color: var(--lamp); }
+#shelf section { margin-top: 26px; }
+#shelf h2 { font-size: 19px; font-weight: 600; }
+#shelf .about { max-width: 70ch; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.card { width: 108px; padding: 0; min-height: 0; text-align: left; background: var(--slot); display: block; }
+.card canvas { display: block; width: 100%; height: 96px; background: #515355; }
+.card span { display: block; padding: 5px 8px 6px; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.card.wide { width: 196px; }
+.card[aria-pressed=true] { outline: 3px solid var(--ink); border-color: var(--ink); background: var(--ink); color: #1d1e1f; }
+.add { font-size: 14px; min-height: 36px; padding: 0 10px; background: none; }
+aside { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; background: var(--desk); padding: 16px; }
+aside h2 { font-size: 21px; font-weight: 600; line-height: 1.2; }
+aside h3 { font-weight: 600; margin: 18px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+aside h3 .soft { font-weight: 400; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.picks button { padding: 0 8px; font-size: 15px; background: var(--room); min-height: 42px; line-height: 1.15; }
+.picks button[aria-pressed=true] { background: var(--ink); }
+.picks .slow { box-shadow: inset 4px 0 0 var(--lamp); }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); background: none; }
+#save { display: grid; gap: 6px; margin-top: 14px; }
+#save p { margin-bottom: 4px; }
+dialog { width: min(540px, calc(100vw - 24px)); background: var(--desk); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 22px; }
+dialog::backdrop { background: rgb(30 31 32 / .7); }
+dialog h2 { font-size: 23px; font-weight: 600; margin-bottom: 8px; }
+dialog form, dialog .stack { display: grid; gap: 12px; margin-top: 14px; }
+dialog ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+dialog a { color: inherit; }
+dialog label { display: grid; gap: 4px; }
+dialog select { width: 100%; }
+dialog .foot { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.wrong { color: var(--lamp); }
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 0 12px 40px; gap: 14px; }
+  header { padding: 8px 12px; }
+  header h1 { width: 100%; }
+  #view { margin: 0 -12px; }
+  #view canvas { height: 40vh; }
+  aside { position: static; max-height: none; }
+  #left { display: contents; }
+  #top { order: 1; } aside { order: 2; } #shelf { order: 3; }
+  #shelf section:first-child { margin-top: 8px; }
+  #say textarea { font-size: 18px; }
+  .card { width: calc((100vw - 40px) / 3); } .card.wide { width: calc((100vw - 32px) / 2); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kloudray Studio</h1>
+  <select id="games" aria-label="Open a game"></select>
+  <button id="new">New game</button>
+  <span class="gap"></span>
+  <select id="quality" aria-label="Quality"><option value="draft">Fast</option><option value="standard">Normal quality</option><option value="high">Best, slow</option></select>
+  <button id="play">Play it</button>
+  <button id="folder">Open folder</button>
+  <button id="export">Export game pack</button>
+  <button id="claude"></button>
+</header>
+<main>
+  <div id="left">
+    <div id="top">
+      <div id="view"><canvas id="big" role="img"></canvas><p id="cap"></p></div>
+      <form id="say"><textarea id="words" rows="2" aria-label="Tell Kloudray what to make" placeholder="Tell Kloudray what to make, and name it"></textarea><button class="main">Make it</button></form>
+      <div id="tips"></div>
+      <div id="busy" hidden><p><b id="what"></b> <span class="soft" id="step"></span></p><button id="stop">Stop</button><div id="bar"><i></i></div><p class="soft" id="wait"></p></div>
+      <ul id="log" aria-live="polite"></ul>
+    </div>
+    <div id="shelf"></div>
+  </div>
+  <aside id="side" aria-label="Change how it looks"></aside>
+</main>
+
+<dialog id="dnew"><h2>Start a new game</h2><p>It gets its own folder. Everything in your other games stays where it is.</p>
+  <form method="dialog"><label>Name<input type="text" name="name" maxlength="60" autocomplete="off"></label>
+  <label>What is it about? <input type="text" name="about" maxlength="400" autocomplete="off" placeholder="One line is enough. You can leave it empty."></label>
+  <label>Menu theme<select name="theme"></select></label>
+  <p class="wrong" hidden></p><div class="foot"><button type="button" class="shut">Cancel</button><button class="main">Start game</button></div></form></dialog>
+
+<dialog id="dkey"><h2>Connect Claude</h2>
+  <p>With Claude, Kloudray understands anything you type and can sculpt new things like monsters, cars and food. Without it, the built-in word list does people, moves, gear, places and items.</p>
+  <div class="stack" id="on"><p id="spent"></p><div class="foot"><button id="forget">Disconnect and delete the key</button></div></div>
+  <form><ol id="how"><li>Open <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">platform.claude.com</a>, sign in, and add a little credit under Billing. This is separate from a Claude subscription.</li><li>Set a monthly spend limit there, so it can never surprise you.</li><li>Press Create key, copy it, and paste it here.</li></ol>
+  <label id="paste">Your key<input type="password" name="key" autocomplete="off" spellcheck="false" placeholder="sk-ant-"></label>
+  <label>Which Claude<select name="model"></select></label>
+  <p class="soft">The key is saved on this computer only, outside your game folders, and is sent to nobody but Anthropic.</p>
+  <p class="wrong" hidden></p><div class="foot"><button type="button" class="shut">Close</button><button class="main">Test and save</button></div></form></dialog>
+
+<script>
+"use strict";
+const KEY = new URLSearchParams(location.search).get("key") || "", $ = s => document.querySelector(s);
+let S = null, pick = null, back = null, tried = null, style = "", filter = "", amount = 1, seen = 0, change = -1, first = true, waiting = false;
+const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); for (const k in p) if (k.includes("-")) e.setAttribute(k, p[k]); e.append(...c); return e; };
+async function call(path, body) {
+  let r;
+  try { r = await fetch("/api/" + path, { method: body ? "POST" : "GET", headers: { "X-Key": KEY, "Content-Type": "application/json" }, body: body && JSON.stringify(body) }); }
+  catch { throw Error("Kloudray Studio was closed. Start it again and reload this page."); }
+  const a = await r.json();
+  if (!r.ok) throw Error(a.error || "That did not work.");
+  return a;
+}
+const note = (text, kind) => { const l = $("#log"); l.append(el("li", { textContent: text, className: kind || "" })); while (l.children.length > 30) l.firstChild.remove(); l.scrollTop = 1e6; };
+const go = (path, body) => call(path, body).then(r => { poll(); return r; }).catch(e => note(e.message, "trouble"));
+
+/* ---- pictures */
+const pics = new Map(), pic = f => { if (!pics.has(f)) { const i = new Image(); i.src = f + "?key=" + encodeURIComponent(KEY); pics.set(f, i); } return pics.get(f); };
+const ready = i => i.complete && i.naturalWidth > 0, file = f => `/game/${S.project.id}/${f}`;
+const asset = id => S.project && S.project.assets.find(a => a.id === id), person = id => S.project && S.project.characters.find(c => c.id === id);
+const crisp = a => a.pixel_art || a.style === "pixel16" || a.filter === "blocks" || a.filter === "dots";
+function frame(a, t) {  // the part of the sheet to show now
+  if (!a.frame_size) return null;
+  const n = a.frame_count || 1, k = a.fps ? Math.floor(t * a.fps) : Math.floor(t / .9), f = a.loop || !a.fps ? k % n : Math.min(k % (n + a.fps), n - 1);
+  const c = a.columns || 1;
+  return [f % c * a.frame_size[0], Math.floor(f / c) * a.frame_size[1], ...a.frame_size];
+}
+function fit(c) { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (w && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; } return c.getContext("2d"); }
+function small(c, a, t) {
+  const g = fit(c), i = pic(file(a.picture)); g.clearRect(0, 0, c.width, c.height);
+  if (!ready(i)) return;
+  const r = frame(a, t) || [0, 0, i.naturalWidth, i.naturalHeight], wide = a.kind === "scene", tall = a.character && a.frame_size[1] > 200, s = (wide ? Math.max : Math.min)(c.width / r[2], c.height / r[3]) * (wide ? 1 : tall ? 1.3 : .94);
+  g.imageSmoothingEnabled = !crisp(a);
+  g.drawImage(i, ...r, (c.width - r[2] * s) / 2, (c.height - r[3] * s) / 2, r[2] * s, r[3] * s);
+}
+function big(t) {
+  const c = $("#big"), g = fit(c), W = c.width, H = c.height; g.clearRect(0, 0, W, H);
+  if (!S || !S.project || !pick) return;
+  const who = pick.person && person(pick.person), a = who ? { kind: "animation", picture: who.picture, frame_size: who.size, frame_count: 1, pivot: [who.size[0] / 2, who.size[1] - 26], pixels_per_metre: 128 } : asset(pick.id);
+  if (!a) return;
+  const T = tried && tried.id === pick.id ? { ...a, ...tried, filter: tried.filter || a.filter, style: tried.style || a.style } : null, img = pic(T ? "/try/" + tried.file : file(a.picture)), flat = ["menu", "tiles", "font", "atlas"].includes(a.kind);
+  const room = a.kind === "scene" ? (T ? null : a) : flat ? null : asset(back);
+  if (a.kind === "scene" && T) { if (ready(img)) { const s = Math.max(W / img.naturalWidth, H / img.naturalHeight); g.drawImage(img, (W - img.naturalWidth * s) / 2, H - img.naturalHeight * s, img.naturalWidth * s, img.naturalHeight * s); } return; }
+  const q = T || a, [fw, fh] = a.frame_size || [0, 0], m = fh / (a.pixels_per_metre || 128), stand = ["animation", "object"].includes(a.kind);
+  const zoom = a.kind === "scene" ? Math.max(W / 1920, H / 1080) : Math.min(H * (stand ? .62 : .5) / (Math.max(m, .7) * 128), W * .8 / Math.max(fw / (a.pixels_per_metre || 128) * 128, 1));
+  const step = /about ([\d.]+) m/.exec(a.note || ""), speed = a.kind === "scene" ? .9 : step && /run|walk|skate|move/.test(a.animation || "") ? step[1] * a.fps : 0;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, floor = a.kind === "scene" ? H - 1080 * zoom * (1 - room.ground_line) : H * .84;
+  const layer = l => { const i = pic(file(l.file)); if (!ready(i)) return; const k = zoom * 1080 / i.naturalHeight, w = i.naturalWidth * k, y = floor - room.ground_line * 1080 * zoom; let x = -((still ? 0 : t * speed * 128 * zoom * l.speed) % w) - (w - W) / 2 * (w > W); while (x > 0) x -= w; for (; x < W; x += w) g.drawImage(i, x, y, w + 1, i.naturalHeight * k); };
+  if (room) { const sky = room.layers[0] && pic(file(room.layers[0].file)); if (sky && ready(sky)) { const s = Math.max(W / sky.naturalWidth, H / sky.naturalHeight); g.drawImage(sky, 0, 0, sky.naturalWidth * s, sky.naturalHeight * s); } room.layers.filter(l => !l.front).forEach(layer); }
+  if (a.kind !== "scene" && ready(img)) {
+    g.imageSmoothingEnabled = !crisp(q);
+    const r = frame(q, t) || [0, 0, img.naturalWidth, img.naturalHeight];
+    if (flat || !a.pivot) { const s = Math.min(W * .9 / r[2], H * .86 / r[3], 3); g.drawImage(img, ...r, (W - r[2] * s) / 2, (H - r[3] * s) / 2, r[2] * s, r[3] * s); }
+    else { const s = zoom * 128 / (a.pixels_per_metre || 128), y = stand ? floor : H * .52; g.drawImage(img, ...r, W / 2 - a.pivot[0] * s, y - a.pivot[1] * s, r[2] * s, r[3] * s); }
+    g.imageSmoothingEnabled = true;
+  }
+  if (room) room.layers.filter(l => l.front).forEach(layer);
+}
+const near = new Set(), eye = new IntersectionObserver(l => l.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)), { rootMargin: "80px" });
+let last = 0;
+function tick(ms) { requestAnimationFrame(tick); if (ms - last < 30) return; last = ms; const t = ms / 1000; big(t); for (const c of near) if (c.isConnected) small(c, c.art, t); else near.delete(c); }
+
+/* ---- shelf */
+function card(a, label) {
+  const c = el("canvas", { "aria-hidden": "true" }); c.art = a; eye.observe(c);
+  const on = pick && (a.who ? pick.person === a.who : pick.id === a.id && !pick.person);
+  return el("button", { className: "card" + (a.kind === "scene" || a.kind === "font" ? " wide" : ""), "aria-pressed": String(!!on), onclick: () => choose(a.who ? { person: a.who } : { id: a.id }) }, c, el("span", { textContent: label || a.name }));
+}
+function shelf() {
+  const box = $("#shelf"), P = S.project; near.clear(); eye.disconnect(); box.replaceChildren();
+  if (!P) return box.append(el("section", {}, el("h2", { textContent: "No game yet" }), el("p", { textContent: "Press New game, give it a name, then tell Kloudray who lives in it." })));
+  for (const c of P.characters) {
+    const mine = P.assets.filter(a => a.character === c.id), row = el("div", { className: "row" }, card({ who: c.id, picture: c.picture, kind: "person" }, c.name), ...mine.map(a => card(a, a.name)));
+    const more = el("div", { className: "row" }, ...c.can.map(m => el("button", { className: "add", textContent: "Add " + m, onclick: () => go("move", { id: c.id, move: m }) })));
+    box.append(el("section", {}, el("h2", { textContent: c.name }), ...(c.about ? [el("p", { className: "soft about", textContent: c.about })] : []), row, more));
+  }
+  for (const [title, kinds] of [["Places", ["scene", "tiles"]], ["Things", ["object", "item", "effect"]], ["Menus and letters", ["menu", "font", "atlas"]]]) {
+    const l = P.assets.filter(a => kinds.includes(a.kind));
+    if (l.length) box.append(el("section", {}, el("h2", { textContent: title }), el("div", { className: "row" }, ...l.map(a => card(a, a.kind === "tiles" ? a.name + "" : a.name)))));
+  }
+  if (!P.characters.length && !P.assets.length) box.append(el("section", {}, el("h2", { textContent: "An empty game" }), el("p", { textContent: "Start with a person. They keep their face, clothes and name for the whole game." })));
+}
+function choose(p) { pick = p; tried = null; style = filter = ""; amount = 1; const a = p && asset(p.id); if (a && a.kind === "scene") back = a.id; shelf(); side(); }
+
+/* ---- looks */
+function side() {
+  const box = $("#side"), a = pick && asset(pick.id), who = pick && pick.person && person(pick.person); box.replaceChildren(); caption();
+  if (who) {
+    const m = S.project.assets.find(x => x.character === who.id);
+    return box.append(el("h2", { textContent: who.name }), el("p", { className: "soft", textContent: who.gear.length ? "Carries " + who.gear.join(", ").replaceAll("_", " ") : who.creature ? "A creature. It always looks the same." : "Saved. Every move uses exactly this design." }), ...(m ? [el("p", { style: "margin-top:14px", textContent: "To try styles and filters, tap one of the moves." })] : [el("p", { style: "margin-top:14px", textContent: `Add a move to ${who.name}, then you can try styles and filters on it.` })]));
+  }
+  if (!a) return box.append(el("h2", { textContent: "Styles and filters" }), el("p", { className: "soft", textContent: "Make something or tap something, then change how it looks here." }));
+  const mate = a.character && person(a.character), scene = a.kind === "scene", plain = ["tiles", "font", "atlas"].includes(a.kind);
+  box.append(el("h2", { textContent: mate ? `${mate.name}, ${a.name.toLowerCase()}` : a.name }));
+  const now = [a.style && title(S.styles, a.style), a.filter && title(S.filters, a.filter)].filter(Boolean).join(" with ");
+  box.append(el("p", { className: "soft", textContent: now ? "Now: " + now : "Now: the original look" }));
+  const set = (k, v) => () => { if (k === "style") style = style === v ? "" : v; else filter = filter === v ? "" : v; tried = null; side(); ask(); };
+  const b = (k, x) => el("button", { textContent: x.title, title: x.about || "", className: x.quick === false ? "slow" : "", "aria-pressed": String((k === "style" ? style : filter) === x.id), onclick: set(k, x.id) });
+  if (!plain) box.append(el("h3", {}, scene ? "Time of day" : "Style"), el("div", { className: "picks" }, ...(scene ? S.times.map(t => ({ id: t, title: t[0].toUpperCase() + t.slice(1), quick: false })) : S.styles).map(x => b("style", x))), el("p", { className: "soft", style: "margin-top:6px", textContent: "An orange edge means it gets lit again, which takes longer." }));
+  box.append(el("h3", {}, "Filter"), el("div", { className: "picks" }, ...S.filters.map(x => b("filter", x))));
+  if (filter) { const r = el("input", { type: "range", min: 0, max: 100, value: amount * 100, "aria-label": "Filter strength", onchange: () => { amount = r.value / 100; ask(); }, oninput: () => { n.textContent = r.value + "%"; } }), n = el("span", { className: "soft", textContent: Math.round(amount * 100) + "%" }); box.append(el("h3", {}, "Strength", n), r); }
+  if (style || filter) {
+    const save = (scope, text, main) => el("button", { className: main ? "main" : "", textContent: text, onclick: () => { go("apply", { id: a.id, style, filter, amount, scope }); tried = null; style = filter = ""; side(); } });
+    box.append(el("div", { id: "save" }, el("p", { className: "soft", textContent: "Saving makes a new version. The old one stays." }), save("one", "Save for this one", 1), ...(mate ? [save("person", `Save for all of ${mate.name}`)] : []), save("all", scene ? "Save for every place" : "Save for the whole game")));
+  }
+  if (a.versions.length > 1) box.append(el("h3", {}, "Versions"), el("div", { className: "row" }, ...a.versions.map(v => el("button", { textContent: v, "aria-label": "Version " + v, "aria-pressed": String(v === a.version), onclick: () => go("use", { id: a.id, version: v }).then(load) }))));
+  box.append(el("div", { style: "margin-top:16px" }, el("button", { className: "plain", textContent: "Take it out of the game", onclick: () => go("hide", { id: a.id }).then(() => { choose(null); load(); }) })));
+}
+const title = (l, id) => (l.find(x => x.id === id) || { title: id[0].toUpperCase() + id.slice(1) }).title;
+const ask = () => { if (pick && pick.id && (style || filter)) go("try", { id: pick.id, style, filter, amount }); };
+function caption() {
+  const a = pick && asset(pick.id), c = $("#cap"); let t = "";
+  if (tried && a && tried.id === a.id) { const one = tried.style && a.frame_count > 1 && tried.frame_count === 1; t = "Trying " + [tried.style && title(S.styles, tried.style), tried.filter && title(S.filters, tried.filter)].filter(Boolean).join(" with ") + (one ? `. One picture as a taste, saving draws all ${a.frame_count}.` : ". Not saved yet."); }
+  c.textContent = t; c.hidden = !t;
+  $("#big").setAttribute("aria-label", a ? "Preview of " + a.name : "Preview");
+}
+
+/* ---- talking to the maker */
+async function load() {
+  S = await call("state");
+  const g = $("#games"), P = S.project; $("#quality").value = S.quality;
+  g.replaceChildren(...S.projects.map(p => el("option", { value: p.id, textContent: p.name, selected: !!P && p.id === P.id }))); g.hidden = !S.projects.length;
+  $("#claude").textContent = S.claude.connected ? "Claude is connected" : "Connect Claude"; $("#claude").className = S.claude.connected ? "" : "main";
+  $("#words").disabled = $("#say button").disabled = $("#export").disabled = $("#play").disabled = !P;
+  if (P) { if (!asset(back)) back = (P.assets.find(a => a.kind === "scene") || {}).id; if (!pick || !(asset(pick.id) || person(pick.person))) { const a = P.assets.find(a => a.animation === "run" || a.animation === "move") || P.assets[0]; pick = a ? { id: a.id } : P.characters[0] ? { person: P.characters[0].id } : null; } } else pick = null;
+  const tips = S.claude.connected ? ["A grumpy mushroom knight named Bolete who attacks", "A rusty hover scooter to ride", "Three stages of a cave, getting darker"] : ["A robot named Tock with a red scarf who can run and jump", "A dragon named Ember who attacks", "Snow stage 1 at night, with a chest and coins"];
+  $("#tips").replaceChildren(...tips.map(t => el("button", { type: "button", className: "plain", textContent: t, onclick: () => { $("#words").value = t; $("#words").focus(); } })));
+  shelf(); side();
+}
+let timer;
+async function poll() {
+  clearTimeout(timer); let wait = 1500;
+  try {
+    const n = await call("now?since=" + seen), fresh = n.log; if (fresh.length) seen = Math.max(...fresh.map(l => l.n));
+    if (n.change < change) { seen = 0; change = -1; return poll(); }
+    if (n.now || n.waiting.length) wait = 350;
+    $("#busy").hidden = !n.now;
+    if (n.now) { $("#what").textContent = n.now.say || ""; $("#step").textContent = n.now.step || ""; $("#bar i").style.width = (n.now.pct || 2) + "%"; $("#wait").textContent = n.waiting.length ? "Next: " + n.waiting.join(", ") : ""; }
+    let made = null;
+    if (!first) for (const l of fresh) { if (l.kind === "asset" || l.kind === "person") made = l; else note(l.text, l.kind); }
+    if (made) { if (!(tried || style || filter)) pick = made.kind === "person" ? { person: made.text } : { id: made.text }; await load(); }
+    if (n.tried && (!tried || tried.file !== n.tried.file) && pick && n.tried.id === pick.id && (n.tried.style || "") === style && (n.tried.filter || "") === filter) { tried = n.tried; caption(); }
+    change = n.change; first = false; if (waiting) { waiting = false; note("Back again."); }
+  } catch (e) { if (!waiting) note(e.message, "trouble"); waiting = true; wait = 3000; }
+  timer = setTimeout(poll, wait);
+}
+$("#say").onsubmit = e => { e.preventDefault(); const w = $("#words"); if (!w.value.trim()) return w.focus(); note(w.value.trim()); go("say", { text: w.value }); w.value = ""; tried = null; style = filter = ""; side(); };
+$("#words").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#say").requestSubmit(); } };
+$("#stop").onclick = () => go("stop", {});
+$("#play").onclick = () => open("/play?key=" + encodeURIComponent(KEY), "_blank");
+$("#folder").onclick = () => go("folder", {});
+$("#export").onclick = () => go("export", {});
+$("#quality").onchange = e => go("set", { quality: e.target.value });
+$("#games").onchange = e => go("open", { id: e.target.value }).then(() => { pick = back = null; choose(null); load(); });
+document.querySelectorAll(".shut").forEach(b => b.onclick = () => b.closest("dialog").close());
+const send = (dialog, path, body, done) => async e => { e.preventDefault(); const f = e.target, w = f.querySelector(".wrong"), b = f.querySelector(".main"); w.hidden = true; b.disabled = true; try { await call(path, body(f)); dialog.close(); await done(f); } catch (x) { w.textContent = x.message; w.hidden = false; } b.disabled = false; };
+$("#new").onclick = () => { const d = $("#dnew"), f = d.querySelector("form"); f.reset(); f.theme.replaceChildren(...S.themes.map(t => el("option", { value: t, textContent: t[0].toUpperCase() + t.slice(1).replace("_", " ") }))); d.showModal(); f.name.focus(); };
+$("#dnew form").onsubmit = send($("#dnew"), "new", f => ({ name: f.elements.name.value, about: f.elements.about.value, theme: f.elements.theme.value }), async () => { pick = back = null; await load(); $("#words").focus(); });
+function keys() {
+  const c = S.claude, f = $("#dkey form"); $("#on").hidden = !c.connected; $("#how").hidden = $("#paste").hidden = c.connected; f.reset();
+  $("#spent").textContent = `Connected. About $${c.spent.toFixed(3)} used from this app so far. Your real bill is at platform.claude.com.`;
+  f.elements.model.replaceChildren(...Object.entries(c.models).map(([k, v]) => el("option", { value: k, textContent: v, selected: k === c.model }))); f.querySelector(".main").textContent = c.connected ? "Save" : "Test and save"; f.querySelector(".wrong").hidden = true;
+}
+$("#claude").onclick = () => { keys(); $("#dkey").showModal(); };
+$("#dkey form").onsubmit = async e => { const m = e.target.elements.model.value; if (S.claude.connected) return send($("#dkey"), "set", () => ({ model: m }), load)(e); e.preventDefault(); try { await call("set", { model: m }); } catch {} send($("#dkey"), "key", f => ({ key: f.elements.key.value }), async () => { await load(); note("Claude is connected. Ask for anything."); })(e); };
+$("#forget").onclick = async () => { await go("forget", {}); await load(); keys(); };
+load().then(poll).catch(e => note(e.message, "trouble"));
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

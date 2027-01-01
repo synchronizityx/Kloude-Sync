@@ -1,0 +1,39 @@
+{
+ "asset": "milo-fall",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 3,
+ "gear": [],
+ "animation": "fall",
+ "frame_count": 4,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "fps": 10,
+ "loop": true,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-fall-sheet.png",
+ "columns": 4,
+ "rows": 1,
+ "frames": [
+  "frames/milo-fall-01.png",
+  "frames/milo-fall-02.png",
+  "frames/milo-fall-03.png",
+  "frames/milo-fall-04.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Drawn in place."
+}

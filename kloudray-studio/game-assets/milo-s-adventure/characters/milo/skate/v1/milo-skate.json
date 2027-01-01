@@ -1,0 +1,45 @@
+{
+ "asset": "milo-skate",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 2,
+ "gear": [
+  "skateboard"
+ ],
+ "animation": "skate",
+ "frame_count": 6,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "fps": 10,
+ "loop": true,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-skate-sheet.png",
+ "columns": 6,
+ "rows": 1,
+ "frames": [
+  "frames/milo-skate-01.png",
+  "frames/milo-skate-02.png",
+  "frames/milo-skate-03.png",
+  "frames/milo-skate-04.png",
+  "frames/milo-skate-05.png",
+  "frames/milo-skate-06.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Needs a skateboard. The game moves the character."
+}

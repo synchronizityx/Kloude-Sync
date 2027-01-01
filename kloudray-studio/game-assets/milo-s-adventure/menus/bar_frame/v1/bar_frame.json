@@ -1,0 +1,25 @@
+{
+ "asset": "bar_frame",
+ "type": "menu",
+ "frame_count": 1,
+ "frame_size": [
+  312,
+  64
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  156,
+  32
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "bar_frame.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

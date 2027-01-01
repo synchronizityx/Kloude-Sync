@@ -1,0 +1,25 @@
+{
+ "asset": "barrel",
+ "type": "object",
+ "frame_count": 1,
+ "frame_size": [
+  104,
+  128
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  52,
+  121
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "barrel.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

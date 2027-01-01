@@ -1,0 +1,25 @@
+{
+ "asset": "rock",
+ "type": "object",
+ "frame_count": 1,
+ "frame_size": [
+  128,
+  80
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  64,
+  73
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "rock.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

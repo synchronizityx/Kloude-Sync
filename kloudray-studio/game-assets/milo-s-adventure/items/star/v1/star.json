@@ -1,0 +1,43 @@
+{
+ "asset": "star",
+ "type": "item",
+ "frame_count": 8,
+ "frame_size": [
+  72,
+  72
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 10,
+ "loop": true,
+ "pivot": [
+  36,
+  36
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "star-01.png",
+  "star-02.png",
+  "star-03.png",
+  "star-04.png",
+  "star-05.png",
+  "star-06.png",
+  "star-07.png",
+  "star-08.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "sheet": "star-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "icon": "star-icon.png"
+}

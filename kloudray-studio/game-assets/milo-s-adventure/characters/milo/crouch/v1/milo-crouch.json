@@ -1,0 +1,37 @@
+{
+ "asset": "milo-crouch",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 3,
+ "gear": [],
+ "animation": "crouch",
+ "frame_count": 3,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2
+ ],
+ "fps": 12,
+ "loop": false,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-crouch-sheet.png",
+ "columns": 3,
+ "rows": 1,
+ "frames": [
+  "frames/milo-crouch-01.png",
+  "frames/milo-crouch-02.png",
+  "frames/milo-crouch-03.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Hold the last frame."
+}

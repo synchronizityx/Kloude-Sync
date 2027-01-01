@@ -1,0 +1,38 @@
+{
+ "asset": "impact",
+ "type": "effect",
+ "frame_count": 6,
+ "frame_size": [
+  192,
+  192
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "fps": 14,
+ "loop": false,
+ "pivot": [
+  96,
+  96
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "impact-01.png",
+  "impact-02.png",
+  "impact-03.png",
+  "impact-04.png",
+  "impact-05.png",
+  "impact-06.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "sheet": "impact-sheet.png",
+ "columns": 6,
+ "rows": 1
+}

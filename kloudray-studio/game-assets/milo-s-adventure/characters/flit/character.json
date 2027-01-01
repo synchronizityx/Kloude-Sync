@@ -1,0 +1,312 @@
+{
+ "id": "flit",
+ "name": "Flit",
+ "described": "A bat named Flit",
+ "made": "2027-01-01",
+ "revision": 1,
+ "gear": [],
+ "recipe": {
+  "name": "Flit",
+  "kind": "creature",
+  "flies": true,
+  "shapes": [
+   {
+    "kind": "ball",
+    "at": [
+     0.0,
+     0.62,
+     0.0
+    ],
+    "points": [],
+    "size": [
+     0.17,
+     0.18,
+     0.16
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#6b4a8c",
+    "glow": false,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": false
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.05,
+     0.56,
+     0.0
+    ],
+    "points": [],
+    "size": [
+     0.13,
+     0.11,
+     0.11
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#b9a3e0",
+    "glow": false,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": false
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.14,
+     0.67,
+     0.065
+    ],
+    "points": [],
+    "size": [
+     0.0336,
+     0.048,
+     0.038400000000000004
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#fbfaf5",
+    "glow": false,
+    "shine": 0.6,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.16160000000000002,
+     0.67,
+     0.07076
+    ],
+    "points": [],
+    "size": [
+     0.0216,
+     0.02976,
+     0.024
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#3a2430",
+    "glow": false,
+    "shine": 0.8,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "ball",
+    "at": [
+     0.17936000000000002,
+     0.68632,
+     0.07364
+    ],
+    "points": [],
+    "size": [
+     0.00768,
+     0.00768,
+     0.00768
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#ffffff",
+    "glow": true,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "spike",
+    "at": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "points": [
+     0.0,
+     0.76,
+     0.08,
+     -0.02,
+     0.92,
+     0.12
+    ],
+    "size": [
+     0.06
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#6b4a8c",
+    "glow": false,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "spike",
+    "at": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "points": [
+     0.15,
+     0.565,
+     0.03,
+     0.165,
+     0.52,
+     0.03
+    ],
+    "size": [
+     0.014
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#fbfaf5",
+    "glow": false,
+    "shine": 0.2,
+    "part": "body",
+    "mirror": true
+   },
+   {
+    "kind": "limb",
+    "at": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "points": [
+     -0.02,
+     0.66,
+     0.13,
+     -0.05,
+     0.84,
+     0.34,
+     -0.08,
+     0.72,
+     0.62
+    ],
+    "size": [
+     0.03,
+     0.022,
+     0.008
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#4b3466",
+    "glow": false,
+    "shine": 0.2,
+    "part": "wing",
+    "mirror": true
+   },
+   {
+    "kind": "ball",
+    "at": [
+     -0.05,
+     0.69,
+     0.33
+    ],
+    "points": [],
+    "size": [
+     0.018,
+     0.12,
+     0.24
+    ],
+    "turn": [
+     8.0,
+     0.0,
+     0.0
+    ],
+    "color": "#8d5fb5",
+    "glow": false,
+    "shine": 0.2,
+    "part": "wing",
+    "mirror": true
+   },
+   {
+    "kind": "limb",
+    "at": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "points": [
+     0.0,
+     0.46,
+     0.05,
+     0.01,
+     0.4,
+     0.05
+    ],
+    "size": [
+     0.022,
+     0.014
+    ],
+    "turn": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "color": "#4b3466",
+    "glow": false,
+    "shine": 0.2,
+    "part": "leg",
+    "mirror": true
+   }
+  ]
+ },
+ "recipe_rig": 1,
+ "recipe_box": [
+  1.143,
+  1.198,
+  0.06
+ ],
+ "style": "storybook",
+ "animations": [
+  "idle",
+  "move"
+ ],
+ "history": [
+  {
+   "revision": 1,
+   "what": "created",
+   "on": "2027-01-01"
+  }
+ ],
+ "signature": "93bceb0810806778",
+ "proportions": {
+  "height_m": 1.198,
+  "frame": [
+   160,
+   176
+  ],
+  "pivot": [
+   80,
+   168
+  ],
+  "pixels_per_metre": 128
+ }
+}

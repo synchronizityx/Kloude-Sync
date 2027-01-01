@@ -1,0 +1,39 @@
+{
+ "asset": "milo-land",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 3,
+ "gear": [],
+ "animation": "land",
+ "frame_count": 4,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "fps": 14,
+ "loop": false,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-land-sheet.png",
+ "columns": 4,
+ "rows": 1,
+ "frames": [
+  "frames/milo-land-01.png",
+  "frames/milo-land-02.png",
+  "frames/milo-land-03.png",
+  "frames/milo-land-04.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

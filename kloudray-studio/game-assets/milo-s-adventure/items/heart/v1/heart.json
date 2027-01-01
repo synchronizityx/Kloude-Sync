@@ -1,0 +1,39 @@
+{
+ "asset": "heart",
+ "type": "item",
+ "frame_count": 6,
+ "frame_size": [
+  72,
+  72
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "fps": 10,
+ "loop": true,
+ "pivot": [
+  36,
+  36
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "heart-01.png",
+  "heart-02.png",
+  "heart-03.png",
+  "heart-04.png",
+  "heart-05.png",
+  "heart-06.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "sheet": "heart-sheet.png",
+ "columns": 6,
+ "rows": 1,
+ "icon": "heart-icon.png"
+}

@@ -1,0 +1,25 @@
+{
+ "asset": "stump-house",
+ "type": "object",
+ "frame_count": 1,
+ "frame_size": [
+  240,
+  248
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  120,
+  240
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "stump-house.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

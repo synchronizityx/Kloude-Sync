@@ -1,0 +1,39 @@
+{
+ "asset": "bolete-hurt",
+ "type": "animation",
+ "character": "bolete",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "hurt",
+ "frame_count": 4,
+ "frame_size": [
+  208,
+  176
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "fps": 12,
+ "loop": false,
+ "pivot": [
+  104,
+  166
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "bolete-hurt-sheet.png",
+ "columns": 4,
+ "rows": 1,
+ "frames": [
+  "frames/bolete-hurt-01.png",
+  "frames/bolete-hurt-02.png",
+  "frames/bolete-hurt-03.png",
+  "frames/bolete-hurt-04.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

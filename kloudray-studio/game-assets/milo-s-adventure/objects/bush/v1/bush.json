@@ -1,0 +1,25 @@
+{
+ "asset": "bush",
+ "type": "object",
+ "frame_count": 1,
+ "frame_size": [
+  144,
+  96
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  72,
+  89
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "bush.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

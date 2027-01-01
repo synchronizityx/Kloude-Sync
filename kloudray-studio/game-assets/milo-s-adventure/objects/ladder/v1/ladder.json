@@ -1,0 +1,25 @@
+{
+ "asset": "ladder",
+ "type": "object",
+ "frame_count": 1,
+ "frame_size": [
+  80,
+  128
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  40,
+  121
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "ladder.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Stack copies: one ladder is exactly 1 metre high."
+}

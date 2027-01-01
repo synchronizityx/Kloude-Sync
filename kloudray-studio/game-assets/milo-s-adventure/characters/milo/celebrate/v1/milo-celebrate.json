@@ -1,0 +1,47 @@
+{
+ "asset": "milo-celebrate",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 3,
+ "gear": [],
+ "animation": "celebrate",
+ "frame_count": 8,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 12,
+ "loop": true,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-celebrate-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "frames": [
+  "frames/milo-celebrate-01.png",
+  "frames/milo-celebrate-02.png",
+  "frames/milo-celebrate-03.png",
+  "frames/milo-celebrate-04.png",
+  "frames/milo-celebrate-05.png",
+  "frames/milo-celebrate-06.png",
+  "frames/milo-celebrate-07.png",
+  "frames/milo-celebrate-08.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

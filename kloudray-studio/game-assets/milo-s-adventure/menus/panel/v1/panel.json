@@ -1,0 +1,26 @@
+{
+ "asset": "panel",
+ "type": "menu",
+ "frame_count": 1,
+ "frame_size": [
+  400,
+  272
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  200,
+  136
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "panel.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "nine_patch_margin": 40
+}

@@ -1,0 +1,40 @@
+{
+ "asset": "sparks",
+ "type": "effect",
+ "frame_count": 7,
+ "frame_size": [
+  192,
+  192
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "fps": 14,
+ "loop": false,
+ "pivot": [
+  96,
+  96
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "sparks-01.png",
+  "sparks-02.png",
+  "sparks-03.png",
+  "sparks-04.png",
+  "sparks-05.png",
+  "sparks-06.png",
+  "sparks-07.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "sheet": "sparks-sheet.png",
+ "columns": 7,
+ "rows": 1
+}

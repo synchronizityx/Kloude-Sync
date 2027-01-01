@@ -1,0 +1,47 @@
+{
+ "asset": "milo-walk",
+ "type": "animation",
+ "character": "milo",
+ "character_revision": 3,
+ "gear": [],
+ "animation": "walk",
+ "frame_count": 8,
+ "frame_size": [
+  256,
+  272
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 10,
+ "loop": true,
+ "pivot": [
+  128,
+  246
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "milo-walk-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "frames": [
+  "frames/milo-walk-01.png",
+  "frames/milo-walk-02.png",
+  "frames/milo-walk-03.png",
+  "frames/milo-walk-04.png",
+  "frames/milo-walk-05.png",
+  "frames/milo-walk-06.png",
+  "frames/milo-walk-07.png",
+  "frames/milo-walk-08.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "Move about 0.11 m per frame."
+}

@@ -1,0 +1,47 @@
+{
+ "asset": "ember-move",
+ "type": "animation",
+ "character": "ember",
+ "character_revision": 1,
+ "gear": [],
+ "animation": "move",
+ "frame_count": 8,
+ "frame_size": [
+  336,
+  240
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "fps": 12,
+ "loop": true,
+ "pivot": [
+  168,
+  217
+ ],
+ "pixels_per_metre": 128,
+ "sheet": "ember-move-sheet.png",
+ "columns": 8,
+ "rows": 1,
+ "frames": [
+  "frames/ember-move-01.png",
+  "frames/ember-move-02.png",
+  "frames/ember-move-03.png",
+  "frames/ember-move-04.png",
+  "frames/ember-move-05.png",
+  "frames/ember-move-06.png",
+  "frames/ember-move-07.png",
+  "frames/ember-move-08.png"
+ ],
+ "faces": "right",
+ "pixel_art": false,
+ "quality": "standard",
+ "note": ""
+}

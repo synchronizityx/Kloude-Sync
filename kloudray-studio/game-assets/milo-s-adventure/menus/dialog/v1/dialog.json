@@ -1,0 +1,26 @@
+{
+ "asset": "dialog",
+ "type": "menu",
+ "frame_count": 1,
+ "frame_size": [
+  592,
+  224
+ ],
+ "order": [
+  0
+ ],
+ "fps": 0,
+ "loop": false,
+ "pivot": [
+  296,
+  112
+ ],
+ "pixels_per_metre": 128,
+ "frames": [
+  "dialog.png"
+ ],
+ "pixel_art": false,
+ "quality": "standard",
+ "note": "",
+ "nine_patch_margin": 40
+}

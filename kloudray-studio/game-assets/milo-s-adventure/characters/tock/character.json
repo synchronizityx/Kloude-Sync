@@ -1,0 +1,94 @@
+{
+ "id": "tock",
+ "name": "Tock",
+ "described": "A robot named Tock with a red scarf who can celebrate",
+ "made": "2027-01-01",
+ "revision": 1,
+ "gear": [],
+ "design": {
+  "rig": 1,
+  "kind": "robot",
+  "height": 1.14,
+  "head": 1.0,
+  "width": 1.0,
+  "legs": 1.0,
+  "arms": 1.0,
+  "boots": 1.0,
+  "skin": "silver",
+  "hair": "none",
+  "hair_color": "black",
+  "eyes": "#2f6b52",
+  "freckles": true,
+  "ears": "none",
+  "tail": "none",
+  "top": "none",
+  "top_color": "blue",
+  "shirt_color": "cream",
+  "legs_color": "grey",
+  "boots_color": "chestnut",
+  "sole_color": "cream",
+  "gloves": "none",
+  "belt": "brown",
+  "hat": "none",
+  "hat_color": "teal",
+  "scarf": "red",
+  "bag": "none",
+  "goggles": "none",
+  "cape": "none",
+  "badge": "drop",
+  "badge_color": "gold",
+  "seed": 92754
+ },
+ "style": "storybook",
+ "chosen_for_you": [
+  "arms",
+  "badge",
+  "badge_color",
+  "bag",
+  "belt",
+  "boots",
+  "boots_color",
+  "cape",
+  "ears",
+  "eyes",
+  "freckles",
+  "gloves",
+  "goggles",
+  "hair_color",
+  "hat",
+  "hat_color",
+  "head",
+  "height",
+  "legs",
+  "legs_color",
+  "shirt_color",
+  "sole_color",
+  "tail",
+  "top_color",
+  "width"
+ ],
+ "animations": [
+  "idle",
+  "celebrate"
+ ],
+ "history": [
+  {
+   "revision": 1,
+   "what": "created",
+   "on": "2027-01-01"
+  }
+ ],
+ "signature": "7bc02684e1a6468c",
+ "proportions": {
+  "height_m": 1.14,
+  "frame": [
+   256,
+   272
+  ],
+  "pivot": [
+   128,
+   246
+  ],
+  "pixels_per_metre": 128
+ }
+}
