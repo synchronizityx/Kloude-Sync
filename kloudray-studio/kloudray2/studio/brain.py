@@ -140,6 +140,12 @@ def ready_to_move(jobs):
     return jobs
 
 
+def ground(jobs, p):
+    """Every new kind of place also gets its ground and platform pieces, so the game can be played in it."""
+    have = {a["id"][6:] for a in p.d["assets"] if a["kind"] == "tiles"} | {j["place"] for j in jobs if j["do"] == "tiles"}
+    return jobs + [dict(do="tiles", place=w) for w in dict.fromkeys(j["place"] for j in jobs if j["do"] == "scene") if w not in have]
+
+
 def whole(v, low, high):
     try:
         return min(max(int(float(v)), low), high)
@@ -238,7 +244,7 @@ def think(text, p, model="claude-haiku-5-5", claude=True):
             raise NoAnswer("Claude's plan could not be read. Try again.")
         plan["asked"] = text.strip()[:500]
         jobs, lost = tidy(plan, p)
-        return jobs, lost, str(plan.get("say") or "")[:300], cost
+        return ground(jobs, p), lost, str(plan.get("say") or "")[:300], cost
     jobs, lost = words.understand(text, [p.who(c)["name"] for c in p.d["characters"]])
     jobs = ready_to_move(jobs)
     low = text.lower()
@@ -252,4 +258,4 @@ def think(text, p, model="claude-haiku-5-5", claude=True):
             mv = [w for w, q in (("attack", r"attack|bite|fight"), ("hurt", r"hurt|hit")) if re.search(q, low)]
             jobs += [dict(do="move", name=name, move=w) for w in (["idle", "move"] if not p.who(name) else []) + mv]
             lost = [w for w in lost if words.one(w) != n]
-    return jobs, [f"I don't know the word \"{w}\"" for w in lost], "", 0.0
+    return ground(jobs, p), [f"I don't know the word \"{w}\"" for w in lost], "", 0.0
