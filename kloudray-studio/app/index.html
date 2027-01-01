@@ -13,6 +13,7 @@ body { margin: 0; background: var(--room); color: var(--ink); font: 16px/1.4 Bah
 h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button, select { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 3px; background: var(--desk); cursor: pointer; }
+select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--desk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f4f4f2' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center; }
 button:hover:not(:disabled) { border-color: var(--ink); }
 button:disabled { opacity: .5; cursor: default; }
 button.main, button[aria-pressed=true] { background: var(--ink); color: #1d1e1f; border-color: var(--ink); font-weight: 600; }

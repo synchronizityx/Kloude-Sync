@@ -37,8 +37,13 @@ class Safari:
     def call(s, path, body=None, how=None):
         u = "http://127.0.0.1:4477/session" + (f"/{s.id}/{path}" if path else "")
         r = urllib.request.Request(u, json.dumps(body).encode() if body is not None else None, {"Content-Type": "application/json"}, method=how)
-        with urllib.request.urlopen(r, timeout=120) as f:
-            return json.load(f)["value"]
+        try:
+            with urllib.request.urlopen(r, timeout=120) as f:
+                return json.load(f)["value"]
+        except urllib.error.HTTPError as e:
+            if not path:
+                raise
+            raise SystemExit(f"FAIL  Safari said: {e.read().decode()[:600]}\n      while doing {json.dumps(body)[:300]}")
 
     def go(s, url):
         s.call("url", dict(url=url))
@@ -82,7 +87,9 @@ try:
     say(b.until("typeof S !== 'undefined' && S && S.project && document.querySelectorAll('#shelf .card').length", 30), "Safari opens the app with Milo's game in it")
     b.js("window.oops = []; addEventListener('error', e => oops.push(e.message)); addEventListener('unhandledrejection', e => oops.push(String(e.reason)))")
     time.sleep(2)
+    print("      visible:", b.js("return [document.visibilityState, document.hasFocus(), S.project.assets.length, near.size, pics.size]"), "frames in a second:", b.js("return new Promise(r => { let n = 0; const f = () => { n++; requestAnimationFrame(f) }; requestAnimationFrame(f); setTimeout(() => r(n), 1000) })"), "one drawing step by hand:", b.js("try { big(1); for (const c of near) small(c, c.art, 1); return 'fine' } catch (e) { return String(e) + e.stack }"), "errors:", b.js("return oops"))
     b.shot("1-app")
+    subprocess.run(["screencapture", "-x", os.path.join(OUT, "0-screen.png")])
     print("      letters drawn in:", b.js("return getComputedStyle(document.body).fontFamily.split(',').map(f => f.trim().replaceAll('\"', '')).find(f => document.fonts.check('16px \"' + f + '\"'))"))
     blank = b.js("return [...document.querySelectorAll('#shelf .card')].length"), []
     for i in range(blank[0]):
