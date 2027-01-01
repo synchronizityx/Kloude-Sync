@@ -22,7 +22,7 @@ xattr -p com.apple.quarantine "$APP" >/dev/null 2>&1 || xattr -r -w com.apple.qu
 codesign --verify --deep --strict "$APP" 2>&1; say $? "the app is whole after unpacking (seal checked)"
 lim 200 open "$APP" >/dev/null 2>&1 & sleep 14; shot 1-blocked
 [ -z "$(url)" ]; say $? "macOS stops it the first time, as the instructions say"
-for A in CoreServicesUIAgent UserNotificationCenter; do press $A Done && { echo "ok    pressed Done ($A)"; break; }; done; sleep 2
+for i in $(seq 12); do press CoreServicesUIAgent Done && { echo "ok    pressed Done"; OKD=1; break; }; sleep 6; done; [ -n "$OKD" ]; say $? "the warning has a Done button"; sleep 2
 lim 30 open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security" & sleep 12; shot 1-settings
 killall CoreServicesUIAgent "System Settings" 2>/dev/null; sleep 2
 sudo -n xattr -dr com.apple.quarantine "/Applications/Google Chrome.app" 2>/dev/null
@@ -39,7 +39,7 @@ killall "Google Chrome" 2>/dev/null
 
 hdiutil create -quiet -srcfolder "$D/Kloudray Studio" -volname "Käse Games" -format UDZO /tmp/k.dmg && hdiutil attach -quiet -readonly /tmp/k.dmg; for A in "Google Chrome" "Microsoft Edge"; do sudo -n mv "/Applications/$A.app" "/Applications/$A.away" 2>/dev/null; done
 T=$(date +%s); open "/Volumes/Käse Games/Kloudray Studio.app"; wait_open 120; say $? "starts from a place it cannot write to, without Chrome, in $(($(date +%s) - T)) seconds"
-sleep 9; shot 4-safari; pgrep -x Safari >/dev/null; say $? "and then opens in Safari"
+sleep 9; shot 4-safari; sleep 20; shot 5-safari-later; pgrep -x Safari >/dev/null; say $? "and then opens in Safari"
 pkill -9 -o -f "MacOS/Kloudray Studio"; sleep 6; ! running; say $? "Force Quit leaves nothing running either"
 killall Safari 2>/dev/null; for A in "Google Chrome" "Microsoft Edge"; do sudo -n mv "/Applications/$A.away" "/Applications/$A.app" 2>/dev/null; done
 running && pkill -9 -f "MacOS/Kloudray Studio"; rm -f "$HOME/.kloudray/open.json"
