@@ -1,7 +1,7 @@
 """ANIME TEST. The courier carries letters between towns that float. Today's wind is a good one."""
 from kloudray2 import *
 
-LOOK = {"style": "anime-basic", "preset": "film", "levers": {"bright": 0.95}}
+LOOK = {"style": "anime-basic", "preset": "film", "levers": {"bright": 0.76, "contrast": 1.12}}
 
 
 def build(s):

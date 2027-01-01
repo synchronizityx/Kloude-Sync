@@ -2,8 +2,8 @@
 """KLOUDRAY V2.1: render a scene in any style.
 
   python3 render.py --list                                      styles, presets and levers
-  python3 render.py scenes/p02_cliff_mill.py                    the look the scene asks for
-  python3 render.py scenes/p02_cliff_mill.py --style comic --preset noir --set ink=1.4 hatch=0.8
+  python3 render.py scenes/p02_kite_town.py                     the look the scene asks for
+  python3 render.py scenes/p02_kite_town.py  --style comic --preset noir --set ink=1.4 hatch=0.8
   python3 render.py scenes/x.py --style pixel --quality draft   fast preview
 """
 import argparse, json, os, sys
