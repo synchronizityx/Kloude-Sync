@@ -4,7 +4,7 @@ import hashlib, io, os, subprocess, sys, tarfile, zipfile
 
 kind, out = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = dict(mac=("bin/windows/", "tools/check_mac_download.sh", "start-studio.bat", "studio.sh", "build.sh", "qa/", "requirements.txt", "tools/windows-test.yml", "tools/mac-test.yml"), windows=("bin/mac/", "tools/check_mac_download.sh", "start-studio.command", "studio.sh", "build.sh", "qa/", "requirements-mac.txt", "tools/mac-python.txt", "tools/windows-test.yml", "tools/mac-test.yml"))[kind]
+SKIP = dict(mac=("bin/windows/", "tools/check_mac_download.sh", "start-studio.bat", "studio.sh", "build.sh", "qa/", "packaging/", "tools/apps.yml", "tools/check_mac_app.sh", "requirements.txt", "tools/windows-test.yml", "tools/mac-test.yml"), windows=("bin/mac/", "tools/check_mac_download.sh", "start-studio.command", "studio.sh", "build.sh", "qa/", "packaging/", "tools/apps.yml", "tools/check_mac_app.sh", "requirements-mac.txt", "tools/mac-python.txt", "tools/windows-test.yml", "tools/mac-test.yml"))[kind]
 top = "Kloudray Studio"
 name = os.path.join(out, f"kloudray-studio-{kind}.zip")
 tar = tarfile.open(fileobj=io.BytesIO(subprocess.run(["git", "-C", HERE, "archive", "HEAD", "."], capture_output=True, check=True).stdout))

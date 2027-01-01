@@ -27,6 +27,20 @@ Run on GitHub's Apple-chip Macs (M1, virtual) with macOS 15.8, 26.7 and 27.0. Th
 | `tools/check_mac.py` in Chrome and in Safari: 63 cards, styles, filters, versions, new game, Make it, the real Claude address with a made-up key, the slice from title to ending | All good |
 | Looking at the pictures | Right in Chrome on all three and in Safari on macOS 15. GitHub's virtual Macs cannot paint any page in Safari on macOS 26 and 27, not even one plain sentence, so there only the clicks and the game were checked |
 
+## The packed apps, same day
+
+No Python needed and none of our source files inside. Built by `packaging/studio.spec`, tested as the exact ZIPs on the release page.
+
+| Test | Result |
+|---|---|
+| Windows: unpacked, started with no Python in reach, `tools/check_studio.py` | 55 of 55 |
+| Windows: Microsoft Defender scan of the unpacked folder | No threats found |
+| macOS 15.8, 26.7 and 27.0: `tools/check_mac_app.sh`, the ZIP as a fresh download | All good on all three |
+| The same three: `tools/check_studio.py` 56, Safari 16, Chrome 16 | All good on all three |
+| A live prompt with a real, paid Claude key | Worked, tried by Jonathan on his own Windows 11 laptop |
+
+Not tested: a Mac somebody really owns, macOS 13 and 14, and how Safari looks on macOS 26 and 27.
+
 ## Bugs this found, now fixed
 
 - On Macs without a working graphics chip, Safari showed no pictures in the app. It now notices and draws without the chip.
@@ -44,7 +58,6 @@ Run on GitHub's Apple-chip Macs (M1, virtual) with macOS 15.8, 26.7 and 27.0. Th
 
 ## Not tested
 
-- A live prompt with a real, paid Claude key. The connection, the wrong-key answer from the real address, and everything after the answer are tested.
 - A Mac somebody really owns. The three above are real Apple chips, but rented and virtual. Pressing Open Anyway asks for the password of the Mac, so the test checked that the button is there and then allowed the file another way.
 - macOS 13 and 14. Every part it downloads supports them, but there was no such Mac to run it on.
 - Macs with an Intel chip. This version does not support them and says so.

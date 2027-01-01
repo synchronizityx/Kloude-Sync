@@ -22,7 +22,7 @@ try:
     os.makedirs(project.HOME, exist_ok=True)
     os.listdir(project.HOME)
 except PermissionError:
-    raise SystemExit(f"\n  This computer did not let Kloudray Studio use {project.HOME}.\n" + ("  Open System Settings, Privacy & Security, Files and Folders, and switch on Documents for Terminal.\n  Then start Kloudray Studio again." if sys.platform == "darwin" else "  Allow it, then start Kloudray Studio again."))
+    raise SystemExit(f"\n  This computer did not let Kloudray Studio use {project.HOME}.\n" + (f"  Open System Settings, Privacy & Security, Files and Folders, and switch on Documents for {'Kloudray Studio' if getattr(sys, 'frozen', False) else 'Terminal'}.\n  Then start Kloudray Studio again." if sys.platform == "darwin" else "  Allow it, then start Kloudray Studio again."))
 
 
 def settings(**new):
@@ -51,7 +51,7 @@ class Crew:
         word = secrets.token_hex(16)
         with socket.create_server(("127.0.0.1", 0)) as door:
             door.settimeout(240)
-            s.p = subprocess.Popen([sys.executable, os.path.join(HERE, "worker.py")], stdin=subprocess.DEVNULL, cwd=ROOT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), env={**os.environ, "KLOUDRAY_DESK": f"{door.getsockname()[1]} {word}"})
+            s.p = subprocess.Popen([sys.executable] + [os.path.join(HERE, "worker.py")] * (not getattr(sys, "frozen", False)), stdin=subprocess.DEVNULL, cwd=ROOT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), env={**os.environ, "KLOUDRAY_DESK": f"{door.getsockname()[1]} {word}"})
             try:
                 while True:
                     c, _ = door.accept()

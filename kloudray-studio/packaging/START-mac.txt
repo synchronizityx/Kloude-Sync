@@ -1,0 +1,21 @@
+KLOUDRAY STUDIO FOR MAC
+For Macs with an Apple chip (M1 or newer) and macOS 13 or newer.
+
+1. Drag Kloudray Studio into your Applications folder, or keep it anywhere you like.
+
+2. Double-click it. The first time, macOS blocks it, because it does not come from a
+   registered Apple developer. Press DONE. Do not press Move to Trash.
+
+3. Open System Settings, then Privacy & Security. Scroll down to Security, press
+   Open Anyway next to Kloudray Studio, and confirm with your password. You do this
+   once. Only do it if you got this from somebody you trust.
+
+4. If it asks to use your Documents folder, press Allow. Your games are saved there,
+   in a folder called Kloudray.
+
+5. Its window opens with Milo's game in it. Press Play it to try that first.
+   The first start takes the longest.
+
+Closed the window? Click the icon in the Dock to get it back.
+To stop: right-click the icon in the Dock and choose Quit.
+To remove it: put Kloudray Studio in the Trash. Your games stay in Documents.
