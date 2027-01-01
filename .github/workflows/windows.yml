@@ -20,7 +20,8 @@ jobs:
         run: |
           mkdir -p bin/windows
           F="-O3 -ffast-math -std=c++17 -D_USE_MATH_DEFINES -DNOMINMAX -D_CRT_SECURE_NO_WARNINGS -fms-runtime-lib=static"
-          clang++ $F -msse4.2 src/render.cpp -o bin/windows/render2.exe
+          clang++ --version | head -1
+          clang++ $F -msse4.2 src/render.cpp -o bin/windows/render2.exe 2> err.txt || { echo "::error::$(grep -E 'error' err.txt | head -12 | tr -d '\r' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
           clang++ $F -mavx2 -mfma src/render.cpp -o bin/windows/render2-avx2.exe
           ls -l bin/windows
       - name: First start, the way a person does it
