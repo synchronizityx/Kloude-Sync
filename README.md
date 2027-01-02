@@ -25,6 +25,7 @@ Quantum synchronicities, techno-optimism, growth mindset — Calgary indie game 
 | [kloudray-studio/chat](kloudray-studio/chat) | **KLOUDRAY FOR CLAUDE** — our main version right now. One ZIP you attach to a Claude chat: say what you want and Claude draws it, animates it and makes it playable. No API key. Pack it with `python3 kloudray-studio/tools/make_chat_zip.py OUT_FOLDER`. |
 | [kloudray-studio](kloudray-studio) | **KLOUDRAY STUDIO** — the app. Type what your game needs, name it, try styles and filters on it, and play it. Windows, or a Mac with an Apple chip, double-click to start. Comes with Milo's Adventure, a small playable example. |
 | [kloudray-v2.2](kloudray-v2.2) | **KLOUDRAY V2.2** — the locked engine behind it. Adds the asset factory: characters that stay the same, sprite sheets, objects, menus, letters and layered stages, tested in Godot 4. |
+| [kloudray-v2.22](kloudray-v2.22) | **KLOUDRAY V2.22** — a small patch on its own copy of V2.2: better light in scenes with many lamps, twelve extra saved looks, eleven filters, a first preview of Anime Ultra, and the January 2027 showcase scenes. |
 | [no-way-back](no-way-back) | **NO WAY BACK — One Ship. One Crew. One Impossible Secret.** Concept art and scene scripts for a linear 2D space adventure. Pictures in [no-way-back/images](no-way-back/images). |
 | [scuzzy-simulator](scuzzy-simulator) | **SCUZZY SIMULATOR — Run. Jump. Spray. Heal.** Raw idea: a silly 2D water-blaster game about curing screen-addicted zombies. Concept art, scene scripts and a [handoff doc](scuzzy-simulator/HANDOFF.md). |
 

@@ -1,0 +1,20 @@
+"""TAKEN. Down on the square, at the moment a piece is lost. Only one king is smiling."""
+from chessworld import *
+from kit2 import softbox
+LOOK = {"style": "photoreal-pro", "preset": "spotless", "levers": {"lens": .16, "auto": .25, "bright": .90, "color": 1.28, "contrast": 1.2, "glow": .10, "grade": "neutral", "detail": .25, "bumps": .5, "clarity": .25}}
+def build(s):
+    s.smooth = True; rg = np.random.default_rng(22); table(s, rg); sq = lambda i, j: A([(i - 3.5) * SQ, 0, (j - 3.5) * SQ]); sun = nz((-.62, .52, .42)); c = sq(4, 5)
+    warrior(s, "queen", "W", tuple(c + [-.62, 0, .0]), 74, pelvis=(0, .90, .04), chest=(0, 1.32, .15), twist=-26, rh=(-.30, 1.90, -.22), lh=(.46, 1.22, .44), sword=(-.20, .42, -.90), lf=(.15, 0, .48), rf=(-.17, .03, -.42), look=(.02, -.35, 1), seed=3, res=.0068, pres=.006, wind=(.28, -.22))
+    warrior(s, "rook", "B", tuple(c + [.98, 0, .06]), -80, pelvis=(0, .52, -.12), chest=(0, .92, -.26), twist=8, rh=(-.56, 1.24, .34), lh=(.42, .30, -.62), lf=(.24, 0, .38), rf=(-.20, .02, -.40), rkp=(0, -1, .5), look=(0, .55, 1), seed=6, res=.0068, pres=.006, wind=(.05, -.1))
+    # his hammer, still turning in the air; his shield split on the tiles
+    hm = c + A([1.15, 2.22, .62]); d = nz((.62, .50, .35)); s.cyl(hm - d * .62, hm + d * .42, .021, "grip", 12); Q = along((0, 0, 0), d, (.2, .3, 1)); s.box(hm + d * .48, (.09, .08, .185), "Barm", Q, bev=.018); [s.box(hm + d * .48 + Q @ A([0, 0, g * .175]), (.10, .09, .022), "Btrim", Q, bev=.006) for g in (-1, 1)]
+    for e in (-1, 1): R = rot("y", 30 * e + 15) @ rot("x", 84 + 4 * e); p = c + A([.30 + .24 * e, .07, 1.02 + .10 * e]); s.hull(A([p + R @ A([x, y, z]) for x, y in ((.01 * e, .44), (.30 * e, .40), (.33 * e, .02), (.22 * e, -.32), (.02 * e, -.55), (.05 * e, -.2), (-.03 * e, .1)) for z in (-.02, .02)]), "Barm")
+    for _ in range(64): q = c + A([.40, 1.70, .25]); v = nz(rg.normal(0, 1, 3) + [.6, .5, .2]); s.tube([q + v * .05, q + v * rg.uniform(.10, .52)], [.007, .0015], "sparkc", 5, cap=False)
+    for i in range(70): q = rg.normal(0, 1, (5, 3)); s.hull(q / np.linalg.norm(q, axis=1, keepdims=True) * rg.uniform(.008, .035), rg.choice(["sqL", "sqD", "rim"]), c=c + A([.5 + rg.normal(0, .55), abs(rg.normal(0, .5)), rg.normal(.2, .5)]))
+    for i, (k, t, f, r, yw) in enumerate((("pawn", "W", 2, 5, 70), ("pawn", "W", 1, 4, 80), ("knight", "W", 1, 6, 62), ("bishop", "W", 2, 1, 60), ("rook", "W", 0, 3, 90), ("pawn", "B", 6, 4, -70), ("pawn", "B", 6, 6, -95), ("knight", "B", 6, 2, -60), ("bishop", "B", 5, 1, -40), ("queen", "B", 7, 3, -75), ("pawn", "B", 7, 5, -80), ("pawn", "W", 3, 1, 30))): warrior(s, k, t, tuple(sq(f, r) + A([rg.normal(0, .07), 0, rg.normal(0, .07)])), yw, sword=(-.12, 1, .2), shield=(.3, 0, 1) if k in ("rook", "knight") else None, rh=(-.34, .95, .22), lh=(.29, .95, .2), seed=i + 30, res=.011 if r > 3 else .015, pres=.009 if r > 3 else .012)
+    # the red king leans in over the edge; the blue king's hand has just let go
+    giant(s, (7.6, -5.0, -14.6), -27, "B", 11.5, lean=.20, look=(-.14, -.34, 1), rh=(-.46, .42, .60), lh=(.50, .36, .60), rd=(.1, -.1, 1), rp=(.3, -1, 0), ld=(-.3, -.2, 1), lp=(-.2, -1, 0), curl=(.5, 1.1), fc=dict(hm="hred", iris="irg", frown=1.0, jaw=.85, gaze=(-.10, -.30), age=.7), seed=5)
+    giant(s, (-9.8, -5.0, -12.6), 30, "W", 11.5, lean=.14, look=(.12, -.34, 1), lh=(.36, .44, .66), rh=(-.24, .62, .48), ld=(.25, .05, 1), lp=(0, -1, .2), rd=(.35, .8, .3), rp=(.6, .1, -.6), curl=(.35, .9), fc=dict(hm="hwhite", iris="irb", frown=.15, smile=1.0, gaze=(.15, -.28)), seed=2)
+    for x, z, k, m in ((-1.2, -17.5, 2.3, ("leafy3", "leafy2")), (15, -12, 2.4, ("leafy1", "leafy2")), (-17, -9, 2.2, ("leafy2", "leafy1"))): tree(s, rg, (x, -1.6, z), k, m, 9)
+    E = sky_day(s, rg, sun, 0); softbox(s, (1.5, 1.4, 9.5), (0, 1, 3), 1.6, .9, (1.7, 1.75, 1.9))
+    return dict(cam=tuple(c + A([.10, .74, 4.15])), tgt=tuple(c + A([.16, 1.62, -1.2])), fov=47, env=E, sun=tuple(sun), sunc=(9.4, 8.0, 6.0), sunr=.008, fog=.0011, fogc=(.97, .98, 1), fogg=.2, fogbox=(-330, -60, -330, 330, 130, 12), depth=5, clamp=6, focus_on=4.2)
